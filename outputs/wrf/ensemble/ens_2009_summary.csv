@@ -3,4 +3,5 @@ control (ist2009r),Thompson + YSU,17.9,4.6,0.41,40.56N 27.92E,178.9
 e2,Morrison microphysics,28.6,11.3,0.34,41.02N 29.83E,200.8
 e5,no convection scheme at 3 km,29.1,6.9,0.25,41.02N 29.83E,198.9
 e6,SKEBS seed 11,26.5,7.6,0.43,41.04N 29.80E,176.0
+e7,SKEBS seed 23,27.2,8.4,0.31,41.45N 29.93E,120.7
 observed,9 Sep 2009 gauges,175.2,about 150,1.00,,
