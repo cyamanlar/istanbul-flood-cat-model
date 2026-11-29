@@ -71,7 +71,7 @@ Next (hydraulics): drive an EPA SWMM model of Ayamama with the 10-minute WRF rai
 | Ayamama basin, 8+9 Sep | 107–225 mm at the nearby stations (Florya, Hadımköy, Olimpiyat) | 20 mm basin mean |
 | Peak intensities | – | 208 mm/day, 99 mm/h, 30 mm/10 min |
 
-WRF gets the 8 September Çatalca storm (which ERA5 missed) but moves the 9 September convective core away from Ayamama, as earlier NWP studies of this event also found. The rainfall intensity is far better than ERA5; the location is not reliable for a single run. Planned: re-initialisation closer to 9 September and a small physics/initial-time ensemble.
+WRF gets the 8 September Çatalca storm (which ERA5 missed) but moves the 9 September convective core away from Ayamama, as earlier NWP studies of this event also found. The rainfall intensity is far better than ERA5; the location is not reliable for a single run. Re-initialisation at 8 Sep 12 UTC and a 7-member physics/stochastic ensemble (`06_run_ensemble.sh`, summary by `07_ensemble_summary.py`) all miss the Ayamama core (Olimpiyat within 10 km 18–31 mm vs 175 mm observed; basin mean 3–11 mm vs about 150 mm), so the error is systematic. Next: NCEP FNL initial conditions and WRFDA radar/gauge assimilation.
 
 ## Second result: October 2026
 

@@ -1,7 +1,9 @@
 member,change,olimpiyat_max_10km_mm,ayamama_mean_mm,eu_median_ratio_10km,max_location,max_daily_mm
 control (ist2009r),Thompson + YSU,17.9,4.6,0.41,40.56N 27.92E,178.9
-e2,Morrison microphysics,28.6,11.3,0.34,41.02N 29.83E,200.8
-e5,no convection scheme at 3 km,29.1,6.9,0.25,41.02N 29.83E,198.9
-e6,SKEBS seed 11,26.5,7.6,0.43,41.04N 29.80E,176.0
-e7,SKEBS seed 23,27.2,8.4,0.31,41.45N 29.93E,120.7
-observed,9 Sep 2009 gauges,175.2,about 150,1.00,,
+e2,Morrison microphysics,28.6,11.3,0.26,41.02N 29.83E,200.8
+e5,no convection scheme at 3 km,31.1,6.9,0.25,41.02N 29.83E,198.9
+e6,SKEBS seed 11,26.5,7.6,0.32,41.04N 29.80E,176.0
+e7,SKEBS seed 23,27.2,8.4,0.28,41.45N 29.93E,120.7
+e3b,MYJ PBL + Eta surface layer,22.1,3.0,0.35,41.03N 29.85E,129.1
+e4b,Morrison + MYJ PBL,30.3,8.6,0.55,40.83N 29.87E,74.2
+observed,9 Sep 2009 gauges,175.2,about 150,1.0,,
