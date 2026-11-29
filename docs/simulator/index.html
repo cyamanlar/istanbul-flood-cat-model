@@ -84,6 +84,35 @@ footer { font-size:12.5px; color:var(--ink-soft); display:grid; gap:6px; max-wid
 @media (max-width:980px) { .kpis { grid-template-columns:repeat(2,minmax(0,1fr)); } .charts { grid-template-columns:1fr; } .levers { grid-template-columns:repeat(2,minmax(0,1fr)); } }
 @media (max-width:560px) { .levers,.kpis { grid-template-columns:1fr; } h1 { font-size:24px; } }
 @media (prefers-reduced-motion:reduce) { * { transition:none !important; } }
+
+/* WRF events tab */
+.tabs { display:flex; gap:6px; border-bottom:1px solid var(--line); }
+.tabs button { background:transparent; color:var(--ink-soft); border:0; border-bottom:3px solid transparent; border-radius:0; padding:8px 14px; font:600 14px var(--body); box-shadow:none; }
+.tabs button:hover { background:transparent; color:var(--ink); transform:none; }
+.tabs button[aria-selected="true"] { color:var(--accent); border-bottom-color:var(--accent); background:transparent; box-shadow:none; }
+#wrf-tab { display:grid; gap:14px; }
+#wrf-tab[hidden], .wrap > [hidden] { display:none !important; }
+.wtable { width:100%; border-collapse:collapse; font-size:13.5px; }
+.wtable th { text-align:left; font-size:11.5px; text-transform:uppercase; letter-spacing:.05em; color:var(--ink-soft); font-weight:600; padding:6px 8px; border-bottom:1px solid var(--line); }
+.wtable td { padding:8px; border-bottom:1px solid var(--line); vertical-align:top; font-variant-numeric:tabular-nums; }
+.wtable td.num { font-family:var(--mono); text-align:right; white-space:nowrap; }
+.tag { display:inline-block; font-size:11.5px; font-weight:600; padding:2px 8px; border-radius:999px; white-space:nowrap; }
+.tag.org { background:color-mix(in srgb,var(--better) 18%,var(--panel)); color:var(--better); }
+.tag.conv { background:color-mix(in srgb,var(--g-climate) 18%,var(--panel)); color:var(--g-climate); }
+.verdict.good { color:var(--better); font-weight:600; } .verdict.bad { color:var(--worse); font-weight:600; } .verdict.mix { color:var(--warn); font-weight:600; }
+.hbar { display:flex; align-items:center; gap:8px; font-size:13px; margin:5px 0; }
+.hbar .lab { width:150px; flex:none; color:var(--ink-soft); }
+.hbar .track { flex:1; height:14px; background:var(--paper); border-radius:4px; position:relative; overflow:hidden; }
+.hbar .fill { height:100%; border-radius:4px; background:var(--accent); }
+.hbar .fill.obs { background:var(--ink); }
+.hbar .v { width:64px; text-align:right; font-family:var(--mono); flex:none; }
+.wgrid { display:grid; grid-template-columns:1.1fr .9fr; gap:14px; }
+@media (max-width:980px) { .wgrid { grid-template-columns:1fr; } .wtable { font-size:12.5px; } }
+.dss { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+.dss > div { border:1px solid var(--line); border-radius:10px; padding:10px 12px; font-size:13.5px; }
+.dss h3 { margin:0 0 4px; font:700 15px var(--display); }
+@media (max-width:560px) { .dss { grid-template-columns:1fr; } }
+.scroll { overflow-x:auto; }
 </style>
 </head>
 <body>
@@ -103,6 +132,35 @@ footer { font-size:12.5px; color:var(--ink-soft); display:grid; gap:6px; max-wid
     </div>
 </div></header>
 <div class="wrap">
+  <nav class="tabs" role="tablist" aria-label="Views">
+    <button type="button" role="tab" id="tab-sim" aria-selected="true" aria-controls="sim-view"></button>
+    <button type="button" role="tab" id="tab-wrf" aria-selected="false" aria-controls="wrf-tab"></button>
+  </nav>
+  <section id="wrf-tab" role="tabpanel" aria-labelledby="tab-wrf" hidden>
+    <div class="caveat" id="w-caveat"></div>
+    <div class="panel">
+      <h2 id="w-ev-t"></h2>
+      <p class="note" id="w-ev-n"></p>
+      <div class="scroll"><table class="wtable" id="w-events"></table></div>
+    </div>
+    <div class="wgrid">
+      <div class="panel">
+        <h2 id="w-int-t"></h2>
+        <p class="note" id="w-int-n"></p>
+        <div id="w-int"></div>
+      </div>
+      <div class="panel">
+        <h2 id="w-ens-t"></h2>
+        <p class="note" id="w-ens-n"></p>
+        <div id="w-ens"></div>
+      </div>
+    </div>
+    <div class="panel">
+      <h2 id="w-dss-t"></h2>
+      <div class="dss"><div><h3 id="w-dss-o-t"></h3><span id="w-dss-o"></span></div><div><h3 id="w-dss-c-t"></h3><span id="w-dss-c"></span></div></div>
+      <p class="note" id="w-links" style="margin-top:10px"></p>
+    </div>
+  </section>
   <div class="caveat" data-i="caveat"></div>
   <section class="kpis" aria-label="Key results">
     <div class="kpi"><span class="lab" data-i="k_aal"></span><span class="val" id="k-aal"></span><span class="meta"><span class="chip" id="d-aal"></span><span id="m-aal"></span></span><span class="band" id="b-aal"></span></div>
@@ -493,6 +551,96 @@ if (typeof module !== "undefined") module.exports = FloodEngine;
   let pending = false;
   function schedule() { if (pending) return; pending = true; requestAnimationFrame(() => { pending = false; render(); }); }
   applyText(); render();
+})();
+</script>
+<script>
+// WRF events tab. Values from outputs/wrf/ist2009, ist2026, extra/wrf_vs_era5_extra_events.csv
+// and ensemble/ens_2009_summary.csv (WRF-ARW 4.6, 9/3/1 km, ERA5 boundaries). Not part of the AAL engine.
+(function () {
+  const REPO = "https://github.com/cyamanlar/istanbul-flood-cat-model/blob/main/";
+  const EV = [
+    { id: "2009", date: { tr: "8–9 Eyl 2009", en: "8–9 Sep 2009" }, type: "conv", d: 208.1, h: 98.9, m: 29.8,
+      skill: { tr: "8 Eyl Çatalca yakalandı; 9 Eyl Ayamama 7 üyede de kaçırıldı", en: "8 Sep Çatalca caught; 9 Sep Ayamama missed by all 7 members" }, v: "mix" },
+    { id: "2011", date: { tr: "11 Ağu 2011", en: "11 Aug 2011" }, type: "org", d: 206.4, h: 88.2, m: 34.6,
+      skill: { tr: "ERA5 ile korelasyon 0,65", en: "Correlation with ERA5 0.65" }, v: "good" },
+    { id: "2015", date: { tr: "29 Eyl 2015", en: "29 Sep 2015" }, type: "conv", d: 330.5, h: 160.6, m: 41.6,
+      skill: { tr: "ERA5 ile korelasyon 0,01", en: "Correlation with ERA5 0.01" }, v: "bad" },
+    { id: "2016", date: { tr: "28 Kas 2016", en: "28 Nov 2016" }, type: "org", d: 141.3, h: 28.8, m: 7.9,
+      skill: { tr: "ERA5 ile korelasyon 0,80", en: "Correlation with ERA5 0.80" }, v: "good" },
+    { id: "2017", date: { tr: "18 Tem 2017", en: "18 Jul 2017" }, type: "conv", d: 435.3, h: 231.3, m: 70.3,
+      skill: { tr: "ERA5 ile korelasyon 0,20; zirve denizde", en: "Correlation with ERA5 0.20; peak offshore" }, v: "bad" },
+    { id: "2026", date: { tr: "12–16 Eki 2026", en: "12–16 Oct 2026" }, type: "org", d: 305.0, h: 107.6, m: 34.8,
+      skill: { tr: "10 istasyonda medyan WRF/gözlem 1,01; portföy kaybı 7,5 M€ (~23 yılda bir)", en: "Median WRF/observed 1.01 at 10 gauges; portfolio loss EUR 7.5 m (~1-in-23)" }, v: "good" }
+  ];
+  const ENS = [["control", 17.9], ["e2 Morrison", 28.6], ["e5 cu off 3 km", 31.1], ["e6 SKEBS 11", 26.5],
+               ["e7 SKEBS 23", 27.2], ["e3b MYJ", 22.1], ["e4b Morrison+MYJ", 30.3]];
+  const T = {
+    tr: {
+      tab_sim: "Risk simülatörü", tab_wrf: "WRF olayları",
+      caveat: "Bu sekme, atmosfer modeli WRF ile yeniden üretilen 6 gerçek olayı gösterir. WRF şu an modeli doğrulamak için kullanılıyor; Risk simülatörü sekmesindeki yıllık ortalama kayıp (AAL) ve 200 yılda bir kayıp hesaplarına girmiyor.",
+      ev_t: "Altı olay: WRF ne kadar iyi?", ev_n: "WRF-ARW 4.6, iç içe 9/3/1 km, ERA5 sınır koşulları, 12 saat spin-up hariç. Yağışlar 1 km alanın en yüksek değerleri.",
+      h_ev: "Olay", h_type: "Tip", h_d: "Günlük max (mm)", h_h: "Saatlik max (mm)", h_m: "10 dk max (mm)", h_s: "Doğrulama",
+      org: "organize", conv: "konvektif", good: "iyi", bad: "konum yanlış", mix: "kısmi",
+      int_t: "Saatlik yağış zirvesi", int_n: "ERA5 günlük ve ~28 km olduğu için bu şiddetleri göremez; drenajı aşan asıl etken saatlik ve 10 dakikalık yağış.",
+      ens_t: "2009 topluluğu: 9 Eylül, Olimpiyat", ens_n: "10 km içindeki en yüksek WRF yağışı ve gözlem (mm). Fizik ve rastgele bozulma değişse de 7 üyenin hiçbiri fırtınayı yakalamıyor: hata büyük olasılıkla başlangıç verisinde.",
+      obs: "gözlem",
+      dss_t: "Karar desteği için anlamı",
+      dss_o_t: "Organize sistemler (2011, 2016, 2026)", dss_o: "WRF tahmini doğrudan kullanılabilir: ilçe bazlı uyarı ve olaydan önce bina/mahalle düzeyinde hasar tahmini.",
+      dss_c_t: "Konvektif fırtınalar (2009, 2015, 2017)", dss_c: "Şiddet doğru, konum belirsiz: uyarı olasılıklı verilmeli, radar ile kısa vadede güncellenmeli. Sıradaki adım: FNL başlangıç verisi ve WRFDA veri asimilasyonu.",
+      links: "Görseller ve tablolar: "
+    },
+    en: {
+      tab_sim: "Risk simulator", tab_wrf: "WRF events",
+      caveat: "This tab shows 6 real events re-run with the WRF atmospheric model. WRF is used to test the model for now; it does not enter the average annual loss (AAL) or 1-in-200 figures in the Risk simulator tab.",
+      ev_t: "Six events: how good is WRF?", ev_n: "WRF-ARW 4.6, nested 9/3/1 km, ERA5 boundaries, 12 h spin-up excluded. Rainfall values are maxima over the 1 km domain.",
+      h_ev: "Event", h_type: "Type", h_d: "Daily max (mm)", h_h: "Hourly max (mm)", h_m: "10-min max (mm)", h_s: "Verification",
+      org: "organised", conv: "convective", good: "good", bad: "wrong location", mix: "partial",
+      int_t: "Peak hourly rainfall", int_n: "ERA5 is daily and ~28 km, so it cannot see these intensities; hourly and 10-minute rain is what overwhelms drainage.",
+      ens_t: "2009 ensemble: 9 September, Olimpiyat", ens_n: "Highest WRF rainfall within 10 km and observed (mm). Changing physics and random perturbations, none of the 7 members catches the storm: the error most likely lies in the initial data.",
+      obs: "observed",
+      dss_t: "What it means for decision support",
+      dss_o_t: "Organised systems (2011, 2016, 2026)", dss_o: "The WRF forecast can be used directly: district warnings and building/neighbourhood loss estimates before the event.",
+      dss_c_t: "Convective storms (2009, 2015, 2017)", dss_c: "Intensity right, location uncertain: warnings should be probabilistic and updated with radar at short range. Next: FNL initial conditions and WRFDA data assimilation.",
+      links: "Figures and tables: "
+    }
+  };
+  const LINKS = [["2009", "outputs/wrf/ist2009/wrf_2009_rain_vs_stations.png"], ["2026", "outputs/wrf/ist2026/wrf_2026_rain_vs_stations.png"],
+                 ["2011/2017", "outputs/wrf/extra/wrf_2017_2011_vs_era5.png"], ["ensemble", "outputs/wrf/ensemble/ens_2009_members.png"],
+                 ["CSV", "outputs/wrf/extra/wrf_vs_era5_extra_events.csv"]];
+  let lang = "tr";
+  try { const q = new URLSearchParams(location.search).get("lang"); if (q === "en" || q === "tr") lang = q; else if (!(navigator.language || "").toLowerCase().startsWith("tr")) lang = "en"; } catch (e) {}
+  const $ = id => document.getElementById(id);
+  const esc = x => String(x).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const num = v => lang === "tr" ? v.toFixed(1).replace(".", ",") : v.toFixed(1);
+  const bar = (lab, v, max, cls) => `<div class="hbar"><span class="lab">${esc(lab)}</span><span class="track"><span class="fill ${cls || ""}" style="width:${(100 * v / max).toFixed(1)}%;display:block"></span></span><span class="v">${num(v)}</span></div>`;
+
+  function render() {
+    const t = T[lang];
+    $("tab-sim").textContent = t.tab_sim; $("tab-wrf").textContent = t.tab_wrf;
+    $("w-caveat").textContent = t.caveat;
+    for (const k of ["ev", "int", "ens"]) { $(`w-${k}-t`).textContent = t[`${k}_t`]; $(`w-${k}-n`).textContent = t[`${k}_n`]; }
+    $("w-events").innerHTML = `<thead><tr><th>${t.h_ev}</th><th>${t.h_type}</th><th style="text-align:right">${t.h_d}</th><th style="text-align:right">${t.h_h}</th><th style="text-align:right">${t.h_m}</th><th>${t.h_s}</th></tr></thead><tbody>` +
+      EV.map(e => `<tr><td><b>${esc(e.date[lang])}</b></td><td><span class="tag ${e.type}">${t[e.type]}</span></td><td class="num">${num(e.d)}</td><td class="num">${num(e.h)}</td><td class="num">${num(e.m)}</td><td><span class="verdict ${e.v}">${t[e.v]}</span> · ${esc(e.skill[lang])}</td></tr>`).join("") + "</tbody>";
+    const hmax = Math.max(...EV.map(e => e.h));
+    $("w-int").innerHTML = EV.map(e => bar(`${e.date[lang]}`, e.h, hmax, "")).join("");
+    $("w-int").querySelectorAll(".fill").forEach((f, i) => f.style.background = EV[i].type === "org" ? "var(--better)" : "var(--g-climate)");
+    $("w-ens").innerHTML = bar(t.obs, 175.2, 175.2, "obs") + ENS.map(([n, v]) => bar(n, v, 175.2, "")).join("");
+    $("w-dss-t").textContent = t.dss_t;
+    for (const k of ["o", "c"]) { $(`w-dss-${k}-t`).textContent = t[`dss_${k}_t`]; $(`w-dss-${k}`).textContent = t[`dss_${k}`]; }
+    $("w-links").innerHTML = esc(t.links) + LINKS.map(([n, u]) => `<a href="${REPO + u}" target="_blank" rel="noopener">${esc(n)}</a>`).join(" · ");
+  }
+
+  const simEls = Array.from(document.querySelectorAll(".wrap > .caveat, .wrap > .kpis, .wrap > .story, .wrap > .charts, .wrap > .levers"));
+  function show(which) {
+    const w = which === "wrf";
+    $("tab-wrf").setAttribute("aria-selected", String(w)); $("tab-sim").setAttribute("aria-selected", String(!w));
+    $("wrf-tab").hidden = !w; simEls.forEach(el => el.hidden = w);
+    try { history.replaceState(null, "", w ? "#wrf" : location.pathname + location.search); } catch (e) {}
+  }
+  $("tab-sim").addEventListener("click", () => show("sim"));
+  $("tab-wrf").addEventListener("click", () => show("wrf"));
+  document.querySelectorAll("[data-lang]").forEach(b => b.addEventListener("click", () => { lang = b.dataset.lang; render(); }));
+  render(); show(location.hash === "#wrf" ? "wrf" : "sim");
 })();
 </script>
 </body>
