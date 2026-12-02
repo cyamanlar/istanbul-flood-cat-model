@@ -1,0 +1,106 @@
+{
+  "dams": 7,
+  "dam_years": 91,
+  "days": 33327,
+  "heavy_days": 695,
+  "validation": "leave-one-dam-out",
+  "annual_max_ratio_of_means": {
+    "era5": 1.54,
+    "zonal": 0.982,
+    "single": 1.0,
+    "era_qm": 0.992,
+    "ml_raw": 1.455,
+    "ml": 1.009
+  },
+  "annual_max_mae_mm": {
+    "era5": 27.4,
+    "zonal": 23.4,
+    "single": 23.5,
+    "era_qm": 24.1,
+    "ml_raw": 23.4,
+    "ml": 22.8
+  },
+  "annual_max_corr": {
+    "era5": 0.21,
+    "zonal": 0.24,
+    "single": 0.2,
+    "era_qm": 0.24,
+    "ml_raw": 0.23,
+    "ml": 0.26
+  },
+  "heavy_day_mae_mm": {
+    "era5": 18.9,
+    "zonal": 17.0,
+    "single": 16.8,
+    "era_qm": 18.6,
+    "ml_raw": 17.3,
+    "ml": 17.1
+  },
+  "per_dam_annual_max_mae_mm": {
+    "Alibey": {
+      "era5": 27.0,
+      "zonal": 21.6,
+      "single": 21.5,
+      "era_qm": 22.6,
+      "ml_raw": 22.0,
+      "ml": 18.8
+    },
+    "B.çekmece": {
+      "era5": 25.0,
+      "zonal": 16.2,
+      "single": 16.2,
+      "era_qm": 16.9,
+      "ml_raw": 18.4,
+      "ml": 18.6
+    },
+    "Darlik": {
+      "era5": 21.4,
+      "zonal": 23.4,
+      "single": 25.4,
+      "era_qm": 27.6,
+      "ml_raw": 16.1,
+      "ml": 15.4
+    },
+    "Elmali": {
+      "era5": 24.7,
+      "zonal": 24.6,
+      "single": 24.7,
+      "era_qm": 25.4,
+      "ml_raw": 19.7,
+      "ml": 18.4
+    },
+    "Sazlidere": {
+      "era5": 37.8,
+      "zonal": 39.8,
+      "single": 37.6,
+      "era_qm": 36.1,
+      "ml_raw": 33.6,
+      "ml": 37.4
+    },
+    "Terkos": {
+      "era5": 29.8,
+      "zonal": 13.4,
+      "single": 13.2,
+      "era_qm": 14.3,
+      "ml_raw": 33.0,
+      "ml": 31.4
+    },
+    "Ömerli": {
+      "era5": 26.2,
+      "zonal": 24.6,
+      "single": 25.5,
+      "era_qm": 25.5,
+      "ml_raw": 21.1,
+      "ml": 19.8
+    }
+  },
+  "methods": {
+    "era5": "raw ERA5",
+    "zonal": "v0.3 fixed zonal factor (in-sample)",
+    "single": "one factor, held-out dam excluded",
+    "era_qm": "quantile mapping of raw ERA5",
+    "ml_raw": "gradient-boosted trees alone",
+    "ml": "gradient-boosted trees + quantile mapping"
+  },
+  "note": "zonal factor was estimated from these same gauges (in-sample); all other corrections are out-of-sample"
+}

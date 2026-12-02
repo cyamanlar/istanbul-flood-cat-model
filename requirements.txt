@@ -7,3 +7,4 @@ matplotlib>=3.7
 # netCDF4>=1.6
 # optional - CLIMADA cross-check (install via conda-forge)
 # climada>=5.0
+scikit-learn>=1.3

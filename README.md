@@ -96,6 +96,12 @@ The building-level module now covers 145,978 buildings. The replay gives an Ayam
 | ![2009 rainfall](outputs/building_level/bl_01_rainfall_2009.png) | ![2009 depths](outputs/building_level/bl_02_depths_2009_ayamama.png) |
 | ![Validation](outputs/building_level/bl_03_validation_2009.png) | ![Building EP curve](outputs/building_level/bl_04_ep_curve.png) |
 
+### Machine learning (v0.5, experimental)
+
+A first ML component corrects ERA5 daily rainfall with gradient-boosted trees trained on the ERA5 field around seven IBB dam gauges, followed by quantile mapping (`scripts/ml_bias_correction.py`). Tested on gauges it never saw (leave-one-dam-out), it is unbiased for annual maxima and slightly better than the fixed zonal factors overall (MAE 22.8 vs 23.4 mm), with large gains at four dams and a clear failure at Terkos. Seven gauges are too few for a reliable spatial model, so the zonal factors stay in use; the roadmap is more stations, then ML emulators of the flood-depth and WRF steps.
+
+![ML bias correction](outputs/figures/ml_bias_correction.png)
+
 ## Validation status (v0.3)
 
 The model is fit for **portfolio steering and scenario analysis**. It is not yet fit for pricing individual risks or for an internal-model capital figure.
@@ -161,6 +167,7 @@ python run_model.py                       # portfolio model, ~10 s
 python run_building_level.py              # building-level model + 2009 validation, ~20 s
 python scripts/era5_bias_check.py         # ERA5 vs stations (Figure 1)
 python scripts/bias_matched_period.py     # v0.3 ERA5 factors from IBB dam gauges
+python scripts/ml_bias_correction.py      # v0.5 experimental: ML (boosted trees + quantile mapping) ERA5 correction, leave-one-dam-out
 python scripts/era5_event_check.py        # ERA5 on event days, stations per ERA5 cell
 python scripts/sensitivity_uncertainty.py # one-at-a-time sensitivity runs
 python scripts/epistemic_uncertainty.py   # 40-run uncertainty ensemble (~3 min)
