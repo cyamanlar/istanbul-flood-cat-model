@@ -4,6 +4,7 @@ Dates are when the change was made. Each entry says what changed, why and with w
 
 ## Unreleased (v0.5) – 2 December 2026 – first machine-learning component
 
+* Working paper: new Section 5.6 (method, results table, Figure 8, interpretation), a model-development recommendation and a future-work item; PDF regenerated.
 * `scripts/ml_bias_correction.py` (experimental, not used by `run_model.py`): gradient-boosted trees learn a correction of ERA5 daily rainfall from the ERA5 field around each of the 7 IBB dam gauges (2011–2024, 94 dam-years), followed by quantile mapping onto the gauge distribution; validated leave-one-dam-out (`outputs/tables/ml_bias_summary.json`, `ml_bias_cv.csv`, `outputs/figures/ml_bias_correction.png`).
 * Result for annual-maximum daily rainfall, the quantity the hazard module fits: ML + quantile mapping is unbiased (ratio of means 1.01) with a mean absolute error of 22.8 mm, against 23.4 mm for the v0.3 zonal factors (which were estimated from these same gauges, so in-sample) and 23.5 mm for one factor re-estimated without the held-out dam; correlation 0.26 vs 0.24. The gain is concentrated at four dams (Darlık −34 %, Elmalı −25 %, Ömerli −20 %, Alibey −13 % vs the zonal factor) but the method is much worse at Terkos (31 vs 13 mm), the northern coastal gauge, and gives no gain on heavy days (MAE 17.1 vs 17.0 mm).
 * The trees alone predict a conditional mean and under-estimate annual maxima by about 30 %; quantile mapping is what makes them usable for extremes.

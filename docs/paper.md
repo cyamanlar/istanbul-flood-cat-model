@@ -1,6 +1,6 @@
 # Probabilistic Pluvial Flood Catastrophe Model for Istanbul
 
-Working paper · November 2026 · Version 0.3 (revised 22 November 2026) · Open code and data (MIT licence)
+Working paper · November 2026 · Version 0.3 (revised 22 November 2026; Section 5.6 on machine learning added 2 December 2026) · Open code and data (MIT licence)
 
 *Subtitle:* ERA5 hazard, building-level exposure and validation against the September 2009 flash flood
 
@@ -316,6 +316,33 @@ Three points matter for a model user:
 
 *Figure 7. Range of the 1-in-200 gross loss when each assumption is varied alone. Orange line: base case (EUR 32.2 m).*
 
+### 5.6 Machine-learning correction of ERA5 (experimental)
+
+The zonal factors of Section 5.1 correct ERA5 with one number per side of the Bosphorus. A first machine-learning (ML) test asks whether the ERA5 field itself carries enough information to correct each location separately (`scripts/ml_bias_correction.py`).
+
+**Method.** For each of the seven IBB dam gauges (2011–2024, 94 complete dam-years), twelve predictors are taken from ERA5 rainfall alone: the daily total in the gauge's cell on the day, the day before and the day after; the total over a 07–07 local-time day; the maximum and mean over the 3 × 3 neighbouring cells; the maximum hourly rate; the number of wet hours; the month; and the cell's latitude and longitude. Gradient-boosted regression trees (scikit-learn, Poisson loss) predict the gauge's daily rainfall. Because such a model predicts a conditional mean, it smooths extremes: alone it under-estimates annual maxima by about 30 %. Its output is therefore mapped onto the gauges' distribution of daily rainfall by empirical quantile mapping. Every score is leave-one-dam-out: the model and the mapping are fitted without the gauge on which they are tested.
+
+**Results.** The table below compares the annual-maximum daily rainfall, the quantity the hazard module fits.
+
+*Annual-maximum daily rainfall at the held-out dam gauges, 94 dam-years.*
+
+| Correction | Gauge/corrected ratio of means | MAE (mm) | Correlation | MAE on days ≥ 20 mm (mm) |
+|---|---:|---:|---:|---:|
+| None (raw ERA5) | 1.54 | 27.4 | 0.21 | 18.9 |
+| Zonal factors, v0.3 (in-sample) | 0.98 | 23.4 | 0.24 | 17.0 |
+| One factor, held-out dam excluded | 1.00 | 23.5 | 0.20 | 16.8 |
+| Quantile mapping of ERA5 | 0.99 | 24.1 | 0.24 | 18.6 |
+| Boosted trees alone | 1.46 | 23.4 | 0.23 | 17.3 |
+| Boosted trees + quantile mapping | 1.01 | 22.8 | 0.26 | 17.1 |
+
+The ML correction is unbiased and has the lowest error, but the gain over the zonal factors is about 3 %, and those factors were estimated from the same gauges, so they are flattered. The gain is uneven: against the zonal factors, the error falls by 34 % at Darlık, 25 % at Elmalı, 20 % at Ömerli and 13 % at Alibey, but more than doubles at Terkos (31 against 13 mm), the northern coastal gauge, which no other gauge resembles. On heavy days there is no gain.
+
+![ML bias correction](../outputs/figures/ml_bias_correction.png)
+
+*Figure 8. Left: annual-maximum daily rainfall at the seven dam gauges against corrected ERA5, fixed zonal factors (grey) and ML with quantile mapping (blue), each tested on a gauge left out of fitting. Right: mean absolute error per gauge.*
+
+**Interpretation.** ERA5's error has a spatial pattern that ML can partly learn, but seven gauges are too few for the model to generalise to locations unlike those it was trained on. The zonal factors therefore remain the model's correction; the ML-corrected annual maxima for all 32 cells, 1950–2025 (`outputs/tables/era5_annual_max_ml.csv`, median ML/ERA5 ratio 1.51, close to the zonal factors), are kept as an alternative hazard for the uncertainty ensemble. The decisive input is more stations: the IBB/AKOM automatic weather stations would multiply the training locations. Beyond bias correction, the same approach can emulate the slow steps of the chain: a convolutional network trained on hydraulic simulations for building-level flood depth, and a generative model trained on convection-permitting WRF runs to produce many plausible storm footprints, which is where GPU computing becomes necessary.
+
 ## 6. Discussion
 
 ### 6.1 Coarse rainfall data and urban flash floods
@@ -383,6 +410,7 @@ Read as a model-validation review, the model is fit for portfolio steering and s
 4. Hourly intensity in the hazard, as flash floods respond to sub-daily rainfall.
 5. Damage curves calibrated with Turkish claims data.
 6. An independent engine check in Oasis LMF and CLIMADA, using the exported files.
+7. ML bias correction trained on many more stations (Section 5.6), then ML emulators of the flood-depth and WRF steps.
 
 ## 7. Conclusions and future work
 
@@ -401,6 +429,7 @@ An open catastrophe model built from ERA5, OpenStreetMap and the Copernicus DEM 
 - [ ] Calibrate the rainfall–stage relation with WRF or WRF-Hydro discharges for Ayamama and Kağıthane
 - [ ] Fill OSM building gaps with open building-footprint datasets
 - [ ] Run the exported files in Oasis LMF and cross-check in CLIMADA
+- [ ] Retrain the ML correction (Section 5.6) on IBB/AKOM automatic weather stations; add ML emulators for flood depth and WRF storm footprints
 - [ ] Add a heatwave module from ERA5 2 m temperature
 
 ## References
