@@ -4,7 +4,8 @@ Dates are when the change was made. Each entry says what changed, why and with w
 
 ## Unreleased (v0.6) – 4 December 2026 – validation against reported floods
 
-* `scripts/groundsource_validation.py` (experimental): compares daily rainfall with 2,772 Istanbul flood reports (2009–2024) from Google's news-derived Groundsource dataset. On the 214 days with at least 3 reports, the dam gauges exceeded 40 mm on 28 % of flood days against 7.5 % for ERA5 (critical success index 0.18 vs 0.06); both separate flood days from other days equally well by ranking (ROC AUC 0.81). Outputs: `outputs/tables/groundsource_*.csv|json`, `outputs/figures/groundsource_validation.png`.
+* Working paper: new Section 5.7, abstract sentence, scorecard row, recommendation and future-work item; PDF regenerated. README section added.
+* `scripts/groundsource_validation.py` (experimental): compares daily rainfall with 2,772 Istanbul flood reports (2009–2024) from Google's news-derived Groundsource dataset. On days with at least 3 reports (2011–2024, 172 days), the dam gauges exceeded 40 mm on 29 % of flood days against 6 % for ERA5 (critical success index 0.18 vs 0.05); both separate flood days from other days equally well by ranking (ROC AUC 0.81). Outputs: `outputs/tables/groundsource_*.csv|json`, `outputs/figures/groundsource_validation.png`.
 
 ## Unreleased (v0.5) – 2 December 2026 – first machine-learning component
 

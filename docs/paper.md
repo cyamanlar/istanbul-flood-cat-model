@@ -1,6 +1,6 @@
 # Probabilistic Pluvial Flood Catastrophe Model for Istanbul
 
-Working paper · November 2026 · Version 0.3 (revised 22 November 2026; Section 5.6 on machine learning added 2 December 2026) · Open code and data (MIT licence)
+Working paper · November 2026 · Version 0.3 (revised 22 November 2026; Section 5.6 on machine learning added 2 December 2026; Section 5.7 on validation against reported floods added 4 December 2026) · Open code and data (MIT licence)
 
 *Subtitle:* ERA5 hazard, building-level exposure and validation against the September 2009 flash flood
 
@@ -8,7 +8,7 @@ Working paper · November 2026 · Version 0.3 (revised 22 November 2026; Section
 
 This paper builds an open, end-to-end probabilistic catastrophe model for pluvial and flash flood in Istanbul and appraises it as a model-validation reviewer would. Its outputs are those an insurer uses: the exceedance probability (EP) curve, the average annual loss (AAL) and the 1-in-200-year loss that Solvency II uses for capital. The hazard is ERA5 annual-maximum daily rainfall for 1950–2025 (76 years, 32 grid cells at 0.25°), fitted with a generalised extreme value (GEV) distribution with a regional shape parameter, and turned into a 50,000-year stochastic event set with spatial correlation. Exposure is an illustrative EUR 5 bn property portfolio across 39 districts and, at building level, 77,819 OpenStreetMap buildings in western Istanbul. Flood zones come from a height-above-nearest-drainage (HAND) index on the 30 m Copernicus DEM, and damage from the JRC European depth-damage functions.
 
-ERA5 misplaces Istanbul's convective storms: on 8–9 September 2009 the gauge/ERA5 ratio over the same 48 hours ranged from 1.5 to 6.3 on the European side and fell below 1 on the Asian side. Its long-run bias is smaller: over 2011–2023 the mean annual maximum daily rainfall at independent IBB dam gauges is 1.69 times ERA5 on the European side and 1.41 times on the Asian side. With these zonal factors, a 40 km correlation length taken from radar and gauges, and a 40-run ensemble over all uncertain inputs, the illustrative portfolio has a central AAL of EUR 1.6 m (90 % range 0.9–3.9 m) and a central 1-in-200 loss of EUR 34 m (24–49 m); the Monte Carlo error of 50,000 years is only ±0.8 m. Under the model's 7 %/°C assumption, +2.5 °C raises the AAL by 119 % and the 1-in-200 loss by 49 %; doubling the values in flood-prone zones raises the 1-in-200 loss more than that.
+ERA5 misplaces Istanbul's convective storms: on 8–9 September 2009 the gauge/ERA5 ratio over the same 48 hours ranged from 1.5 to 6.3 on the European side and fell below 1 on the Asian side. Against 2,772 news-derived flood reports for 2009–2024 (Google's Groundsource dataset), ERA5 ranks flood days as well as the dam gauges do, but on days with three or more reports in 2011–2024 it exceeded 40 mm on only 6 % of them, against 29 % for the gauges. Its long-run bias is smaller: over 2011–2023 the mean annual maximum daily rainfall at independent IBB dam gauges is 1.69 times ERA5 on the European side and 1.41 times on the Asian side. With these zonal factors, a 40 km correlation length taken from radar and gauges, and a 40-run ensemble over all uncertain inputs, the illustrative portfolio has a central AAL of EUR 1.6 m (90 % range 0.9–3.9 m) and a central 1-in-200 loss of EUR 34 m (24–49 m); the Monte Carlo error of 50,000 years is only ±0.8 m. Under the model's 7 %/°C assumption, +2.5 °C raises the AAL by 119 % and the 1-in-200 loss by 49 %; doubling the values in flood-prone zones raises the 1-in-200 loss more than that.
 
 The drainage threshold, the ERA5 correction and the storm footprint dominate the uncertainty, followed by which locations lie in flood-prone zones. At building level, filling OpenStreetMap gaps with Microsoft footprints doubles the buildings in the Ayamama basin; the 2009 replay then matches the observed depths with a point-wise mean absolute error of 0.40 m but cannot represent culvert blockage. The model is a research prototype and scenario tool, not a pricing tool. The paper closes with a validation scorecard and prioritised recommendations; the v0.3 revision note below lists what changed after expert review.
 
@@ -343,6 +343,31 @@ The ML correction is unbiased and has the lowest error, but the gain over the zo
 
 **Interpretation.** ERA5's error has a spatial pattern that ML can partly learn, but seven gauges are too few for the model to generalise to locations unlike those it was trained on. The zonal factors therefore remain the model's correction; the ML-corrected annual maxima for all 32 cells, 1950–2025 (`outputs/tables/era5_annual_max_ml.csv`, median ML/ERA5 ratio 1.51, close to the zonal factors), are kept as an alternative hazard for the uncertainty ensemble. The decisive input is more stations: the IBB/AKOM automatic weather stations would multiply the training locations. Beyond bias correction, the same approach can emulate the slow steps of the chain: a convolutional network trained on hydraulic simulations for building-level flood depth, and a generative model trained on convection-permitting WRF runs to produce many plausible storm footprints, which is where GPU computing becomes necessary.
 
+### 5.7 Validation against reported floods (experimental)
+
+Sections 5.1–5.6 test rainfall against rainfall. Whether heavy rain actually coincides with flooding had been checked for one event, September 2009. A second, independent check uses Groundsource (Google Research, 2026), an open dataset (CC BY 4.0) of 2.6 million flood reports extracted with a large language model from news articles in more than 150 countries, 2000–2026; its authors estimate a precision of about 75 % (`scripts/groundsource_validation.py`).
+
+**Method.** Reports whose location centroid falls within the Istanbul box (27.95–29.95° E, 40.80–41.60° N) are kept: 3,048 records, of which 2,772 fall in 2009–2024, the years with both news coverage and ERA5 on disk. A day counts as a flood day if it has at least one report (604 days) or, to limit false positives, at least three (214 days). For each day, the rainfall signal is the maximum daily total (07–07 local time) on that day or the day before, over the ERA5 cells and, for 2011–2024, over the seven IBB dam gauges. Skill is measured by the area under the ROC curve (AUC), which asks only whether flood days rank above other days, and by hit rate, false-alarm ratio and critical success index (CSI) at fixed thresholds.
+
+**Results.** Flood reports peak in June–September, the convective season. Both sources rank flood days equally well: AUC 0.81 for ERA5 and the gauges on days with three or more reports, 0.70 and 0.68 with any report. They differ in magnitude. On flood days the median rainfall is 14.1 mm in ERA5 against 22.6 mm at the gauges, a ratio close to the zonal factors of Section 5.1.
+
+*Days with three or more flood reports, 2011–2024 (172 flood days with gauge data).*
+
+| Threshold | ERA5 hit rate | Gauge hit rate | ERA5 CSI | Gauge CSI |
+|---:|---:|---:|---:|---:|
+| 20 mm | 0.36 | 0.52 | 0.13 | 0.15 |
+| 30 mm | 0.18 | 0.40 | 0.11 | 0.18 |
+| 40 mm | 0.06 | 0.29 | 0.05 | 0.18 |
+| 50 mm | 0.03 | 0.20 | 0.03 | 0.16 |
+
+The largest event days show the gap most clearly: on 23 June 2020, the day with the most reports (95), ERA5 shows 7 mm and the gauges 101 mm; on 9 July 2022, 22 mm against 178 mm. On 18 July 2017, the reverse holds (ERA5 100 mm, gauges 56 mm), as the storm fell away from the dams.
+
+![Validation against reported floods](../outputs/figures/groundsource_validation.png)
+
+*Figure 9. Left and centre: Istanbul flood reports in Groundsource by year and by month. Right: maximum daily rainfall on the day or the day before, on days with three or more reports (flood) and on all other days, for ERA5 and the dam gauges, 2011–2024.*
+
+**Interpretation.** ERA5 knows when it rains in Istanbul but not how hard: it ranks flood days correctly yet stays below flood-producing totals on most of them. This supports correcting its magnitude rather than replacing it, and gives the first evidence beyond 2009 that the corrected hazard is aimed at the right days. The dataset has limits: reports follow news coverage, which grows after 2014 and favours dense districts; locations are areas, not points; and it records occurrence, not depth or damage. It cannot therefore validate the loss module, and it ends in early 2026, before the October 2026 event. Its next use is spatial: district-level flood frequencies against the model's flood zones, and flood occurrence as the target of an ML classifier.
+
 ## 6. Discussion
 
 ### 6.1 Coarse rainfall data and urban flash floods
@@ -390,6 +415,7 @@ Read as a model-validation review, the model is fit for portfolio steering and s
 | Exposure | Illustrative book; OSM buildings | Not representative of a real book | Insurer data; OSM gaps |
 | Financial terms | Location deductible and limit | Simplified | Policy and reinsurance structures |
 | Event loss vs history | 2009: EUR 261 m modelled vs USD 70–175 m reported | Same order of magnitude | Insured-loss data from the insurance industry |
+| Flood occurrence | 2,772 news-derived flood reports, 2009–2024 (Groundsource) | Partly validated: ERA5 ranks flood days well (AUC 0.81) but under-states their rainfall | Reports, not depths; news coverage bias |
 
 ### 6.5 Recommendations
 
@@ -411,6 +437,7 @@ Read as a model-validation review, the model is fit for portfolio steering and s
 5. Damage curves calibrated with Turkish claims data.
 6. An independent engine check in Oasis LMF and CLIMADA, using the exported files.
 7. ML bias correction trained on many more stations (Section 5.6), then ML emulators of the flood-depth and WRF steps.
+8. Spatial validation against reported floods (Section 5.7): district-level flood frequency against the model's flood zones, and an ML classifier of flood occurrence.
 
 ## 7. Conclusions and future work
 
@@ -430,6 +457,7 @@ An open catastrophe model built from ERA5, OpenStreetMap and the Copernicus DEM 
 - [ ] Fill OSM building gaps with open building-footprint datasets
 - [ ] Run the exported files in Oasis LMF and cross-check in CLIMADA
 - [ ] Retrain the ML correction (Section 5.6) on IBB/AKOM automatic weather stations; add ML emulators for flood depth and WRF storm footprints
+- [ ] Validate flood zones against district-level Groundsource flood frequencies; train a flood-occurrence classifier
 - [ ] Add a heatwave module from ERA5 2 m temperature
 
 ## References
@@ -442,6 +470,7 @@ An open catastrophe model built from ERA5, OpenStreetMap and the Copernicus DEM 
 - Dönmez, K., Dönmez, B., Diren-Üstün, D.H., Ünal, Y. (2023). Boundary-dependent urban impacts on timing, pattern, and magnitude of heavy rainfall in Istanbul. *Atmospheric Research*, 286, 106681. [doi:10.1016/j.atmosres.2023.106681](https://doi.org/10.1016/j.atmosres.2023.106681)
 - EIOPA (2022). *Application guidance on running climate change materiality assessment and using climate change scenarios in the ORSA.* European Insurance and Occupational Pensions Authority, 2 August 2022. [EIOPA page](https://www.eiopa.europa.eu/publications/application-guidance-climate-change-materiality-assessments-and-climate-change-scenarios-orsa_en)
 - Givati, A., Gochis, D., Rummler, T., Kunstmann, H. (2016). Comparing one-way and two-way coupled hydrometeorological forecasting systems for flood forecasting in the Mediterranean region. *Hydrology*, 3, 19. [doi:10.3390/hydrology3020019](https://doi.org/10.3390/hydrology3020019)
+- Google Research (2026). *Groundsource: a global dataset of flood events from news.* Zenodo, CC BY 4.0. [doi:10.5281/zenodo.18647054](https://doi.org/10.5281/zenodo.18647054)
 - Gochis, D.J., Barlage, M., Cabell, R., et al. (2020). *The WRF-Hydro modeling system technical description (Version 5.1.1).* NCAR Technical Note, 107 pp. Source code: [doi:10.5281/zenodo.3625238](https://doi.org/10.5281/zenodo.3625238)
 - Gülbaz, S., Kazezyılmaz-Alhan, C.M., Bahçeçi, A., Boyraz, U. (2019). Flood modeling of Ayamama River watershed in Istanbul, Turkey. *Journal of Hydrologic Engineering*, 24(1), 05018026. [doi:10.1061/(ASCE)HE.1943-5584.0001730](<https://doi.org/10.1061/(ASCE)HE.1943-5584.0001730>)
 - Hally, A., Caumont, O., Garrote, L., et al. (2015). Hydrometeorological multi-model ensemble simulations of the 4 November 2011 flash flood event in Genoa, Italy, in the framework of the DRIHM project. *Natural Hazards and Earth System Sciences*, 15, 1–19. [doi:10.5194/nhess-15-1-2015](https://doi.org/10.5194/nhess-15-1-2015)

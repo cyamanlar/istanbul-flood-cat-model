@@ -102,6 +102,12 @@ A first ML component corrects ERA5 daily rainfall with gradient-boosted trees tr
 
 ![ML bias correction](outputs/figures/ml_bias_correction.png)
 
+### Validation against reported floods (v0.6, experimental)
+
+Google's open Groundsource dataset (CC BY 4.0) holds flood reports extracted from news articles; 2,772 fall in Istanbul in 2009–2024 (`scripts/groundsource_validation.py`). ERA5 ranks flood days as well as the dam gauges (ROC AUC 0.81 on days with three or more reports) but under-states their rainfall: it exceeded 40 mm on 6 % of these flood days in 2011–2024, the gauges on 29 %. See Section 5.7 of the paper.
+
+![Validation against reported floods](outputs/figures/groundsource_validation.png)
+
 ## Validation status (v0.3)
 
 The model is fit for **portfolio steering and scenario analysis**. It is not yet fit for pricing individual risks or for an internal-model capital figure.
@@ -168,6 +174,7 @@ python run_building_level.py              # building-level model + 2009 validati
 python scripts/era5_bias_check.py         # ERA5 vs stations (Figure 1)
 python scripts/bias_matched_period.py     # v0.3 ERA5 factors from IBB dam gauges
 python scripts/ml_bias_correction.py      # v0.5 experimental: ML (boosted trees + quantile mapping) ERA5 correction, leave-one-dam-out
+python scripts/groundsource_validation.py # v0.6 experimental: rainfall vs news-derived flood reports (needs data/external/groundsource, see data/README.md)
 python scripts/era5_event_check.py        # ERA5 on event days, stations per ERA5 cell
 python scripts/sensitivity_uncertainty.py # one-at-a-time sensitivity runs
 python scripts/epistemic_uncertainty.py   # 40-run uncertainty ensemble (~3 min)
