@@ -1,0 +1,32 @@
+{
+  "period": "2009-2025",
+  "reports_in_box": 3379,
+  "reports_localised_le_50km2_in_districts": 2332,
+  "spearman_flood_days_vs_model_AAL_per_mille": 0.01,
+  "spearman_flood_days_per_km2_vs_model_AAL_per_mille": -0.14,
+  "spearman_flood_days_vs_model_TIV": 0.46,
+  "top10_by_flood_days": [
+    "Fatih",
+    "Beyoglu",
+    "Kadikoy",
+    "Sariyer",
+    "Kagithane",
+    "Kucukcekmece",
+    "Bakirkoy",
+    "Uskudar",
+    "Esenyurt",
+    "Sisli"
+  ],
+  "top10_by_model_AAL_per_mille": [
+    "Arnavutkoy",
+    "Avcilar",
+    "Bahcelievler",
+    "Tuzla",
+    "Esenyurt",
+    "Cekmekoy",
+    "Kucukcekmece",
+    "Eyupsultan",
+    "Kadikoy",
+    "Bagcilar"
+  ]
+}

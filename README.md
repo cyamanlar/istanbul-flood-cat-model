@@ -104,7 +104,7 @@ A first ML component corrects ERA5 daily rainfall with gradient-boosted trees tr
 
 ### Validation against reported floods (v0.6, experimental)
 
-Google's open Groundsource dataset (CC BY 4.0) holds flood reports extracted from news articles; 2,772 fall in Istanbul in 2009–2024 (`scripts/groundsource_validation.py`). ERA5 ranks flood days as well as the dam gauges (ROC AUC 0.81 on days with three or more reports) but under-states their rainfall: it exceeded 40 mm on 6 % of these flood days in 2011–2024, the gauges on 29 %. See Section 5.7 of the paper.
+Google's open Groundsource dataset (CC BY 4.0) holds flood reports extracted from news articles; 2,772 fall in Istanbul in 2009–2024 (`scripts/groundsource_validation.py`). ERA5 ranks flood days as well as the dam gauges (ROC AUC 0.81 on days with three or more reports) but under-states their rainfall: it exceeded 40 mm on 6 % of these flood days in 2011–2024, the gauges on 29 %. By district, reported floods concentrate in the dense centre (Fatih, Beyoğlu, Şişli), where the model's HAND flood zones see almost no risk (`scripts/groundsource_districts.py`, Spearman 0.01 against the model's district AAL): the model captures stream-corridor flooding but not surface-water flooding when drainage is overwhelmed. See Section 5.7 of the paper.
 
 ![Validation against reported floods](outputs/figures/groundsource_validation.png)
 
@@ -175,6 +175,7 @@ python scripts/era5_bias_check.py         # ERA5 vs stations (Figure 1)
 python scripts/bias_matched_period.py     # v0.3 ERA5 factors from IBB dam gauges
 python scripts/ml_bias_correction.py      # v0.5 experimental: ML (boosted trees + quantile mapping) ERA5 correction, leave-one-dam-out
 python scripts/groundsource_validation.py # v0.6 experimental: rainfall vs news-derived flood reports (needs data/external/groundsource, see data/README.md)
+python scripts/groundsource_districts.py  # v0.6 experimental: reported floods by district vs the model's district AAL
 python scripts/era5_event_check.py        # ERA5 on event days, stations per ERA5 cell
 python scripts/sensitivity_uncertainty.py # one-at-a-time sensitivity runs
 python scripts/epistemic_uncertainty.py   # 40-run uncertainty ensemble (~3 min)

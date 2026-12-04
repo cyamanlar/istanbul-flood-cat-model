@@ -366,7 +366,15 @@ The largest event days show the gap most clearly: on 23 June 2020, the day with 
 
 *Figure 9. Left and centre: Istanbul flood reports in Groundsource by year and by month. Right: maximum daily rainfall on the day or the day before, on days with three or more reports (flood) and on all other days, for ERA5 and the dam gauges, 2011–2024.*
 
-**Interpretation.** ERA5 knows when it rains in Istanbul but not how hard: it ranks flood days correctly yet stays below flood-producing totals on most of them. This supports correcting its magnitude rather than replacing it, and gives the first evidence beyond 2009 that the corrected hazard is aimed at the right days. The dataset has limits: reports follow news coverage, which grows after 2014 and favours dense districts; locations are areas, not points; and it records occurrence, not depth or damage. It cannot therefore validate the loss module, and it ends in early 2026, before the October 2026 event. Its next use is spatial: district-level flood frequencies against the model's flood zones, and flood occurrence as the target of an ML classifier.
+**Interpretation.** ERA5 knows when it rains in Istanbul but not how hard: it ranks flood days correctly yet stays below flood-producing totals on most of them. This supports correcting its magnitude rather than replacing it, and gives the first evidence beyond 2009 that the corrected hazard is aimed at the right days. The dataset has limits: reports follow news coverage, which grows after 2014 and favours dense districts; locations are areas, not points; and it records occurrence, not depth or damage. It cannot therefore validate the loss module, and it ends in early 2026, before the October 2026 event.
+
+**Where floods are reported.** The reports also test the model's geography (`scripts/groundsource_districts.py`). Reports describing a localised area (≤ 50 km²) are placed in the district containing their centroid, using geoBoundaries district outlines: 2,332 reports for 2009–2025. The model's district ranking does not match them: the Spearman rank correlation between reported flood days and the portfolio's AAL per mille is 0.01. The mismatch is concentrated in the dense historic centre. Fatih, Beyoğlu, Şişli and Beşiktaş are among the twelve districts with the most reported flood days (50–96 each), yet the model gives them an AAL of about 0.01 ‰, because on the 30 m DEM their steep streets have almost no low-lying land near a drainage line. Flooding there is more likely surface water in streets, underpasses and basements when the drainage system is overwhelmed, which a HAND index does not represent (the dataset holds dates and areas, not descriptions, so this is an interpretation). News attention also favours these districts: flood days rank-correlate with the portfolio's insured values at 0.46.
+
+![Reported floods by district](../outputs/figures/groundsource_districts.png)
+
+*Figure 10. Left: reported flood days per 100 km² by district, 2009–2025 (Groundsource reports ≤ 50 km²). Right: reported flood days against the model's AAL per mille by district.*
+
+This is the clearest gap the validation has found: the model captures flooding along stream corridors (Ayamama, Kağıthane, Küçükçekmece) but misses surface-water flooding in the dense centre. Closing it needs a drainage-capacity term or a 2D surface-flow model on a finer DEM, and, as a data-driven route, an ML classifier of flood occurrence trained on these reports with rainfall, terrain and urban form as predictors.
 
 ## 6. Discussion
 
@@ -416,6 +424,7 @@ Read as a model-validation review, the model is fit for portfolio steering and s
 | Financial terms | Location deductible and limit | Simplified | Policy and reinsurance structures |
 | Event loss vs history | 2009: EUR 261 m modelled vs USD 70–175 m reported | Same order of magnitude | Insured-loss data from the insurance industry |
 | Flood occurrence | 2,772 news-derived flood reports, 2009–2024 (Groundsource) | Partly validated: ERA5 ranks flood days well (AUC 0.81) but under-states their rainfall | Reports, not depths; news coverage bias |
+| Flood location | Same reports by district, 2009–2025 | Not matched (Spearman 0.01): central districts flood without low-lying land | Drainage capacity; surface-water flooding |
 
 ### 6.5 Recommendations
 
@@ -437,7 +446,7 @@ Read as a model-validation review, the model is fit for portfolio steering and s
 5. Damage curves calibrated with Turkish claims data.
 6. An independent engine check in Oasis LMF and CLIMADA, using the exported files.
 7. ML bias correction trained on many more stations (Section 5.6), then ML emulators of the flood-depth and WRF steps.
-8. Spatial validation against reported floods (Section 5.7): district-level flood frequency against the model's flood zones, and an ML classifier of flood occurrence.
+8. Surface-water flooding in the dense centre (Section 5.7): a drainage-capacity term or 2D surface flow on a finer DEM, and an ML classifier of flood occurrence trained on reported floods.
 
 ## 7. Conclusions and future work
 
@@ -457,7 +466,7 @@ An open catastrophe model built from ERA5, OpenStreetMap and the Copernicus DEM 
 - [ ] Fill OSM building gaps with open building-footprint datasets
 - [ ] Run the exported files in Oasis LMF and cross-check in CLIMADA
 - [ ] Retrain the ML correction (Section 5.6) on IBB/AKOM automatic weather stations; add ML emulators for flood depth and WRF storm footprints
-- [ ] Validate flood zones against district-level Groundsource flood frequencies; train a flood-occurrence classifier
+- [ ] Represent surface-water flooding in the dense centre (drainage capacity, finer DEM); train a flood-occurrence classifier on Groundsource reports
 - [ ] Add a heatwave module from ERA5 2 m temperature
 
 ## References
@@ -471,6 +480,7 @@ An open catastrophe model built from ERA5, OpenStreetMap and the Copernicus DEM 
 - EIOPA (2022). *Application guidance on running climate change materiality assessment and using climate change scenarios in the ORSA.* European Insurance and Occupational Pensions Authority, 2 August 2022. [EIOPA page](https://www.eiopa.europa.eu/publications/application-guidance-climate-change-materiality-assessments-and-climate-change-scenarios-orsa_en)
 - Givati, A., Gochis, D., Rummler, T., Kunstmann, H. (2016). Comparing one-way and two-way coupled hydrometeorological forecasting systems for flood forecasting in the Mediterranean region. *Hydrology*, 3, 19. [doi:10.3390/hydrology3020019](https://doi.org/10.3390/hydrology3020019)
 - Google Research (2026). *Groundsource: a global dataset of flood events from news.* Zenodo, CC BY 4.0. [doi:10.5281/zenodo.18647054](https://doi.org/10.5281/zenodo.18647054)
+- geoBoundaries (2023). Türkiye ADM2 boundaries, gbOpen, CC BY 4.0. Runfola, D. et al. (2020), geoBoundaries: a global database of political administrative boundaries, *PLOS ONE*, 15(4), e0231866. [doi:10.1371/journal.pone.0231866](https://doi.org/10.1371/journal.pone.0231866)
 - Gochis, D.J., Barlage, M., Cabell, R., et al. (2020). *The WRF-Hydro modeling system technical description (Version 5.1.1).* NCAR Technical Note, 107 pp. Source code: [doi:10.5281/zenodo.3625238](https://doi.org/10.5281/zenodo.3625238)
 - Gülbaz, S., Kazezyılmaz-Alhan, C.M., Bahçeçi, A., Boyraz, U. (2019). Flood modeling of Ayamama River watershed in Istanbul, Turkey. *Journal of Hydrologic Engineering*, 24(1), 05018026. [doi:10.1061/(ASCE)HE.1943-5584.0001730](<https://doi.org/10.1061/(ASCE)HE.1943-5584.0001730>)
 - Hally, A., Caumont, O., Garrote, L., et al. (2015). Hydrometeorological multi-model ensemble simulations of the 4 November 2011 flash flood event in Genoa, Italy, in the framework of the DRIHM project. *Natural Hazards and Earth System Sciences*, 15, 1–19. [doi:10.5194/nhess-15-1-2015](https://doi.org/10.5194/nhess-15-1-2015)

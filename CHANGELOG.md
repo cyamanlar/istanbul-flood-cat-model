@@ -4,6 +4,7 @@ Dates are when the change was made. Each entry says what changed, why and with w
 
 ## Unreleased (v0.6) – 4 December 2026 – validation against reported floods
 
+* `scripts/groundsource_districts.py`: places localised reports (≤ 50 km²) in the 39 districts (geoBoundaries outlines, saved to `data/raw/istanbul_districts_geoboundaries.geojson`). Reported flood days do not follow the model's district AAL (Spearman 0.01): Fatih, Beyoğlu, Şişli and Beşiktaş report many floods but have almost no low-HAND land, so the model misses surface-water flooding in the dense centre. Outputs: `outputs/tables/groundsource_districts*.csv|json`, `outputs/figures/groundsource_districts.png`.
 * Working paper: new Section 5.7, abstract sentence, scorecard row, recommendation and future-work item; PDF regenerated. README section added.
 * `scripts/groundsource_validation.py` (experimental): compares daily rainfall with 2,772 Istanbul flood reports (2009–2024) from Google's news-derived Groundsource dataset. On days with at least 3 reports (2011–2024, 172 days), the dam gauges exceeded 40 mm on 29 % of flood days against 6 % for ERA5 (critical success index 0.18 vs 0.05); both separate flood days from other days equally well by ranking (ROC AUC 0.81). Outputs: `outputs/tables/groundsource_*.csv|json`, `outputs/figures/groundsource_validation.png`.
 
