@@ -1,0 +1,19 @@
+{
+  "records_in_box_all_years": 3048,
+  "records_used": 2772,
+  "period": "2009-2024",
+  "flood_days_any_report": 604,
+  "auc_any_report_ERA5": 0.698,
+  "median_rain_flood_days_any_report_ERA5": 9.0,
+  "auc_any_report_ERA5 (gauge years)": 0.691,
+  "median_rain_flood_days_any_report_ERA5 (gauge years)": 8.7,
+  "auc_any_report_Dam gauges": 0.677,
+  "median_rain_flood_days_any_report_Dam gauges": 9.0,
+  "flood_days_3plus_reports": 214,
+  "auc_3plus_reports_ERA5": 0.815,
+  "median_rain_flood_days_3plus_reports_ERA5": 14.7,
+  "auc_3plus_reports_ERA5 (gauge years)": 0.81,
+  "median_rain_flood_days_3plus_reports_ERA5 (gauge years)": 14.1,
+  "auc_3plus_reports_Dam gauges": 0.814,
+  "median_rain_flood_days_3plus_reports_Dam gauges": 22.6
+}
