@@ -633,8 +633,8 @@ if (typeof module !== "undefined") module.exports = FloodEngine;
     imp_safe: "<strong>Geri dönün.</strong> Akan suya yürüyerek ya da araçla girmeyin, şiddetli yağışta alt geçitlerden ve bodrumlardan uzak durun, İstanbul Valiliği ve AFAD uyarılarını izleyin.",
     imp_src: "Kaynaklar: ABD Ulusal Hava Durumu Servisi sel güvenliği rehberi (derinlikler); modelin JRC Avrupa derinlik–hasar eğrileri (hasar payları); 2009 için MGM, NASA Earth Observatory, haber kayıtları ve Gülbaz vd. (2019).",
   }};
-  let lang = "tr";
-  try { const q = new URLSearchParams(location.search).get("lang"); if (q === "en" || q === "tr") lang = q; else if (!(navigator.language || "").toLowerCase().startsWith("tr")) lang = "en"; } catch (e) {}
+  let lang = "en";
+  try { const q = new URLSearchParams(location.search).get("lang"); if (q === "en" || q === "tr") lang = q; } catch (e) {}
   const L = k => I18N[lang][k];
   const num = (v, d) => { const s = v.toFixed(d); return lang === "tr" ? s.replace(".", ",") : s; };
 
@@ -854,8 +854,8 @@ if (typeof module !== "undefined") module.exports = FloodEngine;
   const LINKS = [["2009", "outputs/wrf/ist2009/wrf_2009_rain_vs_stations.png"], ["2026", "outputs/wrf/ist2026/wrf_2026_rain_vs_stations.png"],
                  ["2011/2017", "outputs/wrf/extra/wrf_2017_2011_vs_era5.png"], ["ensemble", "outputs/wrf/ensemble/ens_2009_members.png"],
                  ["CSV", "outputs/wrf/extra/wrf_vs_era5_extra_events.csv"]];
-  let lang = "tr";
-  try { const q = new URLSearchParams(location.search).get("lang"); if (q === "en" || q === "tr") lang = q; else if (!(navigator.language || "").toLowerCase().startsWith("tr")) lang = "en"; } catch (e) {}
+  let lang = "en";
+  try { const q = new URLSearchParams(location.search).get("lang"); if (q === "en" || q === "tr") lang = q; } catch (e) {}
   const $ = id => document.getElementById(id);
   const esc = x => String(x).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const num = v => lang === "tr" ? v.toFixed(1).replace(".", ",") : v.toFixed(1);
@@ -954,8 +954,8 @@ const VAL_DATA = /*VAL_DATA*/{"version":"v0.7.3","gs":{"period":"2011-2024","flo
     { c: { tr: "Derinlik → hasar", en: "Depth → damage" }, e: { tr: "JRC Avrupa eğrileri; 2009 kaybı 3–8 kat fazla", en: "JRC European curves; 2009 loss overstated 3–8 times" }, s: "no", g: { tr: "Türk hasar verisi", en: "Turkish claims data" } },
     { c: { tr: "Yeniden üretilebilirlik", en: "Reproducibility" }, e: { tr: "16 ana sayı bağımsız kodla yeniden üretildi; otomatik test", en: "16 headline numbers re-computed with separate code; automated test" }, s: "ok", g: { tr: "Tek komutlu iş akışı", en: "One-command workflow" } }
   ];
-  let lang = "tr";
-  try { const q = new URLSearchParams(location.search).get("lang"); if (q === "en" || q === "tr") lang = q; else if (!(navigator.language || "").toLowerCase().startsWith("tr")) lang = "en"; } catch (e) {}
+  let lang = "en";
+  try { const q = new URLSearchParams(location.search).get("lang"); if (q === "en" || q === "tr") lang = q; } catch (e) {}
   const esc = x => String(x).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const fmt = (v, d) => { const s = v.toFixed(d); return lang === "tr" ? s.replace(".", ",") : s; };
   const pct = v => lang === "tr" ? "%" + fmt(100 * v, 0) : fmt(100 * v, 0) + " %";

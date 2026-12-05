@@ -8,6 +8,7 @@ Dates are when the change was made. Each entry says what changed, why and with w
 * Illustrated Istanbul street in heavy rain at the top. Its water level follows the chosen scenario (1-in-200 loss relative to today); labelled as an illustration, not a depth forecast.
 * New section "What water depth means on the street": 15 cm, 30 cm, 50 cm and 1 m with danger levels, the hazard to people and cars (US National Weather Service flood safety guidance) and the damage share the model assigns (JRC European depth–damage curves: home 18 % at 50 cm, 36 % at 1 m; shop 12 % at 50 cm); the September 2009 flood (31 deaths, 0.85–2.19 m along the Ayamama; MGM, NASA Earth Observatory, Gülbaz et al. 2019) and a safety message. Turkish and English.
 * `tests/test_dashboard.py` passes; no script errors in either language on desktop or mobile width.
+* The simulator now always opens in English; Turkish is one click away (TR button or `?lang=tr`).
 
 ## v0.7.2 – 5 December 2026 – dashboard: validation and scale tabs, automated checks
 
