@@ -1,0 +1,43 @@
+check,value,n_cells
+"FEH values D=1h at A=[np.float64(1.0), np.float64(10.0), np.float64(99.999), np.float64(100.0), np.float64(499.999), np.float64(500.0), np.float64(999.999), np.float64(1000.0), np.float64(588.0)]",[0.9606 0.911  0.7989 0.798  0.696  0.696  0.6375 0.6359 0.6833],
+"FEH values D=24h at A=[np.float64(1.0), np.float64(10.0), np.float64(99.999), np.float64(100.0), np.float64(499.999), np.float64(500.0), np.float64(999.999), np.float64(1000.0), np.float64(588.0)]",[0.9878 0.9736 0.9436 0.9434 0.912  0.912  0.8926 0.8921 0.9077],
+"FEH monotonic falling in A, D=1h",True,
+"FEH monotonic falling in A, D=3h",True,
+"FEH monotonic falling in A, D=24h",True,
+FEH rising in D at 588 km2,True,
+pooled ARF D=1h (baseline),0.582,31.0
+pooled ARF D=1h threshold x0.5,0.585,32.0
+pooled ARF D=1h threshold x1.5,0.579,30.0
+pooled ARF D=1h without ist2009,0.58,30.0
+pooled ARF D=1h without ist2011,0.607,31.0
+pooled ARF D=1h without ist2015,0.611,31.0
+pooled ARF D=1h without ist2016,0.58,30.0
+pooled ARF D=1h without ist2017,0.531,30.0
+pooled ARF D=1h without ist2026,0.606,30.0
+pooled ARF D=24h (baseline),0.906,32.0
+pooled ARF D=24h threshold x0.5,0.906,32.0
+pooled ARF D=24h threshold x1.5,0.905,31.0
+pooled ARF D=24h without ist2009,0.908,32.0
+pooled ARF D=24h without ist2011,0.919,32.0
+pooled ARF D=24h without ist2015,0.93,32.0
+pooled ARF D=24h without ist2016,0.905,32.0
+pooled ARF D=24h without ist2017,0.911,32.0
+pooled ARF D=24h without ist2026,0.913,32.0
+pooled ARF D=1h spin-up 0 h,0.571,31.0
+pooled ARF D=24h spin-up 0 h,0.901,32.0
+pooled ARF D=1h spin-up 12 h,0.582,31.0
+pooled ARF D=24h spin-up 12 h,0.913,32.0
+"pooled ARF D=1h, 2009 = ist2009r",0.581,30.0
+"pooled ARF D=24h, 2009 = ist2009r",0.908,32.0
+"pooled ARF D=1h, 2009 = ist2009r_e2",0.58,30.0
+"pooled ARF D=24h, 2009 = ist2009r_e2",0.908,32.0
+"pooled ARF D=1h, 2009 = ist2009r_e3b",0.575,30.0
+"pooled ARF D=24h, 2009 = ist2009r_e3b",0.908,32.0
+"pooled ARF D=1h, 2009 = ist2009r_e4b",0.579,30.0
+"pooled ARF D=24h, 2009 = ist2009r_e4b",0.908,32.0
+"pooled ARF D=1h, 2009 = ist2009r_e5",0.584,30.0
+"pooled ARF D=24h, 2009 = ist2009r_e5",0.908,32.0
+"pooled ARF D=1h, 2009 = ist2009r_e6",0.577,31.0
+"pooled ARF D=24h, 2009 = ist2009r_e6",0.908,32.0
+"pooled ARF D=1h, 2009 = ist2009r_e7",0.584,30.0
+"pooled ARF D=24h, 2009 = ist2009r_e7",0.908,32.0

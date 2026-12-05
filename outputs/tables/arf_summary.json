@@ -1,0 +1,156 @@
+{
+  "era5_cell_area_km2_median": 588.0,
+  "heavy_thresholds_mm": {
+    "1": 15,
+    "3": 25,
+    "6": 30,
+    "12": 35,
+    "24": 40
+  },
+  "spinup_excluded_h": 6,
+  "feh": {
+    "1h": 0.683,
+    "3h": 0.793,
+    "6h": 0.842,
+    "12h": 0.879,
+    "24h": 0.908
+  },
+  "wrf_control": {
+    "1h": {
+      "arf_pooled": 0.646,
+      "events": 6,
+      "cell_events": 68,
+      "event_min": 0.547,
+      "event_max": 0.736
+    },
+    "3h": {
+      "arf_pooled": 0.836,
+      "events": 6,
+      "cell_events": 66,
+      "event_min": 0.768,
+      "event_max": 0.912
+    },
+    "6h": {
+      "arf_pooled": 0.922,
+      "events": 6,
+      "cell_events": 89,
+      "event_min": 0.877,
+      "event_max": 0.97
+    },
+    "12h": {
+      "arf_pooled": 0.96,
+      "events": 6,
+      "cell_events": 101,
+      "event_min": 0.93,
+      "event_max": 0.987
+    },
+    "24h": {
+      "arf_pooled": 0.992,
+      "events": 6,
+      "cell_events": 107,
+      "event_min": 0.984,
+      "event_max": 1.0
+    }
+  },
+  "wrf_2009_ensemble": {
+    "1h": {
+      "members": 5,
+      "min": 0.496,
+      "max": 0.739
+    },
+    "3h": {
+      "members": 6,
+      "min": 0.627,
+      "max": 0.914
+    },
+    "6h": {
+      "members": 6,
+      "min": 0.795,
+      "max": 0.994
+    },
+    "12h": {
+      "members": 5,
+      "min": 0.891,
+      "max": 0.981
+    },
+    "24h": {
+      "members": 4,
+      "min": 0.945,
+      "max": 0.988
+    }
+  },
+  "decomposition_daily": {
+    "European side": {
+      "FEH": {
+        "scale_factor_1_over_ARF": 1.101,
+        "residual_ERA5_bias": 1.535,
+        "residual_CI90": [
+          1.37,
+          1.73
+        ],
+        "share_of_log_gap_explained_by_scale": 0.18
+      },
+      "WRF": {
+        "scale_factor_1_over_ARF": 1.104,
+        "residual_ERA5_bias": 1.531,
+        "residual_CI90": [
+          1.37,
+          1.72
+        ],
+        "share_of_log_gap_explained_by_scale": 0.19
+      }
+    },
+    "Asian side": {
+      "FEH": {
+        "scale_factor_1_over_ARF": 1.101,
+        "residual_ERA5_bias": 1.28,
+        "residual_CI90": [
+          1.11,
+          1.49
+        ],
+        "share_of_log_gap_explained_by_scale": 0.28
+      },
+      "WRF": {
+        "scale_factor_1_over_ARF": 1.104,
+        "residual_ERA5_bias": 1.277,
+        "residual_CI90": [
+          1.11,
+          1.49
+        ],
+        "share_of_log_gap_explained_by_scale": 0.29
+      }
+    }
+  },
+  "wrf_multistorm_cells": {
+    "1h": {
+      "cells": 31,
+      "arf_mean": 0.582,
+      "min": 0.376,
+      "max": 0.825
+    },
+    "3h": {
+      "cells": 32,
+      "arf_mean": 0.744,
+      "min": 0.503,
+      "max": 0.961
+    },
+    "6h": {
+      "cells": 32,
+      "arf_mean": 0.826,
+      "min": 0.556,
+      "max": 0.978
+    },
+    "12h": {
+      "cells": 32,
+      "arf_mean": 0.877,
+      "min": 0.728,
+      "max": 0.995
+    },
+    "24h": {
+      "cells": 32,
+      "arf_mean": 0.906,
+      "min": 0.719,
+      "max": 0.999
+    }
+  }
+}

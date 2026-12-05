@@ -28,7 +28,7 @@ for m in ${MEMBERS:-e2 e3 e4 e5 e6 e7}; do
   grep -E "^ (mp_physics|bl_pbl_physics|sf_sfclay_physics|cu_physics)|skebs|nens" namelist.input
   if mpirun -np "$NP" ./real.exe >/dev/null 2>&1 && grep -q "SUCCESS COMPLETE REAL" rsl.error.0000 \
      && mpirun -np "$NP" ./wrf.exe >/dev/null 2>&1 && grep -q "SUCCESS COMPLETE WRF" rsl.error.0000; then
-    cp rain10min_d03_${START} ~/cansu/rain10min_d03_${C}.nc
+    mkdir -p ~/runs && cp rain10min_d03_${START} ~/runs/rain10min_d03_${C}.nc
     rm -f wrfout_d01_* wrfout_d02_* wrfinput_d0* wrfbdy_d01     # keep d03 history and the rain file
     echo "== $C OK $(date)"
   else

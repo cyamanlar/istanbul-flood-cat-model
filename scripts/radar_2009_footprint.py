@@ -3,7 +3,7 @@ Spatial scale of the 8-9 September 2009 storm from the MGM Istanbul (Catalca)
 C-band radar (review point: is a 60 km correlation length realistic?).
 
 Input: MGM radar GeoTIFFs (max-reflectivity product, ~7-min scans), obtained
-for research through the ITU department; not redistributed (MGM licence).
+for research; not redistributed (MGM licence).
     python scripts/radar_2009_footprint.py <folder with IST_RADAR_MAX... GeoTIFFs>
 Method: dBZ -> rain rate with Marshall-Palmer Z = 200 R^1.6 (15-55 dBZ),
 accumulated over 8-9 Sep, 2 km blocks, 5-110 km range; spatial

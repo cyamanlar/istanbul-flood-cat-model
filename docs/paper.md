@@ -1,6 +1,6 @@
 # Probabilistic Pluvial Flood Catastrophe Model for Istanbul
 
-Working paper · November 2026 · Version 0.3 (revised 22 November 2026; Section 5.6 on machine learning added 2 December 2026; Section 5.7 on validation against reported floods added 4 December 2026) · Open code and data (MIT licence)
+Working paper · November 2026 · Version 0.3 (revised 22 November 2026; Section 5.6 on machine learning added 2 December 2026; Section 5.7 on validation against reported floods added 4 December 2026; Section 5.8 on point and areal rainfall added 5 December 2026) · Open code and data (MIT licence)
 
 *Subtitle:* ERA5 hazard, building-level exposure and validation against the September 2009 flash flood
 
@@ -8,7 +8,7 @@ Working paper · November 2026 · Version 0.3 (revised 22 November 2026; Section
 
 This paper builds an open, end-to-end probabilistic catastrophe model for pluvial and flash flood in Istanbul and appraises it as a model-validation reviewer would. Its outputs are those an insurer uses: the exceedance probability (EP) curve, the average annual loss (AAL) and the 1-in-200-year loss that Solvency II uses for capital. The hazard is ERA5 annual-maximum daily rainfall for 1950–2025 (76 years, 32 grid cells at 0.25°), fitted with a generalised extreme value (GEV) distribution with a regional shape parameter, and turned into a 50,000-year stochastic event set with spatial correlation. Exposure is an illustrative EUR 5 bn property portfolio across 39 districts and, at building level, 77,819 OpenStreetMap buildings in western Istanbul. Flood zones come from a height-above-nearest-drainage (HAND) index on the 30 m Copernicus DEM, and damage from the JRC European depth-damage functions.
 
-ERA5 misplaces Istanbul's convective storms: on 8–9 September 2009 the gauge/ERA5 ratio over the same 48 hours ranged from 1.5 to 6.3 on the European side and fell below 1 on the Asian side. Against 2,772 news-derived flood reports for 2009–2024 (Google's Groundsource dataset), ERA5 ranks flood days as well as the dam gauges do, but on days with three or more reports in 2011–2024 it exceeded 40 mm on only 6 % of them, against 29 % for the gauges. Its long-run bias is smaller: over 2011–2023 the mean annual maximum daily rainfall at independent IBB dam gauges is 1.69 times ERA5 on the European side and 1.41 times on the Asian side. With these zonal factors, a 40 km correlation length taken from radar and gauges, and a 40-run ensemble over all uncertain inputs, the illustrative portfolio has a central AAL of EUR 1.6 m (90 % range 0.9–3.9 m) and a central 1-in-200 loss of EUR 34 m (24–49 m); the Monte Carlo error of 50,000 years is only ±0.8 m. Under the model's 7 %/°C assumption, +2.5 °C raises the AAL by 119 % and the 1-in-200 loss by 49 %; doubling the values in flood-prone zones raises the 1-in-200 loss more than that.
+ERA5 misplaces Istanbul's convective storms: on 8–9 September 2009 the gauge/ERA5 ratio over the same 48 hours ranged from 1.5 to 6.3 on the European side and fell below 1 on the Asian side. Against 2,772 news-derived flood reports for 2009–2024 (Google's Groundsource dataset), ERA5 ranks flood days as well as the dam gauges do, but on days with three or more reports in 2011–2024 it exceeded 40 mm on only 6 % of them, against 29 % for the gauges. Part of any gauge/ERA5 gap is not an error: a gauge measures a point, ERA5 the mean of a 588 km² cell. Areal reduction factors from the UK Flood Studies Report and, independently, from 1 km WRF simulations of six Istanbul storms agree that this scale effect accounts for a factor of 1.10 in daily rainfall but 1.5–1.7 in hourly rainfall. Its long-run bias is smaller: over 2011–2023 the mean annual maximum daily rainfall at independent IBB dam gauges is 1.69 times ERA5 on the European side and 1.41 times on the Asian side. With these zonal factors, a 40 km correlation length taken from radar and gauges, and a 40-run ensemble over all uncertain inputs, the illustrative portfolio has a central AAL of EUR 1.6 m (90 % range 0.9–3.9 m) and a central 1-in-200 loss of EUR 34 m (24–49 m); the Monte Carlo error of 50,000 years is only ±0.8 m. Under the model's 7 %/°C assumption, +2.5 °C raises the AAL by 119 % and the 1-in-200 loss by 49 %; doubling the values in flood-prone zones raises the 1-in-200 loss more than that.
 
 The drainage threshold, the ERA5 correction and the storm footprint dominate the uncertainty, followed by which locations lie in flood-prone zones. At building level, filling OpenStreetMap gaps with Microsoft footprints doubles the buildings in the Ayamama basin; the 2009 replay then matches the observed depths with a point-wise mean absolute error of 0.40 m but cannot represent culvert blockage. The model is a research prototype and scenario tool, not a pricing tool. The paper closes with a validation scorecard and prioritised recommendations; the v0.3 revision note below lists what changed after expert review.
 
@@ -43,7 +43,7 @@ The model uncertainty is about 30 times the sampling error of 50,000 years. In t
 
 Under this model's assumption of +7 % rainfall per °C, the AAL of the example portfolio rises 61 % at +1.5 °C and 119 % at +2.5 °C, and the 1-in-200 loss 26 % and 49 %. This is a stress test, not a projection for Istanbul. In the simulator, doubling the share of values in flood-prone zones raises the 1-in-200 loss by more than +2.5 °C does: land use matters at least as much as warming.
 
-**Building level and 2009.** With the gap fill the building module covers 145,978 buildings (EUR 160 bn). At four 2009 survey locations the median modelled depth of flooded buildings within 1 km is 0.89, 0.38, 1.25 and 1.46 m against 0.85, 0.87, 1.58 and 2.19 m observed: MAE 0.40 m, bias −0.38 m. The model reproduces the downstream increase, not the 13.75 m culvert backwater at Çobançeşme. The 2009 replay costs EUR 551 m at today's replacement cost, far above the USD 70–175 m reported in 2009; the valuation assumptions (unit costs applied to every footprint) are the most likely cause. The 2009 event is about 1-in-24 years on the building-level EP curve and about 1-in-680 years on the portfolio reference run; this gap shows how much the exposure definition and the missing areal reduction factor change the answer.
+**Building level and 2009.** With the gap fill the building module covers 145,978 buildings (EUR 160 bn). At four 2009 survey locations the median modelled depth of flooded buildings within 1 km is 0.89, 0.38, 1.25 and 1.46 m against 0.85, 0.87, 1.58 and 2.19 m observed: MAE 0.40 m, bias −0.38 m. The model reproduces the downstream increase, not the 13.75 m culvert backwater at Çobançeşme. The 2009 replay costs EUR 551 m at today's replacement cost, far above the USD 70–175 m reported in 2009; the valuation assumptions (unit costs applied to every footprint) are the most likely cause. The 2009 event is about 1-in-28 years on the building-level EP curve (1-in-23 before the areal reduction factor of Section 5.8 was added) and about 1-in-680 years on the portfolio reference run; the areal reduction explains only a small part of this gap, so the exposure definition and the rainfall–stage calibration dominate it.
 
 **Extreme-value checks.** The bootstrap 90 % interval of the GEV 100-year daily rainfall is about ±15 % per cell. A Mann-Kendall test finds no trend in ERA5 annual maxima (2 of 32 cells significant at 5 %; regional mean p = 0.38), unlike the rising station extremes reported for Istanbul (Şen and Aksu, 2021), which ERA5 may smooth out. A peaks-over-threshold GPD fit gives 100-year levels within −15 % to +12 % of the GEV (median ratio 0.98). Losses throughout are insured losses of the illustrative portfolio after the deductible, not economic losses.
 
@@ -135,6 +135,14 @@ x_T = \xi + \frac{\alpha}{k} \left[ 1 - \left( -\ln\left(1 - \tfrac{1}{T}\right)
 ```
 
 **Bias correction.** ERA5 annual maxima are multiplied by a factor b before fitting. b is set from the ratio of station to ERA5 extremes (Section 5.1); the base value is b = 1.8.
+
+**Point and areal rainfall.** A gauge measures rainfall at a point; ERA5 gives the mean over a cell of about 21 × 28 km. Because heavy rain is patchy, the areal extreme is smaller than the point extreme even for a perfect reanalysis. The ratio is the areal reduction factor (ARF), which falls with area and rises with duration (NERC, 1975; Bell, 1976; Svensson and Jones, 2010). The gauge/ERA5 factor b therefore contains two parts, b = (1/ARF) × residual ERA5 bias, and the corrected rainfall is point-scale rainfall. Where the model needs catchment rainfall, the point-scale value is multiplied by the ARF for the catchment area (Section 5.8):
+
+```math
+\mathrm{ARF}(A, D) = 1 - b_A\, D^{-a_A}
+```
+
+with D in hours, A in km² and the coefficients a_A, b_A of Keers and Wescott (1977) as tabulated in Kjeldsen (2007).
 
 **Regional shape and physical bound.** Seventy-six years fix the GEV location and scale of each cell well, but not its tail shape. Cell-by-cell estimates of k ranged from −0.02 to −0.25, and a shape of −0.25 implies daily totals above 1,000 mm at the 1-in-50,000-year level, which is not physical. Following the index-flood idea of regional frequency analysis (Hosking and Wallis, 1997), all cells share the mean shape, k = −0.142, and location and scale are re-estimated with that shape. Simulated daily rainfall is capped at 400 mm, about twice the highest official MGM daily record in the province (199.3 mm, Şile, 1985). Sections 5.5 and 6.4 test both choices.
 
@@ -376,6 +384,49 @@ The largest event days show the gap most clearly: on 23 June 2020, the day with 
 
 This is the clearest gap the validation has found: the model captures flooding along stream corridors (Ayamama, Kağıthane, Küçükçekmece) but misses surface-water flooding in the dense centre. Closing it needs a drainage-capacity term or a 2D surface-flow model on a finer DEM, and, as a data-driven route, an ML classifier of flood occurrence trained on these reports with rainfall, terrain and urban form as predictors.
 
+### 5.8 Point and areal rainfall: how much of the ERA5 gap is scale?
+
+Part of the gap between gauges and ERA5 would remain even if ERA5 were perfect, because a gauge samples a point and ERA5 averages a cell. Section 5.1 corrected the two together. This section separates them (`scripts/areal_reduction.py`, checks in `scripts/areal_reduction_checks.py`).
+
+**Method.** Two independent estimates of the ARF for an ERA5 cell (median area 588 km²) are compared. The first is the Flood Studies Report formula above, derived from UK gauge networks. The second uses the 1 km, 10-minute WRF fields of the six simulated Istanbul storms (2009, 2011, 2015, 2016, 2017, 2026; first 6 h of each run excluded as spin-up). For an area A and duration D, the ARF is the largest areal D-hour total divided by the mean, over the 1 km cells in A, of each cell's largest D-hour total, the ratio of averages of NERC (1975). Two versions differ in which maxima are compared. Within a single storm, all point maxima fall in nearly the same window once D approaches the storm's length, so this ARF tends to 1 and is only an upper bound. Pooling the six storms lets a point's maximum and the area's maximum come from different storms, as they do for the annual maxima behind the gauge/ERA5 factor; this pooled version is the estimate used. Only areas whose mean point maximum exceeds a heavy-rain threshold (15 mm in 1 h to 40 mm in 24 h) are kept; the result is the mean over the 32 ERA5 cells inside the 1 km domain.
+
+*ARF for an ERA5 cell (588 km²). WRF: mean over 32 cells, range across cells in brackets.*
+
+| Duration | FEH (UK gauges) | WRF, six storms pooled | WRF, single storm (upper bound) | Point/cell factor 1/ARF |
+|---:|---:|---:|---:|---:|
+| 1 h | 0.68 | 0.58 (0.38–0.83) | 0.65 | 1.46–1.72 |
+| 3 h | 0.79 | 0.74 (0.50–0.96) | 0.84 | 1.26–1.34 |
+| 6 h | 0.84 | 0.83 (0.56–0.98) | 0.92 | 1.19–1.21 |
+| 12 h | 0.88 | 0.88 (0.73–1.00) | 0.96 | 1.14 |
+| 24 h | 0.908 | 0.906 (0.72–1.00) | 0.99 | 1.10 |
+
+**Validation.** The two independent estimates agree at the daily duration to within 0.002 and at 12 h to within 0.002. They part at short durations, where the Istanbul storms reduce more strongly than the UK formula (0.58 against 0.68 at 1 h), as expected for convective storms of small extent. The pooled ARF is robust: across halving or raising the heavy-rain threshold by half, excluding 0, 6 or 12 h of spin-up, leaving out each storm in turn and replacing the 2009 run by each of the seven ensemble members, the daily ARF stays within 0.90–0.93 and the hourly within 0.53–0.61. The FEH implementation is continuous at the table's area limits and falls with area and rises with duration as it should. Across areas (Figure 11, left), WRF reduces less than FEH below about 100 km²; WRF's effective resolution is several grid lengths, so it is smoother than nature at these scales and its small-area ARFs are biased towards 1. FEH is therefore used where the model needs an ARF, and WRF as a sensitivity.
+
+![Areal reduction factors](../outputs/figures/areal_reduction.png)
+
+*Figure 11. Left: ARF by area and duration, WRF 1 km pooled over six storms (dots, square areas) and FEH (dashed). Centre: ARF for an ERA5 cell. Right: the daily gauge/ERA5 factor split into the point/cell scale effect (1/ARF) and ERA5's own error.*
+
+**Decomposition.** The daily factor of Section 5.1 splits as follows (FEH and WRF give the same result to two decimals):
+
+| Side | Gauge/ERA5 (90 % CI) | Scale effect 1/ARF | Residual ERA5 bias (90 % CI) | Share of the log gap due to scale |
+|---|---:|---:|---:|---:|
+| European | 1.69 (1.51–1.90) | 1.10 | 1.53 (1.37–1.72) | 19 % |
+| Asian | 1.41 (1.22–1.64) | 1.10 | 1.28 (1.11–1.49) | 28 % |
+
+Two qualifications apply. ERA5's effective resolution is coarser than its grid, so it behaves like an average over a larger area; for four cells (2,352 km²) the daily scale effect would be 1.15 instead of 1.10, and the residual bias correspondingly smaller. And the ARF falls with rarity, which the FEH formula ignores; the pooled storms are rarer than a mean annual maximum, so 1.10 is if anything an upper estimate for the mean annual maximum. Within these limits, the scale effect explains about a fifth to a third of the daily gap and ERA5's own error the rest: even an ideal cell average would sit well below the gauges because ERA5 does not resolve convection. For hourly rainfall the picture reverses: the scale effect alone is a factor of 1.5–1.7, so a daily factor must not be applied to hourly intensities.
+
+**Effect on the model.** The portfolio model evaluates rainfall at points and is unchanged. The building module, however, drove the water level of the Ayamama, Haramidere and Alibey systems with the catchment mean of point-scale rainfall, which overstated catchment rainfall (Section 6.3). It now multiplies that mean by the daily ARF for each catchment: 0.949 for Ayamama (74 km², Gülbaz et al., 2019), 0.959 for Haramidere and 0.940 for Alibey (areas of 38 and 124 km², estimated from the mapped channel network scaled to Ayamama's published area). The 2009 replay uses interpolated station rainfall, already an areal estimate, and is unchanged.
+
+*Building-level stochastic results, 145,978 buildings (EUR 160 bn).*
+
+| Catchment rainfall | AAL (EUR m) | 1-in-100 (EUR m) | 1-in-200 (EUR m) | 2009 replay return period |
+|---|---:|---:|---:|---:|
+| Point-scale, no ARF (v0.6) | 108.6 | 1,183 | 1,538 | about 23 years |
+| FEH ARF (reference, v0.7) | 91.6 | 1,084 | 1,420 | about 28 years |
+| WRF ARF (sensitivity) | 101.1 | 1,141 | 1,488 | – |
+
+The ARF lowers the building-level AAL by 16 % and the 1-in-200 loss by 8 %; the effect is larger for frequent events because a small reduction in rainfall matters most close to the 40 mm stage threshold. It does not close the gap to the portfolio model, where the 2009 event is about 1-in-680 years, so the exposure definition and the rainfall–stage calibration remain the main causes of that gap.
+
 ## 6. Discussion
 
 ### 6.1 Coarse rainfall data and urban flash floods
@@ -402,10 +453,10 @@ A natural next step joins them. Convection-permitting WRF runs, or WRF-Hydro dis
 ### 6.3 Limitations
 
 - **Rainfall–depth proxy.** There is no hydraulic routing, river or coastal flooding, or flood defences. The Çobançeşme blockage (13.75 m) cannot be reproduced.
-- **Daily, not hourly, rainfall.** Flash floods respond to hourly intensity; MGM recorded 90 mm in one hour on 9 September 2009 (Gülbaz et al., 2019). Daily totals mix short convective bursts with long frontal rain.
+- **Daily, not hourly, rainfall.** Flash floods respond to hourly intensity; MGM recorded 90 mm in one hour on 9 September 2009 (Gülbaz et al., 2019). Daily totals mix short convective bursts with long frontal rain. An hourly hazard would need its own correction: the point/cell scale effect alone is 1.5–1.7 for one hour (Section 5.8).
 - **One event per year.** The event set holds one dominant event per year, so occurrence and aggregate exceedance curves coincide.
 - **Single bias factor.** One factor (1.8) is applied to all cells and return periods. Quantile mapping with full MGM daily series would correct each part of the distribution separately.
-- **Building-level frequency.** The building module drives river stage with catchment-average rainfall but applies the point-scale bias factor. This overstates catchment rainfall, which is why the 2009 replay appears as a 1-in-20-year event there. An areal reduction factor is the fix.
+- **Building-level frequency.** The building module drives river stage with catchment-average rainfall, while the bias-corrected event set is point-scale. v0.7 applies a daily areal reduction factor per catchment (Section 5.8); the 2009 replay moves from about 1-in-23 to about 1-in-28 years there, still far from the portfolio model, so the remaining gap lies in the exposure and the rainfall–stage calibration.
 - **Calibration and validation share one event.** The rainfall–stage coefficient was tuned to the 2009 Ayamama depths, so the same event cannot also serve as independent validation.
 - **Exposure data.** The portfolio is illustrative. OpenStreetMap building coverage has gaps in parts of Bağcılar and Bahçelievler, and the DEM is a surface model that includes roofs and trees.
 
@@ -416,6 +467,7 @@ Read as a model-validation review, the model is fit for portfolio steering and s
 | Component | Evidence available | Status | Main gap |
 | --- | --- | --- | --- |
 | Rainfall frequency | 76-year ERA5, regional GEV, 5 MGM records | Partly validated | One bias factor; no full station series |
+| Point vs areal rainfall | FEH formula and 1 km WRF, six storms; agree within 0.002 for daily rainfall | Validated for daily rainfall | Hourly ARF from observations; dense gauge network |
 | Spatial dependence | Assumed 60 km correlation length | Not validated | Fit to ERA5 or radar fields |
 | 2009 rainfall footprint | 18 station totals | Validated | Hourly intensity not used |
 | Rainfall → water depth | 2009 Ayamama depths (Gülbaz et al., 2019) | Calibrated, not independently validated | A second, independent event |
@@ -440,7 +492,7 @@ Read as a model-validation review, the model is fit for portfolio steering and s
 **For model development, in priority order:**
 
 1. Quantile mapping with full MGM and AKOM daily and hourly series, replacing the single bias factor.
-2. An areal reduction factor for catchment rainfall in the building module.
+2. Areal reduction factors from a dense gauge or radar network for Istanbul, replacing the UK formula, and hourly factors for an hourly hazard (daily catchment ARF added in v0.7, Section 5.8).
 3. A rainfall–stage relation calibrated per catchment with WRF-Hydro or a 2D hydraulic model, tested on a second, independent event.
 4. Hourly intensity in the hazard, as flash floods respond to sub-daily rainfall.
 5. Damage curves calibrated with Turkish claims data.
@@ -461,7 +513,8 @@ An open catastrophe model built from ERA5, OpenStreetMap and the Copernicus DEM 
 **Future work:**
 
 - [ ] Quantile mapping with full MGM daily series; test ERA5-Land at 0.1°
-- [ ] Areal reduction factor for catchment rainfall in the building module
+- [x] Areal reduction factor for catchment rainfall in the building module (v0.7, Section 5.8)
+- [ ] Istanbul areal reduction factors from AKOM gauges or radar; hourly ARF for an hourly hazard
 - [ ] Calibrate the rainfall–stage relation with WRF or WRF-Hydro discharges for Ayamama and Kağıthane
 - [ ] Fill OSM building gaps with open building-footprint datasets
 - [ ] Run the exported files in Oasis LMF and cross-check in CLIMADA
@@ -473,6 +526,7 @@ An open catastrophe model built from ERA5, OpenStreetMap and the Copernicus DEM 
 
 - Aznar-Siguan, G., Bresch, D.N. (2019). CLIMADA v1: a global weather and climate risk assessment platform. *Geoscientific Model Development*, 12(7), 3085–3097. [doi:10.5194/gmd-12-3085-2019](https://doi.org/10.5194/gmd-12-3085-2019)
 - Çağlar, F., Tan, E., Unal, Y.S. (2011). A high resolution flash flood event simulation in Istanbul using the WRF model. *Geophysical Research Abstracts*, 13, EGU2011-8015. [Abstract](https://meetingorganizer.copernicus.org/EGU2011/EGU2011-8015.pdf)
+- Bell, F.C. (1976). *The areal reduction factor in rainfall frequency estimation.* Institute of Hydrology Report No. 35, Wallingford. [NORA](https://nora.nerc.ac.uk/id/eprint/5751/)
 - Chancibault, K., Anquetin, S., Ducrocq, V., Saulnier, G.-M. (2006). Hydrological evaluation of high-resolution precipitation forecasts of the Gard flash-flood event (8–9 September 2002). *Quarterly Journal of the Royal Meteorological Society*, 132, 1091–1117. [doi:10.1256/qj.04.164](https://doi.org/10.1256/qj.04.164)
 - Chi, M.-H., Chen, C.-J., Kao, S.-C., Liu, J.-J. (2025). Exploring flood predictability in Taiwan through coupled atmospheric–hydrological and high-performance hydrodynamic models. *Journal of Hydrometeorology*, June 2025, 801 ff. [doi:10.1175/JHM-D-24-0126.1](https://doi.org/10.1175/JHM-D-24-0126.1)
 - Copernicus DEM GLO-30 (COP-DEM\_GLO-30-DGED). European Space Agency, Copernicus Programme. [doi:10.5270/ESA-c5d3d65](https://doi.org/10.5270/ESA-c5d3d65)
@@ -491,18 +545,22 @@ An open catastrophe model built from ERA5, OpenStreetMap and the Copernicus DEM 
 - İBB – İstanbul Büyükşehir Belediyesi (2026). Statement of 15 October 2026: AKOM Meteoroloji station totals for the 13–15 October storm. Full text reproduced by ForInvest ([link](https://www.foreks.com/haber/detay/6ad0b9d0390e6a39236ff436/FRKS/tr/ibb-istanbul-da-son-84-yilin-en-yuksek-yagis-rekoruna-ulasildi-15-10-26/)) and Evrensel/ANKA ([link](https://www.evrensel.net/haber/6005085/son-84-yilin-en-yuksek-seviyesi-istanbula-aylik-toplam-yagisin-4-kati-bir-gunde-dustu)). Press copies of an official statement; the original AKOM records are not public.
 - İpek Şenbek, M.C., Kadıoğlu, M., Tan, E. (2026). Synoptic drivers of extreme precipitation in the western Black Sea region: a cluster-based classification (1995–2024). *Theoretical and Applied Climatology*, 157(9), 598. [ITU record](https://research.itu.edu.tr/en/persons/el%C3%A7in-tan/)
 - İstanbul Valiliği (2026). Statement of 14 October 2026 on emergency calls and flooding reports. Anadolu Ajansı wire ([link](https://www.foreks.com/haber/detay/6acfc24524008d7d43743184/AA/tr/istanbul-da-saganak-nedeniyle-2-bin-518-ihbar-yapildi-14-10-26/)).
+- Keers, J.F., Wescott, P. (1977). *A computer-based model for design rainfall in the United Kingdom.* Meteorological Office Scientific Paper No. 36. HMSO, London.
 - Kim, M., Chang, E.-C., Oh, S.-G., Choi, S. (2026). Diagnostic method of inundation using a dynamical hydrological model. *Journal of Hydrology: Regional Studies*, 65, 103391. [doi:10.1016/j.ejrh.2026.103391](https://doi.org/10.1016/j.ejrh.2026.103391)
+- Kjeldsen, T.R. (2007). *The revitalised FSR/FEH rainfall-runoff method.* Flood Estimation Handbook Supplementary Report No. 1. Centre for Ecology & Hydrology, Wallingford. [NORA](https://nora.nerc.ac.uk/id/eprint/2637/)
 - Kobold, M., Brilly, M. (2006). The use of HBV model for flash flood forecasting. *Natural Hazards and Earth System Sciences*, 6, 407–417. [doi:10.5194/nhess-6-407-2006](https://doi.org/10.5194/nhess-6-407-2006)
 - Lenderink, G., van Meijgaard, E. (2008). Increase in hourly precipitation extremes beyond expectations from temperature changes. *Nature Geoscience*, 1(8), 511–514. [doi:10.1038/ngeo262](https://doi.org/10.1038/ngeo262)
 - MGM – Meteoroloji Genel Müdürlüğü (2026). İstanbul'da Afet Koordinasyon Toplantısı Düzenlendi. Press release, 15 October 2026. [https://www.mgm.gov.tr/FILES/Haberler/2026/15-10-afet.pdf](https://www.mgm.gov.tr/FILES/Haberler/2026/15-10-afet.pdf). October 2026 areal precipitation report: [https://mgm.gov.tr/veridegerlendirme/yagis-raporu.aspx?b=a](https://mgm.gov.tr/veridegerlendirme/yagis-raporu.aspx?b=a).
 - MGM, Turkish State Meteorological Service. Official climate statistics, Istanbul (station daily rainfall records). [mgm.gov.tr](https://www.mgm.gov.tr/Veridegerlendirme/il-ve-ilceler-istatistik.aspx?m=ISTANBUL)
 - Mitchell-Wallace, K., Jones, M., Hillier, J., Foote, M. (2017). *Natural Catastrophe Risk Management and Modelling: A Practitioner's Guide.* Wiley-Blackwell. ISBN 978-1-118-90604-0.
+- NERC (1975). *Flood Studies Report*, Vol. II: Meteorological studies. Natural Environment Research Council, London.
 - Nobre, A.D., Cuartas, L.A., Hodnett, M., et al. (2011). Height Above the Nearest Drainage – a hydrologically relevant new terrain model. *Journal of Hydrology*, 404(1–2), 13–29. [doi:10.1016/j.jhydrol.2011.03.051](https://doi.org/10.1016/j.jhydrol.2011.03.051)
 - Önol, B., Kelebek, M.B., Şahinoğlu, S. (2026). Microphysics-based 1-km city-scale ensemble simulations of future extreme precipitation events over Istanbul. EGU General Assembly 2026, EGU26-11191. [Abstract](https://meetingorganizer.copernicus.org/EGU26/EGU26-11191.html)
 - OpenStreetMap contributors. Buildings and waterways, Istanbul. Open Database License (ODbL). [openstreetmap.org](https://www.openstreetmap.org)
 - Papaioannou, G., Varlas, G., Terti, G., et al. (2019). Flood inundation mapping at ungauged basins using coupled hydrometeorological–hydraulic modelling: the catastrophic case of the 2006 flash flood in Volos City, Greece. *Water*, 11, 2328. [doi:10.3390/w11112328](https://doi.org/10.3390/w11112328)
 - Rozalis, S., Morin, E., Yair, Y., Price, C. (2010). Flash flood prediction using an uncalibrated hydrological model and radar rainfall data in a Mediterranean watershed under changing hydrological conditions. *Journal of Hydrology*, 394, 245–255. [doi:10.1016/j.jhydrol.2010.03.021](https://doi.org/10.1016/j.jhydrol.2010.03.021)
 - Şen, K., Aksu, H. (2021). İstanbul için standart süreli gözlenen en büyük yağışların eğilimleri (Trend analysis of observed standard-duration maximum precipitation for Istanbul). *Teknik Dergi*, 32(1), 10495–10514. [doi:10.18400/tekderg.647558](https://doi.org/10.18400/tekderg.647558)
+- Svensson, C., Jones, D.A. (2010). Review of methods for deriving areal reduction factors. *Journal of Flood Risk Management*, 3, 232–245. [doi:10.1111/j.1753-318X.2010.01075.x](https://doi.org/10.1111/j.1753-318X.2010.01075.x)
 - Toros, H., Geertsema, G., Cats, G. (2010). Evaluation of Hirlam and Harmonie precipitation forecasts for the İstanbul flash flood event of September 2009. *HIRLAM Newsletter*, 56, 37–46.
 - Vincendon, B., Ducrocq, V., Dierer, S., et al. (2009). Flash flood forecasting within the PREVIEW project: value of high-resolution hydrometeorological coupled forecast. *Meteorology and Atmospheric Physics*, 103, 115–125. [doi:10.1007/s00703-008-0315-6](https://doi.org/10.1007/s00703-008-0315-6)
 - Westra, S., Alexander, L.V., Zwiers, F.W. (2013). Global increasing trends in annual maximum daily precipitation. *Journal of Climate*, 26(11), 3904–3918. [doi:10.1175/JCLI-D-12-00502.1](https://doi.org/10.1175/JCLI-D-12-00502.1)

@@ -69,6 +69,10 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--data-dir", default=None)
     ap.add_argument("--years", type=int, default=None)
+    ap.add_argument("--arf", choices=["feh", "wrf", "none"], default=None,
+                    help="catchment areal reduction: FEH formula (default from config), the WRF 1 km "
+                         "six-storm values in config, or none (v0.6 behaviour); non-default runs write "
+                         "only outputs/building_level/summary_arf_<choice>.json")
     a = ap.parse_args()
     os.chdir(ROOT)
     cfg = json.load(open("config.json", encoding="utf-8"))
@@ -145,16 +149,34 @@ def main():
     # only buildings that can flood at all at 400 mm/day
     can = (b.stream_factor * bl.stage(400, hz) > b.hand_eff_m).to_numpy()
     bc = b[can].reset_index(drop=True)
+    # point -> catchment: the event set is gauge-calibrated (point scale), so catchment rainfall
+    # for the named river systems is reduced by the areal reduction factor (scripts/areal_reduction.py)
+    ac = cb["hazard"].get("areal_reduction", {})
+    arf_choice = a.arf or ("feh" if ac.get("apply", False) else "none")
+    arf = None
+    if arf_choice == "feh":
+        arf = {k: float(bl.feh_arf(v, ac.get("duration_h", 24))) for k, v in ac["catchment_area_km2"].items()}
+    elif arf_choice == "wrf":
+        arf = {k: float(v) for k, v in ac["wrf_six_storm_arf"].items()}
+    if arf:
+        print("[ARF] catchment areal reduction factors:", {k: round(v, 3) for k, v in arf.items()})
     annual = np.zeros(n_years)
     for i in range(0, n_years, 500):
-        p_drive = bl.driving_rainfall(ev[i:i + 500][:, sc], s, bc)
+        p_drive = bl.driving_rainfall(ev[i:i + 500][:, sc], s, bc, arf)
         annual[i:i + 500] = bl.building_loss(bl.building_depth(p_drive, bc, hz), bc).sum(1)
     rp = financial.loss_at_rp(annual)
     summ = {"hazard_data": "SYNTHETIC_DEMO" if synthetic else "ERA5", "n_buildings": len(b),
             "TIV_EUR": tiv, "buildings_can_flood": int(can.sum()),
+            "catchment_arf_source": arf_choice, "catchment_arf": arf,
             "AAL_EUR": float(annual.mean()), "PML_EUR_by_RP": rp,
             "TVaR_99_5_EUR": financial.tvar(annual, 0.995),
             "validation_2009": val}
+    default_choice = "feh" if ac.get("apply", False) else "none"
+    if arf_choice != default_choice:                     # sensitivity run: keep the reference outputs
+        json.dump(summ, open(f"{OUT}/summary_arf_{arf_choice}.json", "w"), indent=2, default=float)
+        print(f"Sensitivity (ARF = {arf_choice}): AAL EUR {annual.mean() / 1e6:.1f} m | 1-in-100 EUR "
+              f"{rp[100] / 1e6:.0f} m | 1-in-200 EUR {rp[200] / 1e6:.0f} m")
+        return
     json.dump(summ, open(f"{OUT}/summary.json", "w"), indent=2, default=float)
     pd.DataFrame([{"return_period_yrs": k, "loss_EUR": v} for k, v in rp.items()]).round(0) \
         .to_csv(f"{OUT}/pml_by_return_period.csv", index=False)

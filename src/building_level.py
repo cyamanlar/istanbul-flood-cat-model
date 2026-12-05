@@ -213,13 +213,32 @@ def stage(p_mm, hz: dict):
     return hz["stage_m_per_mm"] * np.maximum(0.0, np.asarray(p_mm) - hz["stage_threshold_mm"])
 
 
-def driving_rainfall(p_stream: np.ndarray, s: pd.DataFrame, b: pd.DataFrame) -> np.ndarray:
+def feh_arf(area_km2, duration_h):
+    """Areal reduction factor, ARF = 1 - b D^-a (Keers and Wescott, 1977, FSR/FEH),
+    parameters as tabulated in Kjeldsen (2007, FEH Supplementary Report 1, Table 4.1).
+    area_km2 in km2, duration_h in hours. Areal rainfall = point rainfall x ARF."""
+    A = np.asarray(area_km2, float); L = np.log(A)
+    with np.errstate(invalid="ignore", divide="ignore"):    # np.where evaluates every branch
+        a = np.where(A < 100, np.where(A <= 20, 0.40 - 0.0208 * np.log(4.6 - L), 0.40 - 0.00382 * (4.6 - L) ** 2),
+                     np.where(A < 500, 0.40 - 0.00382 * (4.6 - L) ** 2,
+                              0.40 - 0.0208 * np.log(np.maximum(L - 4.6, 1e-9))))
+    b = np.where(A < 100, 0.0394 * A ** 0.354, np.where(A < 1000, 0.0627 * A ** 0.254, 0.1050 * A ** 0.180))
+    return 1 - b * np.asarray(duration_h, float) ** (-a)
+
+
+def driving_rainfall(p_stream: np.ndarray, s: pd.DataFrame, b: pd.DataFrame,
+                     arf: dict | None = None) -> np.ndarray:
     """Rainfall that drives the water level at each building's stream.
 
     p_stream : (n_events, n_stream_points) daily rainfall at stream points.
     Named river systems (Ayamama, Haramidere, Alibey) respond to the
     catchment-average rainfall along the whole system; small local streams
     respond to the rainfall at the stream point itself.
+    arf : optional {system name: areal reduction factor}. Use it when p_stream is
+    point-scale rainfall (the bias-corrected stochastic event set, calibrated on
+    gauges): the catchment average of a point-scale field is then multiplied by the
+    ARF for the catchment area. Not needed for an interpolated station field
+    (the 2009 replay), whose catchment mean is already an areal estimate.
     """
     sys_codes, sys_idx = np.unique(s["system"].to_numpy(), return_inverse=True)
     drive = p_stream.copy()
@@ -227,7 +246,8 @@ def driving_rainfall(p_stream: np.ndarray, s: pd.DataFrame, b: pd.DataFrame) -> 
         if name == "local":
             continue
         m = sys_idx == k
-        drive[:, m] = p_stream[:, m].mean(axis=1, keepdims=True)
+        f = 1.0 if arf is None else float(arf.get(name, 1.0))
+        drive[:, m] = f * p_stream[:, m].mean(axis=1, keepdims=True)
     j = b["stream_idx"].to_numpy()
     out = np.zeros((p_stream.shape[0], len(b)))
     ok = j >= 0

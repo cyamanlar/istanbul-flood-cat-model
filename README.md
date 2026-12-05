@@ -102,6 +102,12 @@ A first ML component corrects ERA5 daily rainfall with gradient-boosted trees tr
 
 ![ML bias correction](outputs/figures/ml_bias_correction.png)
 
+### Point versus grid-cell rainfall (v0.7)
+
+A gauge measures a point; ERA5 averages a cell of about 588 km², so part of the gauge/ERA5 gap is scale, not error. Areal reduction factors (ARF) from the UK Flood Studies Report formula and, independently, from the 1 km WRF fields of six Istanbul storms agree for daily rainfall (0.908 and 0.906): the scale effect is a factor of **1.10**, so of the daily factor of 1.69 (European side) about 1.53 is ERA5's own error. For one-hour rainfall the scale effect alone is **1.5–1.7**, so a daily factor must not be applied to hourly intensities (`scripts/areal_reduction.py`; robustness checks in `scripts/areal_reduction_checks.py`). The building module now reduces catchment rainfall by the daily ARF of each river system (Ayamama 0.949), which lowers its AAL from EUR 108.6 m to 91.6 m and its 1-in-200 loss from EUR 1,538 m to 1,420 m; the portfolio model, evaluated at points, is unchanged. See Section 5.8 of the paper.
+
+![Areal reduction factors](outputs/figures/areal_reduction.png)
+
 ### Validation against reported floods (v0.6, experimental)
 
 Google's open Groundsource dataset (CC BY 4.0) holds flood reports extracted from news articles; 2,772 fall in Istanbul in 2009–2024 (`scripts/groundsource_validation.py`). ERA5 ranks flood days as well as the dam gauges (ROC AUC 0.81 on days with three or more reports) but under-states their rainfall: it exceeded 40 mm on 6 % of these flood days in 2011–2024, the gauges on 29 %. By district, reported floods concentrate in the dense centre (Fatih, Beyoğlu, Şişli), where the model's HAND flood zones see almost no risk (`scripts/groundsource_districts.py`, Spearman 0.01 against the model's district AAL): the model captures stream-corridor flooding but not surface-water flooding when drainage is overwhelmed. See Section 5.7 of the paper.
@@ -176,6 +182,9 @@ python scripts/bias_matched_period.py     # v0.3 ERA5 factors from IBB dam gauge
 python scripts/ml_bias_correction.py      # v0.5 experimental: ML (boosted trees + quantile mapping) ERA5 correction, leave-one-dam-out
 python scripts/groundsource_validation.py # v0.6 experimental: rainfall vs news-derived flood reports (needs data/external/groundsource, see data/README.md)
 python scripts/groundsource_districts.py  # v0.6 experimental: reported floods by district vs the model's district AAL
+python scripts/areal_reduction.py         # v0.7: point vs grid-cell rainfall, ARF from FEH and 1 km WRF (needs wrf/cases/*/wrf/rain10min_d03_*.nc)
+python scripts/areal_reduction_checks.py  # v0.7: robustness of the ARF (threshold, spin-up, leave-one-storm-out, ensemble)
+python run_building_level.py --arf wrf    # v0.7 sensitivity: catchment ARF from WRF instead of FEH (or --arf none)
 python scripts/era5_event_check.py        # ERA5 on event days, stations per ERA5 cell
 python scripts/sensitivity_uncertainty.py # one-at-a-time sensitivity runs
 python scripts/epistemic_uncertainty.py   # 40-run uncertainty ensemble (~3 min)
@@ -227,7 +236,8 @@ Next steps:
 - [ ] October 2026 event: AKOM hourly gauges and Sentinel-1 flood extent for a depth check
 - [ ] Quantile mapping by season and duration with full MGM and AKOM hourly series; IDF curves for 1–24 h
 - [ ] Projections from EURO-CORDEX and MGM, matched to SSP and period
-- [ ] Areal reduction factor for catchment rainfall
+- [x] Areal reduction factor for catchment rainfall (v0.7)
+- [ ] Istanbul areal reduction factors from AKOM gauges or radar; hourly ARF for an hourly hazard
 - [ ] Catchment-level rainfall–stage calibration with WRF-Hydro or a 2D hydraulic model
 - [ ] Hourly intensity in the hazard
 - [ ] Oasis LMF run and CLIMADA cross-check

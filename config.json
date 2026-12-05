@@ -81,7 +81,24 @@
     },
     "hazard": {
       "stage_m_per_mm": 0.03,
-      "stage_threshold_mm": 40
+      "stage_threshold_mm": 40,
+      "areal_reduction": {
+        "apply": true,
+        "method": "FEH (Keers and Wescott 1977), daily duration; see scripts/areal_reduction.py",
+        "duration_h": 24,
+        "catchment_area_km2": {
+          "Ayamama Deresi": 74,
+          "Haramidere": 38,
+          "Alibey Deresi": 124
+        },
+        "area_source": "Ayamama: published catchment area (Gulbaz et al. 2019). Haramidere, Alibey: convex hull of the mapped channel network scaled by 1.29, the ratio of the published to the hull area for Ayamama (74 / 57.2 km2)",
+        "wrf_six_storm_arf": {
+          "Ayamama Deresi": 0.978,
+          "Haramidere": 0.986,
+          "Alibey Deresi": 0.973
+        },
+        "wrf_six_storm_arf_source": "outputs/tables/arf_multistorm.csv, 24 h, block ARF interpolated in log(area) to each catchment area"
+      }
     },
     "n_sim_years": 10000
   }
