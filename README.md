@@ -24,6 +24,8 @@ An open, end-to-end **probabilistic catastrophe model for flash/pluvial flood in
 
 It shows AAL, the 1-in-200 (Solvency II) loss, TVaR 99.5 %, a 2009-style event loss, the EP curve with the P5–P95 band of the ERA5 correction, and the AAL by district. Under this model's assumptions, +2.5 °C (at 7 %/°C) roughly doubles the AAL of the example portfolio; the same warming with drainage at 100 mm/day and floors raised 0.3 m brings it about 75 % below today's level. Doubling the share of values in flood-prone zones raises the 1-in-200 loss more than +2.5 °C does.
 
+Two further tabs show the evidence: **Validation** (rain on reported flood days, gauges versus ERA5, district maps and a scorecard; [open](https://cyamanlar.github.io/istanbul-flood-cat-model/simulator/#val)) and **Scale (ARF)** (point versus grid-cell rainfall; [open](https://cyamanlar.github.io/istanbul-flood-cat-model/simulator/#arf)), built by `scripts/build_validation_data.py`. `python tests/test_dashboard.py --browser` checks that the page matches the outputs.
+
 The page (`docs/simulator/index.html`) is self-contained and also opens locally by double-click. Its data is built by `scripts/build_simulator_data.py`. The browser engine uses the mean damage ratio, one portfolio and 10,000 years, so its numbers differ from the full Python model.
 
 ## Why this matters

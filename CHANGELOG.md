@@ -2,6 +2,13 @@
 
 Dates are when the change was made. Each entry says what changed, why and with which evidence.
 
+## v0.7.2 – 5 December 2026 – dashboard: validation and scale tabs, automated checks
+
+* Simulator: new **Validation** tab (share of reported flood days whose rain exceeds a chosen threshold, dam gauges versus ERA5, 10–80 mm; maps of reported flood days per 100 km² and model AAL by district, Spearman 0.01; validation scorecard) and **Scale (ARF)** tab (areal reduction factor by area and duration, UK Flood Studies Report formula versus pooled 1 km WRF; split of the gauge/ERA5 factor into scale 1.10 and residual ERA5 error with year-block intervals). Turkish and English; tabs open by link (`#val`, `#arf`).
+* `scripts/build_validation_data.py` builds the tabs' data from the repository outputs (Groundsource days and districts, ARF tables, zonal factors) into `docs/simulator/validation_data.json` and embeds it in the page; it asserts the published 40 mm shares (28.5 % gauges, 6.4 % ERA5).
+* `tests/test_dashboard.py`: the embedded data must match `config.json` and the output tables; with `--browser`, every tab opens in Turkish and English in headless Chromium without script errors and the ARF tool shows 0.908 for an ERA5 cell at 24 h.
+* GitHub Actions workflow `.github/workflows/checks.yml` runs both test files on every push.
+
 ## Unreleased (v0.7.1) – 5 December 2026 – fixes from an independent audit
 
 An independent re-computation of the headline numbers from raw inputs (separate code, stated assumptions, assertions) reproduced 14 of 16 claims exactly and the zonal factors once grouped as in v0.3. It found the following, now fixed.
