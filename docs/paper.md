@@ -1,14 +1,14 @@
 # Probabilistic Pluvial Flood Catastrophe Model for Istanbul
 
-Working paper · November 2026 · Version 0.3 (revised 22 November 2026; Section 5.6 on machine learning added 2 December 2026; Section 5.7 on validation against reported floods added 4 December 2026; Section 5.8 on point and areal rainfall added 5 December 2026) · Open code and data (MIT licence)
+Working paper · November 2026 · Version 0.3 (revised 22 November 2026; Section 5.6 on machine learning added 2 December 2026; Section 5.7 on validation against reported floods added 4 December 2026; Section 5.8 on point and areal rainfall added 5 December 2026; Sections 3–7 brought up to date and uncertainty band widened after an independent audit, 5 December 2026) · Open code and data (MIT licence)
 
 *Subtitle:* ERA5 hazard, building-level exposure and validation against the September 2009 flash flood
 
 ## Abstract
 
-This paper builds an open, end-to-end probabilistic catastrophe model for pluvial and flash flood in Istanbul and appraises it as a model-validation reviewer would. Its outputs are those an insurer uses: the exceedance probability (EP) curve, the average annual loss (AAL) and the 1-in-200-year loss that Solvency II uses for capital. The hazard is ERA5 annual-maximum daily rainfall for 1950–2025 (76 years, 32 grid cells at 0.25°), fitted with a generalised extreme value (GEV) distribution with a regional shape parameter, and turned into a 50,000-year stochastic event set with spatial correlation. Exposure is an illustrative EUR 5 bn property portfolio across 39 districts and, at building level, 77,819 OpenStreetMap buildings in western Istanbul. Flood zones come from a height-above-nearest-drainage (HAND) index on the 30 m Copernicus DEM, and damage from the JRC European depth-damage functions.
+This paper builds an open, end-to-end probabilistic catastrophe model for pluvial and flash flood in Istanbul and appraises it as a model-validation reviewer would. Its outputs are those an insurer uses: the exceedance probability (EP) curve, the average annual loss (AAL) and the 1-in-200-year loss that Solvency II uses for capital. The hazard is ERA5 annual-maximum daily rainfall for 1950–2025 (76 years, 32 grid cells at 0.25°), fitted with a generalised extreme value (GEV) distribution with a regional shape parameter, and turned into a 50,000-year stochastic event set with spatial correlation. Exposure is an illustrative EUR 5 bn property portfolio across 39 districts and, at building level, 145,978 buildings in western Istanbul (OpenStreetMap with Microsoft footprints filling its gaps). Flood zones come from a height-above-nearest-drainage (HAND) index on the 30 m Copernicus DEM, and damage from the JRC European depth-damage functions.
 
-ERA5 misplaces Istanbul's convective storms: on 8–9 September 2009 the gauge/ERA5 ratio over the same 48 hours ranged from 1.5 to 6.3 on the European side and fell below 1 on the Asian side. Against 2,772 news-derived flood reports for 2009–2024 (Google's Groundsource dataset), ERA5 ranks flood days as well as the dam gauges do, but on days with three or more reports in 2011–2024 it exceeded 40 mm on only 6 % of them, against 29 % for the gauges. Part of any gauge/ERA5 gap is not an error: a gauge measures a point, ERA5 the mean of a 588 km² cell. Areal reduction factors from the UK Flood Studies Report and, independently, from 1 km WRF simulations of six Istanbul storms agree that this scale effect accounts for a factor of 1.10 in daily rainfall but 1.5–1.7 in hourly rainfall. Its long-run bias is smaller: over 2011–2023 the mean annual maximum daily rainfall at independent IBB dam gauges is 1.69 times ERA5 on the European side and 1.41 times on the Asian side. With these zonal factors, a 40 km correlation length taken from radar and gauges, and a 40-run ensemble over all uncertain inputs, the illustrative portfolio has a central AAL of EUR 1.6 m (90 % range 0.9–3.9 m) and a central 1-in-200 loss of EUR 34 m (24–49 m); the Monte Carlo error of 50,000 years is only ±0.8 m. Under the model's 7 %/°C assumption, +2.5 °C raises the AAL by 119 % and the 1-in-200 loss by 49 %; doubling the values in flood-prone zones raises the 1-in-200 loss more than that.
+ERA5 misplaces Istanbul's convective storms: on 8–9 September 2009 the gauge/ERA5 ratio over the same 48 hours ranged from 1.5 to 6.3 on the European side and fell below 1 on the Asian side. Against 2,772 news-derived flood reports for 2009–2024 (Google's Groundsource dataset), ERA5 ranks flood days as well as the dam gauges do, but on days with three or more reports in 2011–2024 it exceeded 40 mm on only 6 % of them, against 29 % for the gauges. Part of any gauge/ERA5 gap is not an error: a gauge measures a point, ERA5 the mean of a 588 km² cell. Areal reduction factors from the UK Flood Studies Report and, independently, from 1 km WRF simulations of six Istanbul storms agree that this scale effect accounts for a factor of 1.10 in daily rainfall but 1.5–1.7 in hourly rainfall. Its long-run bias is smaller: over 2011–2023 the mean annual maximum daily rainfall at independent IBB dam gauges is 1.69 times ERA5 on the European side (90 % CI 1.43–1.99, resampling whole years) and 1.41 times on the Asian side (1.11–1.78). With these zonal factors, a 40 km correlation length taken from radar and gauges, and a 40-run ensemble over all uncertain inputs, the illustrative portfolio has a central AAL of EUR 1.8 m (90 % range 0.7–4.2 m) and a central 1-in-200 loss of EUR 34 m (21–54 m); the Monte Carlo error of 50,000 years is only ±0.8 m. Under the model's 7 %/°C assumption, +2.5 °C raises the AAL by 119 % and the 1-in-200 loss by 49 %; doubling the values in flood-prone zones raises the 1-in-200 loss more than that.
 
 The drainage threshold, the ERA5 correction and the storm footprint dominate the uncertainty, followed by which locations lie in flood-prone zones. At building level, filling OpenStreetMap gaps with Microsoft footprints doubles the buildings in the Ayamama basin; the 2009 replay then matches the observed depths with a point-wise mean absolute error of 0.40 m but cannot represent culvert blockage. The model is a research prototype and scenario tool, not a pricing tool. The paper closes with a validation scorecard and prioritised recommendations; the v0.3 revision note below lists what changed after expert review.
 
@@ -22,7 +22,7 @@ This version responds to an expert review of v0.2. The method is unchanged in st
 
 | Item | v0.2 | v0.3 | Evidence |
 |---|---|---|---|
-| ERA5 → station-scale factor | 1.8 everywhere | 1.69 European side, 1.41 Asian side, 1.55 Bosphorus column; P5–P95 ×0.89–1.13 | IBB dam gauges vs ERA5, same years 2011–2023, 7 gauges in 6 cells, 91 station-years |
+| ERA5 → station-scale factor | 1.8 everywhere | 1.69 European side, 1.41 Asian side, 1.55 Bosphorus column; P5–P95 ×0.82–1.22 (whole years resampled; ×0.89–1.13 in the first v0.3 release, which resampled dam-years independently) | IBB dam gauges vs ERA5, same years 2011–2023, 7 gauges in 6 cells, 91 station-years |
 | Basis of the v0.2 factor | 5 MGM all-time records; 2009 comparison | — | The 5 records sit in only 3 ERA5 cells; the 2009 comparison used the ERA5 annual maximum (31 Oct and 12 Sep 2009), not the event days |
 | Spatial correlation length | 60 km | 40 km (tested 20–60 km) | MGM radar, 2009 storm: e-folding about 22 km; dam gauges: daily 51 km, annual maxima 34 km |
 | Building exposure, Ayamama basin | 77,819 OSM buildings | + 68,159 Microsoft footprints with no OSM overlap | OSM held about one third of the buildings in the basin |
@@ -35,11 +35,11 @@ This version responds to an expert review of v0.2. The method is unchanged in st
 
 | Metric | Central (P50) | 90 % range | Reference run | Monte Carlo error (±, 90 %) | v0.2 |
 |---|---:|---:|---:|---:|---:|
-| AAL (EUR m) | 1.6 | 0.9–3.9 | 1.19 | 0.03 | 2.08 |
-| 1-in-200 loss (EUR m) | 34 | 24–49 | 21.9 | 0.8 | 32.2 |
-| TVaR 99.5 % (EUR m) | 53 | 40–77 | 39.8 | 3.4 | 63.7 |
+| AAL (EUR m) | 1.8 | 0.7–4.2 | 1.19 | 0.03 | 2.08 |
+| 1-in-200 loss (EUR m) | 34 | 21–54 | 21.9 | 0.8 | 32.2 |
+| TVaR 99.5 % (EUR m) | 59 | 34–81 | 39.8 | 3.4 | 63.7 |
 
-The model uncertainty is about 30 times the sampling error of 50,000 years. In the ensemble, the drainage threshold, the ERA5 factor and the footprint size explain most of the spread. The central value is above the reference run because the reference portfolio is one of the least flood-exposed realisations; portfolio realisation alone moves the reference 1-in-200 loss between EUR 22 m and 41 m.
+The model uncertainty is about 40 times the sampling error of 50,000 years. In the ensemble, the ERA5 factor (rank correlation with the 1-in-200 loss 0.71), the drainage threshold (−0.41) and the footprint size (0.40) explain most of the spread. The central value is above the reference run because the reference portfolio is one of the least flood-exposed realisations; portfolio realisation alone moves the reference 1-in-200 loss between EUR 22 m and 41 m.
 
 Under this model's assumption of +7 % rainfall per °C, the AAL of the example portfolio rises 61 % at +1.5 °C and 119 % at +2.5 °C, and the 1-in-200 loss 26 % and 49 %. This is a stress test, not a projection for Istanbul. In the simulator, doubling the share of values in flood-prone zones raises the 1-in-200 loss by more than +2.5 °C does: land use matters at least as much as warming.
 
@@ -107,9 +107,10 @@ The study area is Istanbul province, 40.7–41.6°N and 27.9–29.95°E, with th
 | Dataset | Source | Resolution / period | Use |
 | --- | --- | --- | --- |
 | ERA5 hourly total precipitation | Copernicus Climate Data Store (Hersbach et al., 2020) | 0.25°, hourly, 1950–2025 (76 years, 32 cells) | Annual-maximum daily rainfall, GEV fit, stochastic event set |
-| Station daily records | MGM official climate statistics | 5 stations, all-time daily maxima | Bias correction of ERA5 |
+| Station daily records | MGM official climate statistics | 5 stations, all-time daily maxima | First (v0.2) bias check |
+| Dam gauge daily rainfall | IBB open data | 7 water-supply dams, 2011–2024 | Zonal bias factors (v0.3), ML test, flood-day check |
 | 8–9 September 2009 station totals | HIRLAM Newsletter 56 (2010), Table 2 | 18 MGM and AKOM stations | 2009 rainfall footprint, bias check |
-| Building footprints | OpenStreetMap (ODbL) | 77,819 buildings, type, storeys | Building-level exposure |
+| Building footprints | OpenStreetMap (ODbL); Microsoft Global ML Building Footprints (ODbL) | 77,819 OSM buildings + 68,159 Microsoft footprints = 145,978 | Building-level exposure |
 | Waterways and river systems | OpenStreetMap | Ayamama, Haramidere, Alibey and 1,132 smaller streams | Flood-zone (HAND) index |
 | Digital elevation model | Copernicus DEM GLO-30 | 1 arc-second (\~30 m) | Ground and stream elevations |
 | Flood depths, 2009 | Gülbaz et al. (2019) | 5 locations on the Ayamama | Validation |
@@ -134,7 +135,7 @@ The location ξ, scale α and shape k are estimated by L-moments (Hosking, 1990)
 x_T = \xi + \frac{\alpha}{k} \left[ 1 - \left( -\ln\left(1 - \tfrac{1}{T}\right) \right)^{k} \right]
 ```
 
-**Bias correction.** ERA5 annual maxima are multiplied by a factor b before fitting. b is set from the ratio of station to ERA5 extremes (Section 5.1); the base value is b = 1.8.
+**Bias correction.** ERA5 annual maxima are multiplied by a factor b before fitting. b is the ratio of mean annual maxima, gauge to ERA5, at seven IBB dam gauges over the same years, 2011–2023: 1.69 for cells west of 28.75° E, 1.41 for cells east of 29.25° E and their mean, 1.55, for the Bosphorus column (`scripts/bias_matched_period.py`, `outputs/tables/bias_zonal_factors.csv`; v0.2 used 1.8 everywhere). ERA5 daily totals are UTC calendar days, the gauges' days run 07–07 local time; as the factor is estimated and applied on the same ERA5 product the mapping is consistent, but an independent recomputation from the hourly files gives 1.66 (European) and 1.39 (Asian) with UTC days and 1.66 and 1.32 with 07–07 days, a sensitivity well inside the intervals below.
 
 **Point and areal rainfall.** A gauge measures rainfall at a point; ERA5 gives the mean over a cell of about 21 × 28 km. Because heavy rain is patchy, the areal extreme is smaller than the point extreme even for a perfect reanalysis. The ratio is the areal reduction factor (ARF), which falls with area and rises with duration (NERC, 1975; Bell, 1976; Svensson and Jones, 2010). The gauge/ERA5 factor b therefore contains two parts, b = (1/ARF) × residual ERA5 bias, and the corrected rainfall is point-scale rainfall. Where the model needs catchment rainfall, the point-scale value is multiplied by the ARF for the catchment area (Section 5.8):
 
@@ -149,7 +150,7 @@ with D in hours, A in km² and the coefficients a_A, b_A of Keers and Wescott (1
 **Stochastic event set.** 50,000 years are simulated, with one dominant rainfall event per year. Hazard sampling and the illustrative portfolio use separate random streams, so each can be varied on its own. Spatial dependence between cells is a Gaussian copula with exponential decay over distance d:
 
 ```math
-\rho(d) = \exp\left(-\frac{d}{L}\right), \qquad L = 60\ \text{km}
+\rho(d) = \exp\left(-\frac{d}{L}\right), \qquad L = 40\ \text{km}
 ```
 
 **Climate scaling.** Under warming ΔT, rainfall intensities scale with the Clausius–Clapeyron rate of 7 %/°C:
@@ -161,7 +162,7 @@ P' = P \, (1 + 0.07)^{\Delta T}
 ### 4.2 Exposure
 
 - **Portfolio model.** A hypothetical property book of EUR 5 bn is split over 39 districts by population and a commercial-value multiplier, then into 1,505 locations. Each location has an occupancy (residential, commercial, industrial), a building–contents–business-interruption split, and a flood-prone flag (2.5 %, 6 % or 12 % of locations by district class). It is exported in the Oasis Open Exposure Data (OED) format.
-- **Building-level model.** Each of the 77,819 OSM buildings is valued as footprint × storeys × replacement cost (EUR 650, 850 and 550 per m² for residential, commercial and industrial), plus contents (30 %, 50 % and 70 % of building value). Only the ground floor and basement are exposed, a share of min(1, 1.25 / storeys). Total value is EUR 79.6 bn.
+- **Building-level model.** Each of the 145,978 buildings (77,819 from OpenStreetMap and 68,159 Microsoft footprints that fill its gaps) is valued as footprint × storeys × replacement cost (EUR 650, 850 and 550 per m² for residential, commercial and industrial), plus contents (30 %, 50 % and 70 % of building value). Only the ground floor and basement are exposed, a share of min(1, 1.25 / storeys). Total value is EUR 160 bn.
 
 ### 4.3 Vulnerability
 
@@ -197,65 +198,64 @@ VaR 99.5 % is the 1-in-200-year loss used in Solvency II. Tail risk is allocated
 
 - The ERA5 annual maxima are compared with MGM all-time records (as 1-in-75-year ERA5 levels) and with the 2009 station totals.
 - The observed 2009 rainfall is replayed by inverse-distance weighting of 18 station totals published in HIRLAM Newsletter 56 (2010, Table 2) (the larger of 8 and 9 September). Modelled depths on the Ayamama are compared with Gülbaz et al. (2019), and event loss with the reported economic loss.
-- Sensitivity runs vary the bias factor from 1.0 to 2.2.
+- Sensitivity runs vary each assumption alone (Section 5.5), and a 40-run ensemble varies all of them together.
 
 ## 5. Results
 
 ### 5.1 ERA5 against station observations
 
-ERA5 extremes are about half of station extremes in Istanbul, and the 2009 flash flood is barely visible in ERA5. Across the 32 cells, the ERA5 mean annual maximum is 38 mm, the mean 1-in-100-year level 88 mm and the mean 1-in-200-year level 101 mm. The largest ERA5 annual maximum in 76 years is 124 mm (2011).
+ERA5 extremes are well below station extremes in Istanbul, and the 2009 flash flood is barely visible in ERA5. The first check (v0.2) compared five MGM all-time records with ERA5 levels and the 2009 station totals:
 
 | Comparison | Stations | Station / ERA5 ratio, median | Range |
 | --- | --- | --- | --- |
 | MGM all-time daily record vs ERA5 1-in-75-year level | 5 | 2.0 | 1.4–2.6 |
 | 8–9 Sept 2009 station total vs ERA5 2009 maximum | 17 | 1.6 | 0.2–6.3 |
 
-The 2009 ratios are largest at the convective core: Olimpiyat 175 mm vs 28 mm (6.3×), Çatalca 204 mm vs 43 mm (4.8×) and Hadımköy 114 mm vs 28 mm (4.1×). East of the Bosphorus, where little rain fell, ERA5 is higher than the stations.
+The 2009 ratios are largest at the convective core: Olimpiyat 175 mm vs 28 mm (6.3×), Çatalca 204 mm vs 43 mm (4.8×) and Hadımköy 114 mm vs 28 mm (4.1×). East of the Bosphorus, where little rain fell, ERA5 is higher than the stations. The five records sit in only three ERA5 cells and compare a record with a modelled return level, so the model's factors come from a matched-period comparison instead.
 
 ![ERA5 vs station rainfall in Istanbul](../outputs/figures/06_era5_vs_stations.png)
 
 *Figure 1. ERA5 (0.25°) against MGM station rainfall: all-time daily records vs the ERA5 1-in-75-year level (left), and 8–9 September 2009 station totals vs the ERA5 2009 maximum in the same cell (right).*
 
-The bias factor is the most influential assumption in the model:
+**Matched-period factors.** Over the same years, 2011–2023, the mean annual maximum daily rainfall at seven IBB dam gauges is compared with the ERA5 annual maximum of the cell that contains each dam (91 dam-years):
 
-| Bias factor | Mean 1-in-200 rainfall (mm) | AAL (EUR m) | AAL (‰ TIV) | 1-in-200 loss (EUR m) | 1-in-200 (% TIV) |
-| --- | --- | --- | --- | --- | --- |
-| 1.0 (raw ERA5) | 100 | 0.10 | 0.02 | 5.3 | 0.11 |
-| 1.4 | 140 | 0.61 | 0.12 | 16.8 | 0.34 |
-| **1.8 (base)** | **180** | **2.08** | **0.42** | **32.2** | **0.64** |
-| 2.2 | 220 | 5.05 | 1.01 | 54.0 | 1.08 |
+| Zone | Dams | Dam-years | Gauge / ERA5 | 90 % CI, dam-years resampled | 90 % CI, whole years resampled |
+| --- | --- | ---: | ---: | --- | --- |
+| European side (west of 29° E) | Terkos, Büyükçekmece, Sazlıdere, Alibey | 52 | 1.69 | 1.51–1.90 | 1.43–1.99 |
+| Asian side | Ömerli, Darlık, Elmalı | 39 | 1.41 | 1.21–1.64 | 1.11–1.78 |
+| Bosphorus column | mean of the two | – | 1.55 | – | – |
 
-Raw ERA5 understates the AAL by a factor of 20 and the 1-in-200 loss by a factor of 6 relative to the base case. With the regional GEV shape (k = −0.142), the corrected 1-in-200 daily rainfall ranges from 166 mm to 206 mm across the 32 cells.
+The dams see the same storms each year, so the interval that resamples whole years is the honest one; it is 40–55 % wider and sets the ensemble's ±band of ×0.82–1.22 (Section 5.5). The ratio also changes along the distribution: for the pooled annual maxima it is 1.30 at the 25th percentile, 1.49 at the median and 1.84 at the 75th, and gauge and ERA5 rank the years only weakly alike (Spearman 0.35). A single factor per zone is therefore a first-order correction (Section 6.3). With the regional GEV shape (k = −0.142), the corrected 1-in-200 daily rainfall ranges from 131 mm to 193 mm across the 32 cells. Without any factor, the reference portfolio's AAL would be EUR 0.10 m instead of 1.19 m and its 1-in-200 loss EUR 5.2 m instead of 21.9 m.
 
 ### 5.2 Portfolio results
 
-The illustrative EUR 5 bn portfolio has an AAL of EUR 2.1 m and a 1-in-200 loss of EUR 32.2 m, 0.64 % of insured value (gross of a 1 % deductible, 50,000 simulated years).
+The reference run of the illustrative EUR 5 bn portfolio has an AAL of EUR 1.19 m and a 1-in-200 loss of EUR 21.9 m, 0.44 % of insured value (gross of a 1 % deductible, 50,000 simulated years). The 40-run ensemble over all uncertain inputs puts the central 1-in-200 loss at EUR 34 m (90 % range 21–54 m; revision note).
 
 | Metric | Gross loss (EUR m) | % of TIV |
 | --- | --- | --- |
-| AAL | 2.08 | 0.042 |
-| 1-in-10 | 6.1 | 0.12 |
-| 1-in-25 | 12.9 | 0.26 |
-| 1-in-50 | 18.8 | 0.38 |
-| 1-in-100 | 25.1 | 0.50 |
-| **1-in-200 (VaR 99.5 %)** | **32.2** | **0.64** |
-| 1-in-500 | 48.1 | 0.96 |
-| TVaR 99.5 % | 63.7 | 1.27 |
-| 2009-style scenario | 35.5 | ≈ 1-in-260 years |
+| AAL | 1.19 | 0.024 |
+| 1-in-10 | 3.35 | 0.07 |
+| 1-in-25 | 7.96 | 0.16 |
+| 1-in-50 | 12.1 | 0.24 |
+| 1-in-100 | 16.7 | 0.33 |
+| **1-in-200 (VaR 99.5 %)** | **21.9** | **0.44** |
+| 1-in-500 | 30.9 | 0.62 |
+| TVaR 99.5 % | 39.8 | 0.80 |
+| 2009-style scenario | 35.5 | ≈ 1-in-680 years |
 
 ![Exceedance probability curve](../outputs/figures/03_ep_curve.png)
 
-*Figure 2. Exceedance probability curve of the illustrative portfolio under current climate, +1.5 °C and +2.5 °C (ERA5 × 1.8, 50,000 years).*
+*Figure 2. Exceedance probability curve of the illustrative portfolio under current climate, +1.5 °C and +2.5 °C (ERA5 with the zonal factors, 50,000 years).*
 
-In the portfolio model, the district ranking depends mainly on which locations carry a flood-prone flag, an exposure assumption rather than a hazard result. In the base realisation, five districts carry a third of TVaR 99.5 %. The building-level module (Section 5.3) gives the data-driven view of where flood depth concentrates.
+In the portfolio model, the district ranking depends mainly on which locations carry a flood-prone flag, an exposure assumption rather than a hazard result. In the reference realisation, five districts carry 45 % of TVaR 99.5 %. The building-level module (Section 5.3) gives the data-driven view of where flood depth concentrates.
 
 | District | TIV (EUR m) | AAL (‰ TIV) | Co-TVaR 99.5 % (EUR m) |
 | --- | --- | --- | --- |
-| Esenyurt | 297 | 0.57 | 5.8 |
-| Arnavutköy | 94 | 3.09 | 4.0 |
-| Küçükçekmece | 239 | 0.44 | 4.0 |
-| Üsküdar | 177 | 0.62 | 4.0 |
-| Bahçelievler | 186 | 0.71 | 3.8 |
+| Esenyurt | 297 | 0.43 | 5.2 |
+| Küçükçekmece | 239 | 0.33 | 3.4 |
+| Bahçelievler | 186 | 0.54 | 3.3 |
+| Arnavutköy | 94 | 2.34 | 3.1 |
+| Bağcılar | 223 | 0.31 | 2.9 |
 
 ![Tail risk by district](../outputs/figures/04_tail_risk_by_district.png)
 
@@ -265,9 +265,9 @@ In the portfolio model, the district ranking depends mainly on which locations c
 
 | Scenario | Rainfall intensity | AAL (EUR m) | 1-in-200 (EUR m) |
 | --- | --- | --- | --- |
-| Current climate | — | 2.1 | 32.2 |
-| +1.5 °C | +10.7 % | 3.3 (+59 %) | 40.8 (+27 %) |
-| +2.5 °C | +18.4 % | 4.4 (+113 %) | 49.5 (+53 %) |
+| Current climate | — | 1.19 | 21.9 |
+| +1.5 °C | +10.7 % | 1.91 (+61 %) | 27.6 (+26 %) |
+| +2.5 °C | +18.4 % | 2.61 (+119 %) | 32.7 (+49 %) |
 
 ![Climate stress test](../outputs/figures/05_climate_stress_test.png)
 
@@ -280,49 +280,51 @@ Replaying the observed 2009 rainfall reproduces the observed Ayamama flood depth
 | Quantity | Gülbaz et al. (2019), 2009 event | This model, 2009 replay |
 | --- | --- | --- |
 | Depth at İkitelli OSB, Atatürk, İnönü, Evren | 0.85, 0.87, 1.58, 2.19 m | Main-channel stage 1.89 m |
-| Depth at flooded buildings on the Ayamama | Watermarks \~1 m (Atatürk), \~2 m (Evren) | 420 buildings; median 0.36 m, 90th percentile 1.48 m, maximum 1.78 m |
+| Depth at flooded buildings on the Ayamama | Watermarks \~1 m (Atatürk), \~2 m (Evren) | 1,577 buildings; median 0.75 m, 90th percentile 1.68 m, maximum 1.88 m |
 | Çobançeşme | 13.75 m, highway culvert blocked | Not reproduced: needs a hydraulic model |
 
 ![Modelled 2009 flood depths in the Ayamama valley](../outputs/building_level/bl_02_depths_2009_ayamama.png)
 
-*Figure 5. Modelled water depth at buildings in the Ayamama valley for the observed 8–9 September 2009 rainfall. Grey: OSM buildings; blank band: missing OSM coverage.*
+*Figure 5. Modelled water depth at buildings in the Ayamama valley for the observed 8–9 September 2009 rainfall (OpenStreetMap and Microsoft footprints).*
 
 ![2009 validation](../outputs/building_level/bl_03_validation_2009.png)
 
 *Figure 6. Modelled Ayamama depths against the 2009 depths of Gülbaz et al. (2019).*
 
-Across western Istanbul, 2,235 buildings flood in the replay, with an economic loss of EUR 261 m at today's replacement cost. The reported economic loss in 2009 was USD 70–175 m in 2009 prices, so the model is of the same order and on the high side.
+Point by point, at the four survey locations, the median modelled depth of flooded buildings within 1 km is 0.89, 0.38, 1.25 and 1.46 m against 0.85, 0.87, 1.58 and 2.19 m observed: mean absolute error 0.40 m, bias −0.38 m. Across western Istanbul, 4,514 buildings flood in the replay, with an economic loss of EUR 551 m at today's replacement cost. The reported economic loss in 2009 was USD 70–175 m in 2009 prices, so the model overstates it three to eight times; unit replacement costs applied to every footprint are the most likely cause.
 
 ### 5.4 Building-level stochastic results
 
-On 77,819 buildings worth EUR 79.6 bn, 11,587 can flood at all. The economic AAL is EUR 60.9 m, the 1-in-100 loss EUR 644 m and the 1-in-200 loss EUR 863 m. On this curve the 2009 replay (EUR 261 m) sits at about 1-in-20 years, against about 1-in-260 in the portfolio model. Section 6.3 explains the gap.
+On 145,978 buildings worth EUR 160 bn, 22,793 can flood at all. With the catchment areal reduction factor of Section 5.8, the economic AAL is EUR 91.6 m, the 1-in-100 loss EUR 1,084 m and the 1-in-200 loss EUR 1,420 m. On this curve the 2009 replay (EUR 551 m) sits at about 1-in-28 years, against about 1-in-680 in the portfolio model. Section 6.3 explains the gap.
 
 ### 5.5 Uncertainty and sensitivity
 
-The 1-in-200 loss is most sensitive to the rainfall bias correction and to exposure detail; hazard sampling noise is small. Each assumption below was varied with all others at base values (50,000 years).
+The 1-in-200 loss is most sensitive to the rainfall bias correction and to exposure detail; hazard sampling noise is small. Each assumption below was varied with all others at the reference values (50,000 years; `outputs/tables/sensitivity_uncertainty.csv`).
 
 | Assumption | Values tested | AAL (EUR m) | 1-in-200 (EUR m) |
 | --- | --- | --- | --- |
-| ERA5 bias factor | 1.4 / 2.2 | 0.61 / 5.05 | 16.8 / 54.0 |
-| Portfolio realisation (flood-prone flags, location sizes) | 6 draws | 2.08–3.22 | 32.2–56.7 |
-| Drainage capacity, flood-prone zone | −20 % / +20 % | 3.78 / 1.22 | 38.3 / 26.3 |
-| Depth coefficient | −20 % / +20 % | 1.48 / 2.71 | 24.9 / 38.3 |
-| Correlation length | 30 / 120 km | 2.08 / 2.09 | 27.1 / 37.1 |
-| Secondary uncertainty CV | 0 / 0.8 | 2.08 / 2.10 | 31.8 / 33.1 |
-| GEV shape | cell-by-cell | 2.00 | 31.0 |
-| Rainfall cap | 300 / 600 mm | 2.04 / 2.09 | 31.5 / 32.1 |
-| Hazard sampling | 4 random seeds | 2.05–2.12 | 31.3–33.0 |
-| Simulation length | 10,000 years | 2.08 | 32.2 |
+| Reference run | zonal factors, 40 km | 1.19 | 21.9 |
+| ERA5 factor multiplier | ×0.82 / ×1.22 | 0.44 / 2.97 | 13.5 / 35.1 |
+| Portfolio realisation (flood-prone flags, location sizes) | 6 draws | 1.19–1.88 | 21.9–41.2 |
+| Drainage capacity, flood-prone zone | −20 % / +20 % | 2.25 / 0.67 | 27.0 / 17.4 |
+| Depth coefficient | −20 % / +20 % | 0.84 / 1.55 | 17.1 / 26.8 |
+| Correlation length | 20 / 60 km | 1.18 / 1.19 | 17.9 / 24.0 |
+| Correlation length | 30 / 120 km | 1.18 / 1.19 | 20.2 / 27.7 |
+| Secondary uncertainty CV | 0 / 0.8 | 1.18 / 1.20 | 21.5 / 22.7 |
+| GEV shape | cell-by-cell | 1.12 | 20.9 |
+| Rainfall cap | 300 / 600 mm | 1.17 / 1.19 | 21.6 / 21.9 |
+| Hazard sampling | 4 random seeds | 1.16–1.21 | 20.9–22.5 |
+| Simulation length | 10,000 years | 1.18 | 22.2 |
 
 Three points matter for a model user:
 
-- **Correlation drives the tail, not the mean.** Changing the correlation length leaves the AAL unchanged but moves the 1-in-200 loss by −16 % to +15 %.
-- **Drainage capacity drives frequency.** A 20 % lower capacity raises the AAL by 82 % but the 1-in-200 loss by only 19 %.
-- **Random streams must be separated.** An early version drew the event set and the illustrative portfolio from one random stream. The AAL then appeared to vary from EUR 2.0 m to 3.9 m between seeds, but the variation came from the portfolio, not the hazard. With separate streams, hazard sampling noise is ±3 %. Regional shape and the 400 mm cap change the results by less than 5 % and remove implausible rainfall from the event set. TVaR 99.5 % still needs at least 50,000 years: at 10,000 years it is EUR 53.8 m against 63.7 m.
+- **Correlation drives the tail, not the mean.** Changing the correlation length from 20 to 120 km leaves the AAL unchanged but moves the 1-in-200 loss by −18 % to +26 %.
+- **Drainage capacity drives frequency.** A 20 % lower capacity raises the AAL by 89 % but the 1-in-200 loss by only 23 %.
+- **Random streams must be separated.** In v0.2 the event set and the illustrative portfolio were drawn from one random stream, and the AAL appeared to vary from EUR 2.0 m to 3.9 m between seeds; the variation came from the portfolio, not the hazard. With separate streams, hazard sampling noise is about ±3 %. Regional shape and the 400 mm cap change the results by less than 6 % and remove implausible rainfall from the event set. TVaR 99.5 % still needs at least 50,000 years: at 10,000 years it is EUR 34.5 m against 39.8 m.
 
 ![Uncertainty tornado](../outputs/figures/07_uncertainty_tornado.png)
 
-*Figure 7. Range of the 1-in-200 gross loss when each assumption is varied alone. Orange line: base case (EUR 32.2 m).*
+*Figure 7. Range of the 1-in-200 gross loss when each assumption is varied alone. Orange line: reference run (EUR 21.9 m).*
 
 ### 5.6 Machine-learning correction of ERA5 (experimental)
 
@@ -410,8 +412,8 @@ Part of the gap between gauges and ERA5 would remain even if ERA5 were perfect, 
 
 | Side | Gauge/ERA5 (90 % CI) | Scale effect 1/ARF | Residual ERA5 bias (90 % CI) | Share of the log gap due to scale |
 |---|---:|---:|---:|---:|
-| European | 1.69 (1.51–1.90) | 1.10 | 1.53 (1.37–1.72) | 19 % |
-| Asian | 1.41 (1.22–1.64) | 1.10 | 1.28 (1.11–1.49) | 28 % |
+| European | 1.69 (1.43–1.99) | 1.10 | 1.53 (1.30–1.81) | 19 % |
+| Asian | 1.41 (1.11–1.78) | 1.10 | 1.28 (1.01–1.62) | 28 % |
 
 Two qualifications apply. ERA5's effective resolution is coarser than its grid, so it behaves like an average over a larger area; for four cells (2,352 km²) the daily scale effect would be 1.15 instead of 1.10, and the residual bias correspondingly smaller. And the ARF falls with rarity, which the FEH formula ignores; the pooled storms are rarer than a mean annual maximum, so 1.10 is if anything an upper estimate for the mean annual maximum. Within these limits, the scale effect explains about a fifth to a third of the daily gap and ERA5's own error the rest: even an ideal cell average would sit well below the gauges because ERA5 does not resolve convection. For hourly rainfall the picture reverses: the scale effect alone is a factor of 1.5–1.7, so a daily factor must not be applied to hourly intensities.
 
@@ -433,9 +435,9 @@ The ARF lowers the building-level AAL by 16 % and the 1-in-200 loss by 8 %; the 
 
 The ERA5 result agrees with the forecasting literature: coarse or smoothed rainfall misses the convective core that drives urban flash floods. For the same 2009 event, Yucel (2015) found that radar and WRF rainfall produced only a 25-year flood on the Ayamama, while gauge rainfall produced a flood above the 500-year level. Here, ERA5 at 0.25° shows 28 mm where Olimpiyat measured 175 mm. Studies with WRF-Hydro reach the same conclusion: streamflow skill depends first on where and how much rain the atmospheric model places (Yucel et al., 2015a).
 
-The portfolio model rates a 2009-style event at about 1-in-260 years. This is consistent with the gauge-based estimate of a flood above the 500-year return period (Yucel, 2015), given that the portfolio model works at district rather than catchment scale.
+The portfolio model rates a 2009-style event at about 1-in-680 years. This is consistent with the gauge-based estimate of a flood above the 500-year return period (Yucel, 2015), given that the portfolio model works at district rather than catchment scale.
 
-For insurance, this matters more than any other assumption. A model built on raw reanalysis would set a technical premium about 20 times too low and a flood capital charge about 6 times too low. Global reanalysis is a sound backbone for an event set, but for urban flash flood it has to be calibrated to local stations.
+For insurance, this matters more than any other assumption. A model built on raw reanalysis would set a technical premium about 12 times too low and a flood capital charge about 4 times too low (AAL EUR 0.10 m against 1.19 m, 1-in-200 loss 5.2 m against 21.9 m). Global reanalysis is a sound backbone for an event set, but for urban flash flood it has to be calibrated to local stations.
 
 ### 6.2 Where WRF and WRF-Hydro fit
 
@@ -455,7 +457,7 @@ A natural next step joins them. Convection-permitting WRF runs, or WRF-Hydro dis
 - **Rainfall–depth proxy.** There is no hydraulic routing, river or coastal flooding, or flood defences. The Çobançeşme blockage (13.75 m) cannot be reproduced.
 - **Daily, not hourly, rainfall.** Flash floods respond to hourly intensity; MGM recorded 90 mm in one hour on 9 September 2009 (Gülbaz et al., 2019). Daily totals mix short convective bursts with long frontal rain. An hourly hazard would need its own correction: the point/cell scale effect alone is 1.5–1.7 for one hour (Section 5.8).
 - **One event per year.** The event set holds one dominant event per year, so occurrence and aggregate exceedance curves coincide.
-- **Single bias factor.** One factor (1.8) is applied to all cells and return periods. Quantile mapping with full MGM daily series would correct each part of the distribution separately.
+- **One factor per zone.** One factor per side of the Bosphorus is applied to all return periods, though the gauge/ERA5 ratio rises from 1.30 to 1.84 between the 25th and 75th percentiles of the annual maxima (Section 5.1). It rests on 7 gauges and 13 years; its interval is wide (European side 1.43–1.99) and is carried into the ensemble. Quantile mapping with full MGM and AKOM series would correct each part of the distribution separately.
 - **Building-level frequency.** The building module drives river stage with catchment-average rainfall, while the bias-corrected event set is point-scale. v0.7 applies a daily areal reduction factor per catchment (Section 5.8); the 2009 replay moves from about 1-in-23 to about 1-in-28 years there, still far from the portfolio model, so the remaining gap lies in the exposure and the rainfall–stage calibration.
 - **Calibration and validation share one event.** The rainfall–stage coefficient was tuned to the 2009 Ayamama depths, so the same event cannot also serve as independent validation.
 - **Exposure data.** The portfolio is illustrative. OpenStreetMap building coverage has gaps in parts of Bağcılar and Bahçelievler, and the DEM is a surface model that includes roofs and trees.
@@ -466,15 +468,15 @@ Read as a model-validation review, the model is fit for portfolio steering and s
 
 | Component | Evidence available | Status | Main gap |
 | --- | --- | --- | --- |
-| Rainfall frequency | 76-year ERA5, regional GEV, 5 MGM records | Partly validated | One bias factor; no full station series |
+| Rainfall frequency | 76-year ERA5, regional GEV; matched-period factors from 7 dam gauges, 91 dam-years | Partly validated | One factor per zone; 13 years; no full station series |
 | Point vs areal rainfall | FEH formula and 1 km WRF, six storms; agree within 0.002 for daily rainfall | Validated for daily rainfall | Hourly ARF from observations; dense gauge network |
-| Spatial dependence | Assumed 60 km correlation length | Not validated | Fit to ERA5 or radar fields |
+| Spatial dependence | 40 km correlation length from 2009 radar (22 km) and dam gauges (34–51 km) | Partly validated | One radar event; more radar storms |
 | 2009 rainfall footprint | 18 station totals | Validated | Hourly intensity not used |
 | Rainfall → water depth | 2009 Ayamama depths (Gülbaz et al., 2019) | Calibrated, not independently validated | A second, independent event |
 | Depth → damage | JRC European curves | Not validated for Turkey | Turkish claims data |
 | Exposure | Illustrative book; OSM buildings | Not representative of a real book | Insurer data; OSM gaps |
 | Financial terms | Location deductible and limit | Simplified | Policy and reinsurance structures |
-| Event loss vs history | 2009: EUR 261 m modelled vs USD 70–175 m reported | Same order of magnitude | Insured-loss data from the insurance industry |
+| Event loss vs history | 2009: EUR 551 m modelled (building level) vs USD 70–175 m reported | Overstated three to eight times | Valuation of buildings; insured-loss data from the insurance industry |
 | Flood occurrence | 2,772 news-derived flood reports, 2009–2024 (Groundsource) | Partly validated: ERA5 ranks flood days well (AUC 0.81) but under-states their rainfall | Reports, not depths; news coverage bias |
 | Flood location | Same reports by district, 2009–2025 | Not matched (Spearman 0.01): central districts flood without low-lying land | Drainage capacity; surface-water flooding |
 
@@ -483,15 +485,15 @@ Read as a model-validation review, the model is fit for portfolio steering and s
 **For underwriting, accumulation and capital:**
 
 1. **Calibrate before pricing.** Do not price Istanbul flash flood on raw reanalysis; calibrate rainfall to MGM and municipal (AKOM) gauges.
-2. **Capture flood-zone attributes at the point of sale.** Exposure detail moves the 1-in-200 loss by up to 75 %. Ground-floor height, basement use and distance to the nearest stream should be captured at underwriting.
+2. **Capture flood-zone attributes at the point of sale.** Exposure detail moves the 1-in-200 loss by up to 90 %. Ground-floor height, basement use and distance to the nearest stream should be captured at underwriting.
 3. **Control accumulation along stream corridors.** Corridors such as Ayamama, Kağıthane and Haramidere concentrate depth; zonal sums insured should be monitored there.
-4. **Report capital as a range.** Present the 1-in-200 loss with its uncertainty band (here EUR 17–57 m) and use TVaR alongside VaR in the ORSA.
+4. **Report capital as a range.** Present the 1-in-200 loss with its uncertainty band (here EUR 21–54 m) and use TVaR alongside VaR in the ORSA.
 5. **Load for climate trend.** A +2.5 °C climate roughly doubles the AAL; pricing and reinsurance purchase should include a trend loading.
 6. **Recognise infrastructure risk.** The Çobançeşme depth came from a blocked culvert. Culvert maintenance and drainage upgrades are risk-mitigation levers worth reflecting in pricing.
 
 **For model development, in priority order:**
 
-1. Quantile mapping with full MGM and AKOM daily and hourly series, replacing the single bias factor.
+1. Quantile mapping with full MGM and AKOM daily and hourly series, replacing one factor per zone.
 2. Areal reduction factors from a dense gauge or radar network for Istanbul, replacing the UK formula, and hourly factors for an hourly hazard (daily catchment ARF added in v0.7, Section 5.8).
 3. A rainfall–stage relation calibrated per catchment with WRF-Hydro or a 2D hydraulic model, tested on a second, independent event.
 4. Hourly intensity in the hazard, as flash floods respond to sub-daily rainfall.
@@ -504,11 +506,12 @@ Read as a model-validation review, the model is fit for portfolio steering and s
 
 An open catastrophe model built from ERA5, OpenStreetMap and the Copernicus DEM produces insurance-grade flood metrics for Istanbul, provided the rainfall is calibrated to local stations.
 
-1. ERA5 represents Istanbul rainfall extremes at about half their station value. Without correction, the AAL is understated about 20 times and the 1-in-200 loss about 6 times.
-2. With a bias factor of 1.8, the illustrative EUR 5 bn portfolio has an AAL of EUR 2.1 m (0.42 ‰) and a 1-in-200 loss of EUR 32.2 m (0.64 %).
-3. The 2009 replay gives an Ayamama stage of 1.89 m, within the published 0.85–2.19 m, and a loss of the same order as reported.
-4. A +2.5 °C climate raises the AAL by 113 % and the 1-in-200 loss by 53 %.
-5. Bias correction and exposure detail dominate the uncertainty (1-in-200 loss EUR 17–57 m); hazard sampling noise is ±3 % at 50,000 years.
+1. Mean annual-maximum daily rainfall at dam gauges is 1.69 times ERA5 on the European side and 1.41 times on the Asian side. About 1.10 of that is the point-versus-cell scale and the rest ERA5's own error (Section 5.8). Without correction, the AAL is understated about 12 times and the 1-in-200 loss about 4 times.
+2. With these factors, the reference run of the illustrative EUR 5 bn portfolio has an AAL of EUR 1.19 m (0.24 ‰) and a 1-in-200 loss of EUR 21.9 m (0.44 %); the ensemble's central 1-in-200 loss is EUR 34 m (90 % range 21–54 m).
+3. The 2009 replay gives an Ayamama stage of 1.89 m, within the published 0.85–2.19 m, and depths with a mean absolute error of 0.40 m, but it overstates the reported loss three to eight times.
+4. A +2.5 °C climate raises the AAL by 119 % and the 1-in-200 loss by 49 %.
+5. The ERA5 correction, exposure detail and drainage dominate the uncertainty; the model uncertainty is about 40 times the Monte Carlo error of 50,000 years.
+6. Reported floods (Section 5.7) confirm that ERA5 under-states flood-day rainfall, and show that the model misses surface-water flooding in the dense centre.
 
 **Future work:**
 
@@ -576,12 +579,12 @@ All results can be reproduced from the repository `istanbul-flood-cat-model` (MI
 | --- | --- | --- |
 | Download ERA5 (Windows) | `scripts\era5_windows.bat` | 76 yearly NetCDF files, annual maxima CSV |
 | ERA5 vs stations | `python scripts/era5_bias_check.py` | Ratio table, comparison figure |
-| Bias sensitivity | `python scripts/bias_sensitivity.py 1.0 1.4 1.8 2.2` | Section 5.1 table |
+| Matched-period factors | `python scripts/bias_matched_period.py` | Section 5.1 factors and intervals |
 | Portfolio model | `python run_model.py` | EP curve, PML table, district ranking, climate test, Oasis files |
 | Building-level model | `python run_building_level.py --data-dir <OSM and DEM folder>` | 2009 validation, building EP curve |
 
-Uncertainty analysis (Section 5.5): `python scripts/sensitivity_uncertainty.py`, then `python scripts/plot_uncertainty.py` for Figure 7.
+Uncertainty analysis (Section 5.5): `python scripts/sensitivity_uncertainty.py`, then `python scripts/plot_uncertainty.py` for Figure 7; ensemble: `python scripts/epistemic_uncertainty.py` (resumes in steps). Checks: `python tests/test_reproducibility.py`.
 
-Key settings (`config.json`): random seed 2026 (portfolio stream 2126); 50,000 simulated years; regional GEV shape; rainfall cap 400 mm/day; correlation length 60 km; bias factor 1.8; deductible 1 % of TIV; secondary-uncertainty CV 0.4; Clausius–Clapeyron rate 7 %/°C.
+Key settings (`config.json`): random seed 2026 (portfolio stream 2126); 50,000 simulated years; regional GEV shape; rainfall cap 400 mm/day; correlation length 40 km; zonal bias factors 1.69 / 1.55 / 1.41 with an ensemble band of ×0.82–1.22; deductible 1 % of TIV; secondary-uncertainty CV 0.4; Clausius–Clapeyron rate 7 %/°C.
 
 The model also exports Oasis LMF model files (footprint, vulnerability, damage and intensity bins, keys) and an OED exposure file, and includes a CLIMADA bridge script for an independent engine check. Neither external run has been carried out yet.

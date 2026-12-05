@@ -36,11 +36,11 @@ Illustrative EUR 5 bn property portfolio. All losses are **insured losses of thi
 
 | Metric | Central (P50) | 90 % range (P5–P95) | Reference run | Monte Carlo error (±, 90 %) |
 |---|---:|---:|---:|---:|
-| **AAL** (EUR m) | **1.6** | 0.9–3.9 | 1.19 | 0.03 |
-| **1-in-200 loss, VaR 99.5 %** (EUR m) | **34** | 24–49 | 21.9 | 0.8 |
-| TVaR 99.5 % (EUR m) | 53 | 40–77 | 39.8 | 3.4 |
+| **AAL** (EUR m) | **1.8** | 0.7–4.2 | 1.19 | 0.03 |
+| **1-in-200 loss, VaR 99.5 %** (EUR m) | **34** | 21–54 | 21.9 | 0.8 |
+| TVaR 99.5 % (EUR m) | 59 | 34–81 | 39.8 | 3.4 |
 
-The model uncertainty (range) is about 30 times wider than the sampling error of 50,000 years. More simulated years do not make the answer more certain; better data does.
+The model uncertainty (range) is about 40 times wider than the sampling error of 50,000 years. More simulated years do not make the answer more certain; better data does.
 
 Reference-run EP curve: 1-in-10 3.4, 1-in-50 12.1, 1-in-100 16.7, 1-in-200 21.9, 1-in-500 30.9 EUR m. A 2009-style storm costs 35.5 EUR m (about 1-in-680 years on the reference curve).
 
@@ -51,7 +51,7 @@ Reference-run EP curve: 1-in-10 3.4, 1-in-50 12.1, 1-in-100 16.7, 1-in-200 21.9,
 ### Finding 1: ERA5 misses where convective storms fall; its long-run bias is smaller and differs by side of the Bosphorus
 
 * **Single storm days.** Against MGM hourly gauges for 8–9 September 2009, the gauge/ERA5 ratio over the same 48 hours ranges from **1.5 to 6.3 on the European side** and falls **below 1 on the Asian side** (Şile 0.47, Gebze 0.09) (`scripts/era5_vs_mgm_2009.py`). On the AKOM gauges the event-day ratio reaches ×9.8 at Olimpiyat (`scripts/era5_event_check.py`). ERA5 places the convective core in the wrong location rather than scaling it down uniformly.
-* **Long-run statistics.** Over the same years (2011–2023), the mean annual maximum daily rainfall at seven IBB water-supply dam gauges is **1.69× ERA5 on the European side** (90 % CI 1.51–1.90) and **1.41× on the Asian side** (1.22–1.64) (`scripts/bias_matched_period.py`). v0.3 uses these zonal factors instead of the single v0.2 factor of 1.8, with their uncertainty.
+* **Long-run statistics.** Over the same years (2011–2023), the mean annual maximum daily rainfall at seven IBB water-supply dam gauges is **1.69× ERA5 on the European side** (90 % CI 1.43–1.99, resampling whole years) and **1.41× on the Asian side** (1.11–1.78) (`scripts/bias_matched_period.py`, `outputs/tables/bias_zonal_factors.csv`). v0.3 uses these zonal factors instead of the single v0.2 factor of 1.8, with their uncertainty.
 * **Independence.** The v0.2 check used 5 MGM records that sit in only **3 independent ERA5 cells**; the v0.3 matched-period check uses 7 gauges in 6 cells over 91 station-years.
 
 ![ERA5 vs stations](outputs/figures/06_era5_vs_stations.png)
@@ -68,18 +68,18 @@ ERA5 caught the 13–15 October 2026 storm far better than 2009: reported statio
 
 The 2009 storm in the MGM Istanbul radar has a spatial e-folding distance of about **22 km** (`scripts/radar_2009_footprint.py`). Daily rainfall at the dam gauges decorrelates over about **51 km**, and their annual maxima over about **34 km**. v0.3 uses **40 km** (v0.2: 60 km) and tests 20–60 km.
 
-### Finding 3: drainage, the ERA5 correction and the portfolio drive the uncertainty
+### Finding 3: the ERA5 correction, the portfolio and drainage drive the uncertainty
 
 | Assumption varied (reference run) | 1-in-200 loss (EUR m) |
 |---|---|
-| ERA5 correction P5 / P95 | 16.6 / 29.3 |
+| ERA5 correction P5 / P95 (×0.82 / ×1.22) | 13.5 / 35.1 |
 | Portfolio realisation, 6 draws | 21.9–41.2 |
 | Drainage capacity +20 % / −20 % | 17.4 / 27.0 |
 | Depth coefficient −20 % / +20 % | 17.1 / 26.8 |
 | Correlation length 20 / 60 km | 17.9 / 24.0 |
 | Hazard sampling, 4 seeds | 20.9–22.5 |
 
-In the 40-run ensemble, the drainage threshold (rank correlation −0.52), the ERA5 correction (0.49) and the footprint size (0.45) explain most of the spread of the 1-in-200 loss.
+In the 40-run ensemble, the ERA5 correction (rank correlation 0.71), the drainage threshold (−0.41) and the footprint size (0.40) explain most of the spread of the 1-in-200 loss. The ERA5 band (×0.82–1.22) resamples whole years, because the seven dams see the same storms; the first v0.3 release resampled dam-years independently and used ×0.89–1.13 (`scripts/bias_matched_period.py`, `outputs/tables/bias_zonal_factors.csv`).
 
 ![Uncertainty](outputs/figures/07_uncertainty_tornado.png)
 

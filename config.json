@@ -10,8 +10,9 @@
       "asia": 1.41,
       "europe_max_lon": 28.75,
       "asia_min_lon": 29.25,
-      "p05_multiplier": 0.89,
-      "p95_multiplier": 1.13
+      "p05_multiplier": 0.82,
+      "p95_multiplier": 1.22,
+      "band_source": "mean relative year-block bootstrap P5/P95 of the two zonal factors (outputs/tables/bias_zonal_factors.csv); v0.3 used 0.89/1.13 from dam-years resampled independently"
     },
     "bias_multiplier": 1.0,
     "corr_length_km": 40,

@@ -1,0 +1,4 @@
+zone,dams,dam_years,factor,iid_p05,iid_p95,yearblock_p05,yearblock_p95,yearblock_rel_p05,yearblock_rel_p95
+asia,"Darlik,Elmali,Ömerli",39,1.41,1.21,1.64,1.11,1.78,0.787,1.262
+europe,"Alibey,B.çekmece,Sazlidere,Terkos",52,1.691,1.51,1.9,1.43,1.99,0.846,1.177
+bosphorus,mean of europe and asia,91,1.55,,,,,,

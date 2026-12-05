@@ -21,7 +21,9 @@ base = s.loc["Base (50,000 years)", "L200_m"]
 port = s[s.index.str.startswith("Portfolio realisation")]["L200_m"].tolist() + [base]
 seed = s[s.index.str.startswith("Hazard sampling")]["L200_m"].tolist() + [base]
 bars = [
-    ("ERA5 bias factors P5 / P95 (x0.89 / x1.13)", s.loc["ERA5 bias factors at P5 (x0.89)", "L200_m"], s.loc["ERA5 bias factors at P95 (x1.13)", "L200_m"]),
+    ("ERA5 bias factors P5 / P95 (x%s / x%s)" % (s.index[s.index.str.startswith("ERA5 bias factors at P5")][0].split("x")[-1].rstrip(")"),
+                                               s.index[s.index.str.startswith("ERA5 bias factors at P95")][0].split("x")[-1].rstrip(")")),
+     s[s.index.str.startswith("ERA5 bias factors at P5")]["L200_m"].iloc[0], s[s.index.str.startswith("ERA5 bias factors at P95")]["L200_m"].iloc[0]),
     ("Portfolio realisation (6 draws)", min(port), max(port)),
     ("Drainage capacity -20% / +20%", s.loc["Drainage capacity, flood-prone zone 84 mm (+20%)", "L200_m"],
      s.loc["Drainage capacity, flood-prone zone 56 mm (-20%)", "L200_m"]),

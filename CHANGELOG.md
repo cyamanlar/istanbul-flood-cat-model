@@ -2,6 +2,19 @@
 
 Dates are when the change was made. Each entry says what changed, why and with which evidence.
 
+## Unreleased (v0.7.1) – 5 December 2026 – fixes from an independent audit
+
+An independent re-computation of the headline numbers from raw inputs (separate code, stated assumptions, assertions) reproduced 14 of 16 claims exactly and the zonal factors once grouped as in v0.3. It found the following, now fixed.
+
+* Paper Sections 3–7 and Appendix A still showed v0.2 numbers (factor 1.8, 60 km, AAL EUR 2.1 m, 1-in-200 EUR 32.2 m, +113 %, 77,819 buildings, 2009 at 1-in-260 years), contradicting the headline. They now show the v0.3+ results: reference run AAL EUR 1.19 m, 1-in-200 EUR 21.9 m, +61 % / +119 %, 145,978 buildings, 2009 at about 1-in-680 years; raw ERA5 understates the AAL about 12 times (not 20) and the 1-in-200 loss about 4 times (not 6).
+* The zonal factors were typed into `config.json`; `scripts/bias_matched_period.py` now computes them (dams west / east of 29° E) and writes `outputs/tables/bias_zonal_factors.csv`. Values unchanged: 1.69 / 1.41.
+* Their 90 % intervals resampled dam-years independently, although the seven dams see the same storms. Resampling whole years widens them to 1.43–1.99 (European side) and 1.11–1.78 (Asian side). The ensemble band becomes ×0.82–1.22 (was ×0.89–1.13); `scripts/epistemic_uncertainty.py`, `sensitivity_uncertainty.py`, `plot_uncertainty.py` and the simulator now read it from `config.json`. Ensemble: AAL EUR 1.8 m (0.7–4.2), 1-in-200 EUR 34 m (21–54), TVaR EUR 59 m (34–81); the ERA5 correction now leads the rank correlations (0.71).
+* `outputs/tables/climate_stress_test.csv` labelled the +1.5 °C row as 2.0 (all columns were rounded); fixed in `run_model.py`.
+* New sensitivity case: raw ERA5 (AAL EUR 0.10 m, 1-in-200 EUR 5.2 m). Areal-reduction decomposition intervals now use the year-block intervals (residual ERA5 bias, European side 1.53, 1.30–1.81).
+* Documented, not changed: ERA5 days are UTC days and the gauges' days 07–07 local; the factor is estimated and applied on the same ERA5 product, and 07–07 days would move the Asian factor from 1.39 to 1.32 in an independent recomputation.
+* Simulator (`docs/simulator/index.html`): embedded model data rebuilt; ERA5 band ×0.82–1.22 read from the data; ensemble range 21–54 m; raw-ERA5 preset ×0.64 (cell-weighted mean of 1/factor, was 0.62); version line v0.7.1. Checked in a headless browser: no script errors, band 13.5–36.1 m matches the full model's 13.5–35.1 m.
+* `tests/test_reproducibility.py`: input units and grid, factors vs gauge table, FEH values, output sanity, and an optional full re-run (`--rerun`) that must reproduce the EP curve exactly.
+
 ## Unreleased (v0.7) – 5 December 2026 – point versus grid-cell rainfall
 
 Following an advisor's comment that a model's grid-cell average always shows lower rainfall than a gauge.

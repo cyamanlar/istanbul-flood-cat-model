@@ -74,7 +74,8 @@ def main():
         if dT == 0:
             base_res, base = res, s
     climate = pd.DataFrame(rows)
-    climate.round(0).to_csv("outputs/tables/climate_stress_test.csv", index=False)
+    climate.round({"AAL_gross_EUR": 0, "VaR_1in200_EUR": 0, "TVaR_99_5_EUR": 0}).to_csv(
+        "outputs/tables/climate_stress_test.csv", index=False)       # keep 1.5 (rounding all columns made it 2.0)
 
     # Historical-style deterministic scenario
     sc = financial.run_losses(hazard.scenario_2009_footprint(gev), gev, loc,

@@ -67,7 +67,9 @@ SIDES = [1, 2, 3, 5, 8, 12, 17, 24]
 SPINUP_H = 6
 THR = {1: 15, 3: 25, 6: 30, 12: 35, 24: 40}      # mm, mean point maximum to count as heavy
 EVENTS = ["ist2009", "ist2011", "ist2015", "ist2016", "ist2017", "ist2026"]
-RATIO = {"European side": (1.69, 1.51, 1.90), "Asian side": (1.41, 1.22, 1.64)}  # v0.3, 90 % CI
+_Z = pd.read_csv("outputs/tables/bias_zonal_factors.csv").set_index("zone")   # scripts/bias_matched_period.py
+RATIO = {"European side": tuple(_Z.loc["europe", ["factor", "yearblock_p05", "yearblock_p95"]]),
+         "Asian side": tuple(_Z.loc["asia", ["factor", "yearblock_p05", "yearblock_p95"]])}  # 90 % CI, year-block bootstrap
 
 def feh_arf(A, D):
     """Keers & Wescott (1977) as tabulated in Kjeldsen (2007), Table 4.1. A km2, D hours.

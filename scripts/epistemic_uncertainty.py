@@ -3,7 +3,7 @@ Epistemic uncertainty band for the portfolio results (review points 3 and 2 of
 "how to take it forward": separate Monte Carlo error from model uncertainty).
 
 Each run draws one value of every uncertain assumption:
-  * ERA5 bias multiplier  ~ lognormal, P5/P95 = 0.89/1.13 (matched-period bootstrap)
+  * ERA5 bias multiplier  ~ lognormal, P5/P95 from config.json (year-block bootstrap, 0.82/1.22)
   * correlation length    ~ uniform {20, 40, 60} km (radar 2009 event / gauges / v0.2)
   * depth coefficient     ~ uniform x[0.8, 1.2]
   * drainage threshold    ~ uniform x[0.8, 1.2] (flood-prone zones)
@@ -27,9 +27,10 @@ out_runs = "outputs/tables/epistemic_uncertainty_runs.csv"
 done = pd.read_csv(out_runs) if os.path.exists(out_runs) else pd.DataFrame()
 rng = np.random.default_rng(777)
 draws = []
-sd = np.log(1.13 / 0.89) / (2 * 1.645)
+P05, P95 = base["hazard"]["bias_correction"]["p05_multiplier"], base["hazard"]["bias_correction"]["p95_multiplier"]
+sd = np.log(P95 / P05) / (2 * 1.645)
 for i in range(n):
-    draws.append(dict(run=i, bias_mult=float(np.exp(rng.normal(np.log(np.sqrt(0.89 * 1.13)), sd))),
+    draws.append(dict(run=i, bias_mult=float(np.exp(rng.normal(np.log(np.sqrt(P05 * P95)), sd))),
                       corr_km=int(rng.choice([20, 40, 60])), coef_mult=float(rng.uniform(0.8, 1.2)),
                       drain_mult=float(rng.uniform(0.8, 1.2)), exp_seed=int(5001 + rng.integers(0, 20))))
 rows = [] if done.empty else done.to_dict("records")

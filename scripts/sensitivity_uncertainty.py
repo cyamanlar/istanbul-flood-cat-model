@@ -44,13 +44,14 @@ CASES = {
  'cap300': (setp(['hazard','max_daily_rain_mm'],300), 'Rainfall cap 300 mm/day', None),
  'cap600': (setp(['hazard','max_daily_rain_mm'],600), 'Rainfall cap 600 mm/day', None),
  'localk': (setp(['hazard','regional_shape'],False), 'Cell-by-cell GEV shape (no regional shape)', None),
- 'bias_p05': (setp(['hazard','bias_multiplier'],0.89), 'ERA5 bias factors at P5 (x0.89)', None),
- 'bias_p95': (setp(['hazard','bias_multiplier'],1.13), 'ERA5 bias factors at P95 (x1.13)', None),
+ 'bias_p05': (setp(['hazard','bias_multiplier'],base['hazard']['bias_correction']['p05_multiplier']), f"ERA5 bias factors at P5 (x{base['hazard']['bias_correction']['p05_multiplier']})", None),
+ 'bias_p95': (setp(['hazard','bias_multiplier'],base['hazard']['bias_correction']['p95_multiplier']), f"ERA5 bias factors at P95 (x{base['hazard']['bias_correction']['p95_multiplier']})", None),
  'corr20': (setp(['hazard','corr_length_km'],20), 'Correlation length 20 km (radar, 2009 event)', None),
  'corr60': (setp(['hazard','corr_length_km'],60), 'Correlation length 60 km (v0.2 value)', None),
  'v02_bias': (lambda c: (c['hazard'].pop('bias_correction',None), c['hazard'].__setitem__('bias_correction_factor',1.8)), 'v0.2 uniform bias 1.8 (40 km)', None),
  'v02_all': (lambda c: (c['hazard'].pop('bias_correction',None), c['hazard'].__setitem__('bias_correction_factor',1.8), c['hazard'].__setitem__('corr_length_km',60)), 'v0.2 settings (uniform 1.8, 60 km)', None),
  'y10k': (lambda c: None, '10,000 years', 10000),
+ 'raw_era5': (lambda c: c['hazard']['bias_correction'].update(europe=1.0, asia=1.0), 'Raw ERA5 (no station-scale factor)', None),
 }
 if __name__ == '__main__':
     out = 'outputs/tables/sensitivity_uncertainty.csv'
