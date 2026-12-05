@@ -69,7 +69,7 @@ for side, key in (("europe", "European side"), ("asia", "Asian side")):
 arf = dict(durations=durs, areas=areas, wrf_block=grid, era5_cell_km2=A["era5_cell_area_km2_median"],
            wrf_cell={k: v["arf_mean"] for k, v in A["wrf_multistorm_cells"].items()}, feh_cell=A["feh"], decomposition=dec)
 
-V = dict(version="v0.7.2", gs=gs, districts=dist, spearman=sd["spearman_flood_days_vs_model_AAL_per_mille"],
+V = dict(version="v0.7.3", gs=gs, districts=dist, spearman=sd["spearman_flood_days_vs_model_AAL_per_mille"],
          reports_districts=sd["reports_localised_le_50km2_in_districts"], arf=arf)
 js = json.dumps(V, separators=(",", ":"), ensure_ascii=False)
 open("docs/simulator/validation_data.json", "w", encoding="utf-8").write(js)

@@ -2,6 +2,13 @@
 
 Dates are when the change was made. Each entry says what changed, why and with which evidence.
 
+## v0.7.3 – 5 December 2026 – simulator design: everyday impact
+
+* New look for the simulator: calm, light palette in which only hazards and changes carry colour (yellow → dark red for danger, red for worse, green for better); neutral lever groups.
+* Illustrated Istanbul street in heavy rain at the top. Its water level follows the chosen scenario (1-in-200 loss relative to today); labelled as an illustration, not a depth forecast.
+* New section "What water depth means on the street": 15 cm, 30 cm, 50 cm and 1 m with danger levels, the hazard to people and cars (US National Weather Service flood safety guidance) and the damage share the model assigns (JRC European depth–damage curves: home 18 % at 50 cm, 36 % at 1 m; shop 12 % at 50 cm); the September 2009 flood (31 deaths, 0.85–2.19 m along the Ayamama; MGM, NASA Earth Observatory, Gülbaz et al. 2019) and a safety message. Turkish and English.
+* `tests/test_dashboard.py` passes; no script errors in either language on desktop or mobile width.
+
 ## v0.7.2 – 5 December 2026 – dashboard: validation and scale tabs, automated checks
 
 * Simulator: new **Validation** tab (share of reported flood days whose rain exceeds a chosen threshold, dam gauges versus ERA5, 10–80 mm; maps of reported flood days per 100 km² and model AAL by district, Spearman 0.01; validation scorecard) and **Scale (ARF)** tab (areal reduction factor by area and duration, UK Flood Studies Report formula versus pooled 1 km WRF; split of the gauge/ERA5 factor into scale 1.10 and residual ERA5 error with year-block intervals). Turkish and English; tabs open by link (`#val`, `#arf`).
