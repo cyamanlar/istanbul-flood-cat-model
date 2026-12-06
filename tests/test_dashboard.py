@@ -45,6 +45,10 @@ def check_validation_data():
     z = pd.read_csv("outputs/tables/bias_zonal_factors.csv").set_index("zone")
     for side in ("europe", "asia"):
         assert abs(V["arf"]["decomposition"][side]["factor"] - z.loc[side, "factor"]) < 0.005, f"{side} factor differs from bias_zonal_factors.csv"
+    e = pd.read_csv("outputs/tables/epistemic_uncertainty_summary.csv", index_col=0)
+    assert abs(V["ens"]["L200_m"][1] - e.loc["L200_m", "P50"]) < 1e-6, "ensemble band differs from epistemic_uncertainty_summary.csv"
+    b = json.load(open("outputs/building_level/summary.json", encoding="utf-8"))
+    assert V["bl"]["n"] == b["n_buildings"] and abs(V["bl"]["aal_m"] - b["AAL_EUR"] / 1e6) < 0.06, "building data differs from outputs/building_level/summary.json"
     print(f"validation data: {V['gs']['flood_days']} flood days, 40 mm shares gauge {V['gs']['hit_gauge'][i]:.3f} / ERA5 {V['gs']['hit_era5'][i]:.3f}, 39 districts, ARF and factors match the outputs")
 
 
@@ -55,12 +59,12 @@ def check_browser():
     with sync_playwright() as pw:
         b = pw.chromium.launch()
         for lang in ("tr", "en"):
-            for tab in ("sim", "wrf", "val", "arf"):
+            for tab in ("sim", "wrf", "val", "arf", "bl"):
                 pg = b.new_page()
                 pg.on("pageerror", lambda e: errors.append(f"{lang}#{tab}: {e}"))
                 pg.goto(f"{url}?lang={lang}#{tab}")
                 pg.wait_for_timeout(2500)
-                shown = [k for k in ("wrf", "val", "arf") if pg.is_visible(f"#{k}-tab")]
+                shown = [k for k in ("wrf", "val", "arf", "bl") if pg.is_visible(f"#{k}-tab")]
                 assert shown == ([] if tab == "sim" else [tab]), f"{lang}#{tab}: visible panels {shown}"
                 assert pg.is_visible(".kpis") == (tab == "sim"), f"{lang}#{tab}: simulator panels shown wrongly"
                 if tab == "arf":
@@ -69,7 +73,7 @@ def check_browser():
                 pg.close()
         b.close()
     assert not errors, "script errors: " + "; ".join(errors[:3])
-    print("browser: all four tabs open in Turkish and English without script errors")
+    print("browser: all five tabs open in Turkish and English without script errors")
 
 
 if __name__ == "__main__":

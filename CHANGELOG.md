@@ -2,6 +2,12 @@
 
 Dates are when the change was made. Each entry says what changed, why and with which evidence.
 
+## v0.7.4 – 5 December 2026 – simulator: full-model range and building module
+
+* Loss curve: the full model's 1-in-200 loss over its 40-run ensemble (median EUR 34 m, 90 % range 21–54 m, today's climate) is drawn next to the browser curve, so the two can be compared; zone shading and district bars use the hazard palette.
+* New **Buildings** tab (`#bl`) for the building-level module: 145,978 buildings, EUR 160 bn, 22,793 within reach of flood water, AAL EUR 91.6 m and 1-in-200 EUR 1,420 m with the catchment areal reduction; September 2009 depths at four survey points, modelled against observed (MAE 0.40 m, bias −0.38 m; Çobançeşme culvert blockage not reproduced); 2009 replay loss EUR 551 m against USD 70–175 m reported; AAL without reduction 108.6, WRF 101.1, UK formula 91.6.
+* `scripts/build_validation_data.py` adds the ensemble and building-level numbers from `outputs/`; `tests/test_dashboard.py` checks them and opens all five tabs.
+
 ## v0.7.3 – 5 December 2026 – simulator design: everyday impact
 
 * New look for the simulator: calm, light palette in which only hazards and changes carry colour (yellow → dark red for danger, red for worse, green for better); neutral lever groups.

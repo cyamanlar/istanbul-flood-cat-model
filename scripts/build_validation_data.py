@@ -69,8 +69,28 @@ for side, key in (("europe", "European side"), ("asia", "Asian side")):
 arf = dict(durations=durs, areas=areas, wrf_block=grid, era5_cell_km2=A["era5_cell_area_km2_median"],
            wrf_cell={k: v["arf_mean"] for k, v in A["wrf_multistorm_cells"].items()}, feh_cell=A["feh"], decomposition=dec)
 
-V = dict(version="v0.7.3", gs=gs, districts=dist, spearman=sd["spearman_flood_days_vs_model_AAL_per_mille"],
-         reports_districts=sd["reports_localised_le_50km2_in_districts"], arf=arf)
+# full-model ensemble (40 runs over every uncertain input) - scripts/epistemic_uncertainty.py
+E = pd.read_csv("outputs/tables/epistemic_uncertainty_summary.csv", index_col=0)
+ens = {k: [float(E.loc[k, c]) for c in ("P5", "P50", "P95")] for k in ("AAL_m", "L200_m", "TVaR995_m")}
+assert abs(ens["L200_m"][1] - 34) < 1, "ensemble median 1-in-200 loss should be about EUR 34 m"
+
+# building-level module (run_building_level.py, catchment ARF = FEH)
+B = json.load(open("outputs/building_level/summary.json"))
+v9 = B["validation_2009"]
+pts = pd.read_csv("outputs/building_level/validation_2009_pointwise.csv")
+bl = dict(n=B["n_buildings"], tiv_bn=round(B["TIV_EUR"] / 1e9, 1), can_flood=B["buildings_can_flood"],
+          aal_m=round(B["AAL_EUR"] / 1e6, 1), pml_m={k: round(v / 1e6) for k, v in B["PML_EUR_by_RP"].items()},
+          arf={k: round(json.load(open(f"outputs/building_level/{f}.json"))["AAL_EUR"] / 1e6, 1)
+               for k, f in (("none", "summary_arf_none"), ("feh", "summary"), ("wrf", "summary_arf_wrf"))},
+          points=[dict(loc=r.location, obs=r.observed_depth_m, med=r.model_median_m, p90=r.model_p90_m, n=int(r.n_flooded_buildings_1km))
+                  for r in pts.itertuples()],
+          mae=v9["pointwise_model_median_m_MAE"], bias=v9["pointwise_model_median_m_bias"],
+          flooded_2009=v9["all_flooded_buildings"], loss_2009_m=round(v9["event_loss_eur"] / 1e6),
+          reported_usd_m=[round(x / 1e6) for x in v9["reported_economic_loss_2009_usd"]])
+assert bl["n"] == 145978 and abs(bl["aal_m"] - 91.6) < 0.1, "building summary differs from the paper (v0.7)"
+
+V = dict(version="v0.7.4", gs=gs, districts=dist, spearman=sd["spearman_flood_days_vs_model_AAL_per_mille"],
+         reports_districts=sd["reports_localised_le_50km2_in_districts"], arf=arf, ens=ens, bl=bl)
 js = json.dumps(V, separators=(",", ":"), ensure_ascii=False)
 open("docs/simulator/validation_data.json", "w", encoding="utf-8").write(js)
 p = "docs/simulator/index.html"; h = open(p, encoding="utf-8").read()
