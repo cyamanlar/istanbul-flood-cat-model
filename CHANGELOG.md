@@ -2,6 +2,14 @@
 
 Dates are when the change was made. Each entry says what changed, why and with which evidence.
 
+## Unreleased (v0.8.0) – 11 December 2026 – CERRA and CERRA-Land (in progress)
+
+Suggested in review: test a 5.5 km regional reanalysis whose daily precipitation is corrected with gauges.
+
+* `scripts/download_cerra_land.py` reads CERRA-Land daily precipitation (MESCAN 24 h analysis, 5.5 km, remapped to 0.05 deg in the Copernicus analysis-ready store) for the Istanbul box, 1985 onwards, with the user's own CDS key at run time; `--test` prints September 2009.
+* `scripts/cerra_land_vs_dams.py` compares it with the dam gauges (2011–2023 annual maxima, zonal factors with year-block intervals, best day offset), the areal-reduction factor at 0.25 deg (FEH 0.908) and Groundsource flood days (share above 40 mm, AUC). Checked end to end on synthetic data (91 dam-years, 172 flood days); results pending the download.
+* WRF: `BC=cerra bash wrf/02_run_case.sh <case>` runs with CERRA pressure-level analyses (29 levels, 3-hourly, `wrf/01c_download_cerra_for_wrf.py`, `wrf/Vtable.CERRA`) above the surface and ERA5 surface and soil fields (`wrf/Vtable.ERA5.SFC`); output in `cases/<case>_cerra`. First target: September 2009, where every ERA5-driven member missed the Ayamama core.
+
 ## v0.7.4 – 5 December 2026 – simulator: full-model range and building module
 
 * Loss curve: the full model's 1-in-200 loss over its 40-run ensemble (median EUR 34 m, 90 % range 21–54 m, today's climate) is drawn next to the browser curve, so the two can be compared; zone shading and district bars use the hazard palette.

@@ -79,6 +79,22 @@ WRF gets the 8 September Çatalca storm (which ERA5 missed) but moves the 9 Sept
 
 Event totals 13–15 October at the 10 IBB/AKOM stations: median WRF/observed 1.01 (0.58–1.75); Beykoz 277 mm observed vs 227 mm WRF, Sarıyer 212 vs 265 mm. ERA5 was 1.4–3.3 times too low. Peaks 305 mm/day, 108 mm/h, 35 mm/10 min (the largest totals, up to 580 mm, are over the Sea of Marmara).
 
+## Experiment: CERRA instead of ERA5 above the surface (v0.8, in progress)
+
+CERRA (Copernicus European Regional ReAnalysis) is a 5.5 km reanalysis with its own data assimilation, driven by ERA5 at
+its boundaries. Starting WRF from it gives the 9 km domain a sharper initial state than ERA5's ~30 km grid. ERA5 still
+supplies the surface and soil fields (CERRA's 14 soil layers do not map onto the Vtable directly).
+
+```bash
+python 01c_download_cerra_for_wrf.py ist2009      # CERRA pressure levels, whole European domain, about 2-3 GB per day
+BC=cerra bash 02_run_case.sh ist2009              # two ungrib passes (ERA5SFC, CERRA), metgrid merges them
+tail -f cases/ist2009_cerra/run.log
+```
+
+Before the full run, check that ungrib found all five fields: `grep -c "CERRA:" cases/ist2009_cerra/wps/ungrib_cerra.log`
+and look for TT, UU, VV, RH, GEOPT in that log. Then copy `rain10min_d03_*` back to `wrf/cases/ist2009_cerra/wrf/` and run
+`python wrf/03_wrf_rain_check.py ist2009_cerra` to compare with the ERA5-driven run.
+
 ## Queue for the remaining cases
 
 ```bash

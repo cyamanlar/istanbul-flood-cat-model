@@ -9,4 +9,8 @@ cds_key.txt
 # WRF case data and output (large; keep on the server)
 wrf/era5/
 wrf/cases/
+wrf/cerra/
 wrf/*.log
+
+# CERRA-Land daily grid (rebuild with scripts/download_cerra_land.py)
+data/hazard/cerra_land/
