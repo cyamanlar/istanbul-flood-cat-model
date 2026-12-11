@@ -78,7 +78,8 @@ sed -e "s|@MAX_DOM@|$MAX_DOM|" -e "s|@RUN_HOURS@|$H|" \
     -e "s|@EY@|$EY|g" -e "s|@EM@|$EM|g" -e "s|@ED@|$ED|g" -e "s|@EH@|$EH|g" \
     "$HERE/namelist.input.template" > namelist.input
 if [ "$BC" = cerra ]; then   # CERRA has 29 pressure levels (+ surface), not ERA5's 37
-  NLEV=$(ncdump -h "$(ls met_em.d01.* | head -1)" | awk '/num_metgrid_levels =/{print $3; exit}')
+  MET=(met_em.d01.*)   # no pipes into head/exit here: with pipefail, SIGPIPE would stop the script
+  NLEV=$(ncdump -h "${MET[0]}" | awk '/num_metgrid_levels =/{n=$3} END{print n}')
   sed -i "s|num_metgrid_levels *= *[0-9]*|num_metgrid_levels       = $NLEV|" namelist.input
   grep num_metgrid_levels namelist.input
 fi
