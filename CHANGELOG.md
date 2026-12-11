@@ -7,6 +7,7 @@ Dates are when the change was made. Each entry says what changed, why and with w
 Suggested in review: test a 5.5 km regional reanalysis whose daily precipitation is corrected with gauges.
 
 * Paper Section 5.9, README, simulator footer and poster updated to v0.8.0.
+* Simulator Validation tab: new CERRA-Land card (correction factors, flood-day shares and AUC for gauges, ERA5 and CERRA-Land), built from `outputs/tables/cerra_land_summary.json`.
 
 * `scripts/download_cerra_land.py` reads CERRA-Land daily precipitation (MESCAN 24 h analysis, 5.5 km, remapped to 0.05 deg in the Copernicus analysis-ready store) for the Istanbul box, 1985 onwards, with the user's own CDS key at run time; `--test` prints September 2009.
 * `scripts/cerra_land_vs_dams.py` compares it with the dam gauges (2011–2023 annual maxima, zonal factors with year-block intervals, best day offset), the areal-reduction factor at 0.25 deg (FEH 0.908) and Groundsource flood days (share above 40 mm, AUC). Results (outputs/tables/cerra_land_summary.json, outputs/figures/cerra_land_vs_dams.png):

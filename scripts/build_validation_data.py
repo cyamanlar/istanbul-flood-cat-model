@@ -10,6 +10,7 @@ Sources (all produced by scripts in this repository):
   outputs/tables/groundsource_districts.csv        reported flood days by district (v0.6)
   data/raw/istanbul_districts_geoboundaries.geojson district outlines (geoBoundaries, CC BY 4.0)
   outputs/tables/arf_multistorm.csv, arf_summary.json  areal reduction factors (v0.7)
+  outputs/tables/cerra_land_summary.json  CERRA-Land vs dam gauges (v0.8)
   outputs/tables/bias_zonal_factors.csv            zonal factors and year-block intervals (v0.7.1)
 """
 import json, os, re, sys, unicodedata
@@ -89,8 +90,16 @@ bl = dict(n=B["n_buildings"], tiv_bn=round(B["TIV_EUR"] / 1e9, 1), can_flood=B["
           reported_usd_m=[round(x / 1e6) for x in v9["reported_economic_loss_2009_usd"]])
 assert bl["n"] == 145978 and abs(bl["aal_m"] - 91.6) < 0.1, "building summary differs from the paper (v0.7)"
 
+C = json.load(open("outputs/tables/cerra_land_summary.json"))
+cerra = dict(period=C["period"], dam_years=C["dam_years"],
+             eu=[C["factor_Europe_ERA5"], C["factor_Europe_CERRA"], *C["factor_Europe_CERRA_90ci"]],
+             as_=[C["factor_Asia_ERA5"], C["factor_Asia_CERRA"], *C["factor_Asia_CERRA_90ci"]],
+             share40=[C["flood_days_share_above_40mm_gauges"], C["flood_days_share_above_40mm_ERA5"], C["flood_days_share_above_40mm_CERRA"]],
+             auc=[C["auc_3plus_reports_gauges"], C["auc_3plus_reports_ERA5"], C["auc_3plus_reports_CERRA"]],
+             arf=[C["arf_24h_FEH_588km2"], C["arf_24h_0.25deg_CERRA_median"]])
+
 V = dict(version="v0.8.0", gs=gs, districts=dist, spearman=sd["spearman_flood_days_vs_model_AAL_per_mille"],
-         reports_districts=sd["reports_localised_le_50km2_in_districts"], arf=arf, ens=ens, bl=bl)
+         reports_districts=sd["reports_localised_le_50km2_in_districts"], arf=arf, ens=ens, bl=bl, cerra=cerra)
 js = json.dumps(V, separators=(",", ":"), ensure_ascii=False)
 open("docs/simulator/validation_data.json", "w", encoding="utf-8").write(js)
 p = "docs/simulator/index.html"; h = open(p, encoding="utf-8").read()
