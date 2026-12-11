@@ -86,14 +86,14 @@ its boundaries. Starting WRF from it gives the 9 km domain a sharper initial sta
 supplies the surface and soil fields (CERRA's 14 soil layers do not map onto the Vtable directly).
 
 ```bash
-python 01c_download_cerra_for_wrf.py ist2009      # CERRA pressure levels, whole European domain, about 2-3 GB per day
-BC=cerra bash 02_run_case.sh ist2009              # two ungrib passes (ERA5SFC, CERRA), metgrid merges them
-tail -f cases/ist2009_cerra/run.log
+python 01c_download_cerra_for_wrf.py ist2009r     # CERRA 1000-50 hPa; each day (~2 GB, all Europe) is cut to WRF d01 with cdo
+BC=cerra bash 02_run_case.sh ist2009r             # two ungrib passes (ERA5SFC, CERRA), metgrid merges them
+tail -f cases/ist2009r_cerra/run.log
 ```
 
-Before the full run, check that ungrib found all five fields: `grep -c "CERRA:" cases/ist2009_cerra/wps/ungrib_cerra.log`
-and look for TT, UU, VV, RH, GEOPT in that log. Then copy `rain10min_d03_*` back to `wrf/cases/ist2009_cerra/wrf/` and run
-`python wrf/03_wrf_rain_check.py ist2009_cerra` to compare with the ERA5-driven run.
+Before the full run, check that ungrib found all five fields: `grep -c "CERRA:" cases/ist2009r_cerra/wps/ungrib_cerra.log`
+and look for TT, UU, VV, RH, GEOPT in that log. Then copy `rain10min_d03_*` back to `wrf/cases/ist2009r_cerra/wrf/` and run
+`python wrf/03_wrf_rain_check.py ist2009r_cerra` to compare with the ERA5-driven run.
 
 ## Queue for the remaining cases
 
