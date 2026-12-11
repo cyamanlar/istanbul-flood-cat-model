@@ -50,10 +50,11 @@ else
   # pass 2: CERRA pressure levels (5.5 km Lambert grid; ungrib reads the grid-relative wind flag)
   rm -f Vtable GRIBFILE.*; cp "$HERE/Vtable.CERRA" Vtable
   sed -i "s|prefix = .*|prefix = 'CERRA',|" namelist.wps
-  # CERRA files are ordered by variable and level, not by time; ungrib needs time order
-  mkdir -p cerra_sorted; rm -f cerra_sorted/*.grib
-  for f in "$CER"/*.grib; do grib_copy -B "dataDate:i asc,dataTime:i asc,shortName:s asc,level:i desc" "$f" "cerra_sorted/$(basename "$f")"; done
-  "$WPS_DIR/link_grib.csh" cerra_sorted/*.grib
+  # ungrib reads only the first time of a multi-time CERRA GRIB2 file: split into one file per time
+  mkdir -p cerra_split; rm -f cerra_split/*.grib
+  for f in "$CER"/*.grib; do for t in 0 300 600 900 1200 1500 1800 2100; do
+    grib_copy -w dataTime=$t "$f" "cerra_split/$(basename "$f" .grib)_$(printf %04d $t).grib"; done; done
+  "$WPS_DIR/link_grib.csh" cerra_split/*.grib
   ./ungrib.exe > ungrib_cerra.out 2>&1; grep -q "Successful completion" ungrib.log; cp ungrib.log ungrib_cerra.log
   echo "intermediate files: $(ls -d CERRA:* ERA5SFC:* | wc -l)"
   sed -i "s|fg_name = .*|fg_name = 'ERA5SFC','CERRA',|" namelist.wps
