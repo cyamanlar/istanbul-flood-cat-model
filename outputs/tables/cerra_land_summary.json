@@ -1,0 +1,31 @@
+{
+  "period": "2011-2023",
+  "dam_years": 91,
+  "daily_corr_by_day_offset": {
+    "-1": 0.75,
+    "0": 0.224,
+    "1": 0.051
+  },
+  "best_day_offset": -1,
+  "factor_Europe_CERRA": 1.53,
+  "factor_Europe_CERRA_90ci": [
+    1.31,
+    1.81
+  ],
+  "factor_Europe_ERA5": 1.69,
+  "factor_Asia_CERRA": 1.08,
+  "factor_Asia_CERRA_90ci": [
+    0.94,
+    1.22
+  ],
+  "factor_Asia_ERA5": 1.41,
+  "arf_24h_0.25deg_CERRA_median": 0.971,
+  "arf_24h_FEH_588km2": 0.908,
+  "flood_days_share_above_40mm_gauges": 0.285,
+  "auc_3plus_reports_gauges": 0.815,
+  "flood_days_share_above_40mm_ERA5": 0.064,
+  "auc_3plus_reports_ERA5": 0.81,
+  "flood_days_share_above_40mm_CERRA": 0.256,
+  "auc_3plus_reports_CERRA": 0.857,
+  "flood_days_3plus_used": 172
+}

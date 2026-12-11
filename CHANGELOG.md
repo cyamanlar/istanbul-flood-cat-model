@@ -7,7 +7,12 @@ Dates are when the change was made. Each entry says what changed, why and with w
 Suggested in review: test a 5.5 km regional reanalysis whose daily precipitation is corrected with gauges.
 
 * `scripts/download_cerra_land.py` reads CERRA-Land daily precipitation (MESCAN 24 h analysis, 5.5 km, remapped to 0.05 deg in the Copernicus analysis-ready store) for the Istanbul box, 1985 onwards, with the user's own CDS key at run time; `--test` prints September 2009.
-* `scripts/cerra_land_vs_dams.py` compares it with the dam gauges (2011–2023 annual maxima, zonal factors with year-block intervals, best day offset), the areal-reduction factor at 0.25 deg (FEH 0.908) and Groundsource flood days (share above 40 mm, AUC). Checked end to end on synthetic data (91 dam-years, 172 flood days); results pending the download.
+* `scripts/cerra_land_vs_dams.py` compares it with the dam gauges (2011–2023 annual maxima, zonal factors with year-block intervals, best day offset), the areal-reduction factor at 0.25 deg (FEH 0.908) and Groundsource flood days (share above 40 mm, AUC). Results (outputs/tables/cerra_land_summary.json, outputs/figures/cerra_land_vs_dams.png):
+  * gauge/CERRA-Land factors: Europe 1.53 (90 % CI 1.31–1.81; ERA5 1.69), Asia 1.08 (0.94–1.22; ERA5 1.41): the Asian side is unbiased, the European side keeps most of ERA5's error;
+  * CERRA-Land's date marks the end of its 24 h window: shifting one day raises the daily correlation with the gauges from 0.22 to 0.75;
+  * areal reduction at 0.25 deg 0.971 against FEH 0.908: the field is smoother than real rainfall (effective resolution coarser than 5.5 km);
+  * Groundsource flood days (>= 3 reports): 25.6 % above 40 mm (gauges 28.5 %, ERA5 6.4 %), AUC 0.857 (gauges 0.815, ERA5 0.81); the box maximum over 738 cells is compared with 7 dams, which favours CERRA-Land;
+  * 8–9 September 2009: about 94 mm at Çatalca (observed 240 mm) and 52 mm at Olimpiyat (175 mm): the convective core is still missed.
 * WRF: `BC=cerra bash wrf/02_run_case.sh <case>` runs with CERRA pressure-level analyses (29 levels, 3-hourly, `wrf/01c_download_cerra_for_wrf.py`, `wrf/Vtable.CERRA`) above the surface and ERA5 surface and soil fields (`wrf/Vtable.ERA5.SFC`); output in `cases/<case>_cerra`. First target: September 2009, where every ERA5-driven member missed the Ayamama core.
 
 ## v0.7.4 – 5 December 2026 – simulator: full-model range and building module
