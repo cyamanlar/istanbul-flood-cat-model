@@ -6,4 +6,5 @@ e6,SKEBS seed 11,26.5,7.6,0.32,41.04N 29.80E,176.0
 e7,SKEBS seed 23,27.2,8.4,0.28,41.45N 29.93E,120.7
 e3b,MYJ PBL + Eta surface layer,22.1,3.0,0.35,41.03N 29.85E,129.1
 e4b,Morrison + MYJ PBL,30.3,8.6,0.55,40.83N 29.87E,74.2
+cerra,"CERRA 5.5 km upper air (ERA5 surface), Thompson + YSU",34.6,8.5,0.37,40.57N 28.38E,237.1
 observed,9 Sep 2009 gauges,175.2,about 150,1.0,,

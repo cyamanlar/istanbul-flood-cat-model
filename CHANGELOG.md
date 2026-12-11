@@ -14,6 +14,8 @@ Suggested in review: test a 5.5 km regional reanalysis whose daily precipitation
   * Groundsource flood days (>= 3 reports): 25.6 % above 40 mm (gauges 28.5 %, ERA5 6.4 %), AUC 0.857 (gauges 0.815, ERA5 0.81); the box maximum over 738 cells is compared with 7 dams, which favours CERRA-Land;
   * 8–9 September 2009: about 94 mm at Çatalca (observed 240 mm) and 52 mm at Olimpiyat (175 mm): the convective core is still missed.
 * WRF: `BC=cerra bash wrf/02_run_case.sh <case>` runs with CERRA pressure-level analyses (29 levels, 3-hourly, `wrf/01c_download_cerra_for_wrf.py`, `wrf/Vtable.CERRA`) above the surface and ERA5 surface and soil fields (`wrf/Vtable.ERA5.SFC`); output in `cases/<case>_cerra`. First target: September 2009, where every ERA5-driven member missed the Ayamama core.
+  * Result (11 Dec 2026, `ist2009r_cerra`, 1 km, 9 Sep 2009): Olimpiyat best within 10 km 34.6 mm (ERA5 members 17.9–31.1 mm, observed 175.2 mm); Ayamama basin mean 8.5 mm (ERA5 members 3.0–11.3, observed about 150); European-side median ratio 0.37 (0.25–0.55). The run is the wettest member (237 mm/day) but puts the core over the Sea of Marmara (40.57 N, 28.38 E), near the southern edge of the 1 km domain. A 5.5 km initial and boundary state does not place the stationary convective core: the error is not mainly due to the coarse ERA5 driving fields. Next: FNL members and radar/gauge assimilation (WRFDA).
+  * Technical: ungrib reads only the first time of a multi-time CERRA GRIB2 file, so `02_run_case.sh` splits CERRA by time (`grib_copy -w dataTime=`) before ungrib; metgrid levels are read without a pipe that `pipefail` would stop on; `07_ensemble_summary.py` adds the CERRA run as a member.
 
 ## v0.7.4 – 5 December 2026 – simulator: full-model range and building module
 

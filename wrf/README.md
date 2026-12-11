@@ -95,6 +95,18 @@ Before the full run, check that ungrib found all five fields: `grep -c "CERRA:" 
 and look for TT, UU, VV, RH, GEOPT in that log. Then copy `rain10min_d03_*` back to `wrf/cases/ist2009r_cerra/wrf/` and run
 `python wrf/03_wrf_rain_check.py ist2009r_cerra` to compare with the ERA5-driven run.
 
+### Result: CERRA-driven 2009 run
+
+| Member | Olimpiyat, best within 10 km | Ayamama basin mean | European-side median ratio | Wettest point |
+|---|---|---|---|---|
+| ERA5, 7 members | 17.9–31.1 mm | 3.0–11.3 mm | 0.25–0.55 | mostly Asian coast (29.8 E) |
+| CERRA | 34.6 mm | 8.5 mm | 0.37 | Sea of Marmara, 40.57 N 28.38 E (237 mm) |
+| Observed | 175.2 mm | about 150 mm | 1.00 | Ayamama / Küçükçekmece |
+
+![2009 ensemble with CERRA member](../outputs/wrf/ensemble/ens_2009_members.png)
+
+The finer driving state gives the wettest member but not the right place: the stationary core is still missed.
+
 ## Queue for the remaining cases
 
 ```bash
