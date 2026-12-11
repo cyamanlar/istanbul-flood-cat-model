@@ -1,6 +1,6 @@
 # Probabilistic Pluvial Flood Catastrophe Model for Istanbul
 
-Working paper · November 2026 · Version 0.3 (revised 22 November 2026; Section 5.6 on machine learning added 2 December 2026; Section 5.7 on validation against reported floods added 4 December 2026; Section 5.8 on point and areal rainfall added 5 December 2026; Sections 3–7 brought up to date and uncertainty band widened after an independent audit, 5 December 2026) · Open code and data (MIT licence)
+Working paper · November 2026 · Version 0.3 (revised 22 November 2026; Section 5.6 on machine learning added 2 December 2026; Section 5.7 on validation against reported floods added 4 December 2026; Section 5.8 on point and areal rainfall added 5 December 2026; Section 5.9 on the CERRA regional reanalysis added 11 December 2026 (v0.8.0); Sections 3–7 brought up to date and uncertainty band widened after an independent audit, 5 December 2026) · Open code and data (MIT licence)
 
 *Subtitle:* ERA5 hazard, building-level exposure and validation against the September 2009 flash flood
 
@@ -8,7 +8,7 @@ Working paper · November 2026 · Version 0.3 (revised 22 November 2026; Section
 
 This paper builds an open, end-to-end probabilistic catastrophe model for pluvial and flash flood in Istanbul and appraises it as a model-validation reviewer would. Its outputs are those an insurer uses: the exceedance probability (EP) curve, the average annual loss (AAL) and the 1-in-200-year loss that Solvency II uses for capital. The hazard is ERA5 annual-maximum daily rainfall for 1950–2025 (76 years, 32 grid cells at 0.25°), fitted with a generalised extreme value (GEV) distribution with a regional shape parameter, and turned into a 50,000-year stochastic event set with spatial correlation. Exposure is an illustrative EUR 5 bn property portfolio across 39 districts and, at building level, 145,978 buildings in western Istanbul (OpenStreetMap with Microsoft footprints filling its gaps). Flood zones come from a height-above-nearest-drainage (HAND) index on the 30 m Copernicus DEM, and damage from the JRC European depth-damage functions.
 
-ERA5 misplaces Istanbul's convective storms: on 8–9 September 2009 the gauge/ERA5 ratio over the same 48 hours ranged from 1.5 to 6.3 on the European side and fell below 1 on the Asian side. Against 2,772 news-derived flood reports for 2009–2024 (Google's Groundsource dataset), ERA5 ranks flood days as well as the dam gauges do, but on days with three or more reports in 2011–2024 it exceeded 40 mm on only 6 % of them, against 29 % for the gauges. Part of any gauge/ERA5 gap is not an error: a gauge measures a point, ERA5 the mean of a 588 km² cell. Areal reduction factors from the UK Flood Studies Report and, independently, from 1 km WRF simulations of six Istanbul storms agree that this scale effect accounts for a factor of 1.10 in daily rainfall but 1.5–1.7 in hourly rainfall. Its long-run bias is smaller: over 2011–2023 the mean annual maximum daily rainfall at independent IBB dam gauges is 1.69 times ERA5 on the European side (90 % CI 1.43–1.99, resampling whole years) and 1.41 times on the Asian side (1.11–1.78). With these zonal factors, a 40 km correlation length taken from radar and gauges, and a 40-run ensemble over all uncertain inputs, the illustrative portfolio has a central AAL of EUR 1.8 m (90 % range 0.7–4.2 m) and a central 1-in-200 loss of EUR 34 m (21–54 m); the Monte Carlo error of 50,000 years is only ±0.8 m. Under the model's 7 %/°C assumption, +2.5 °C raises the AAL by 119 % and the 1-in-200 loss by 49 %; doubling the values in flood-prone zones raises the 1-in-200 loss more than that.
+ERA5 misplaces Istanbul's convective storms: on 8–9 September 2009 the gauge/ERA5 ratio over the same 48 hours ranged from 1.5 to 6.3 on the European side and fell below 1 on the Asian side. Against 2,772 news-derived flood reports for 2009–2024 (Google's Groundsource dataset), ERA5 ranks flood days as well as the dam gauges do, but on days with three or more reports in 2011–2024 it exceeded 40 mm on only 6 % of them, against 29 % for the gauges. Part of any gauge/ERA5 gap is not an error: a gauge measures a point, ERA5 the mean of a 588 km² cell. A gauge-corrected 5.5 km reanalysis (CERRA-Land) removes the bias on the Asian side (factor 1.08) but not on the European side (1.53). Areal reduction factors from the UK Flood Studies Report and, independently, from 1 km WRF simulations of six Istanbul storms agree that this scale effect accounts for a factor of 1.10 in daily rainfall but 1.5–1.7 in hourly rainfall. Its long-run bias is smaller: over 2011–2023 the mean annual maximum daily rainfall at independent IBB dam gauges is 1.69 times ERA5 on the European side (90 % CI 1.43–1.99, resampling whole years) and 1.41 times on the Asian side (1.11–1.78). With these zonal factors, a 40 km correlation length taken from radar and gauges, and a 40-run ensemble over all uncertain inputs, the illustrative portfolio has a central AAL of EUR 1.8 m (90 % range 0.7–4.2 m) and a central 1-in-200 loss of EUR 34 m (21–54 m); the Monte Carlo error of 50,000 years is only ±0.8 m. Under the model's 7 %/°C assumption, +2.5 °C raises the AAL by 119 % and the 1-in-200 loss by 49 %; doubling the values in flood-prone zones raises the 1-in-200 loss more than that.
 
 The drainage threshold, the ERA5 correction and the storm footprint dominate the uncertainty, followed by which locations lie in flood-prone zones. At building level, filling OpenStreetMap gaps with Microsoft footprints doubles the buildings in the Ayamama basin; the 2009 replay then matches the observed depths with a point-wise mean absolute error of 0.40 m but cannot represent culvert blockage. The model is a research prototype and scenario tool, not a pricing tool. The paper closes with a validation scorecard and prioritised recommendations; the v0.3 revision note below lists what changed after expert review.
 
@@ -429,6 +429,37 @@ Two qualifications apply. ERA5's effective resolution is coarser than its grid, 
 
 The ARF lowers the building-level AAL by 16 % and the 1-in-200 loss by 8 %; the effect is larger for frequent events because a small reduction in rainfall matters most close to the 40 mm stage threshold. It does not close the gap to the portfolio model, where the 2009 event is about 1-in-680 years, so the exposure definition and the rainfall–stage calibration remain the main causes of that gap.
 
+### 5.9 A regional reanalysis: CERRA-Land and a CERRA-driven WRF run (v0.8.0)
+
+Two questions follow from Sections 5.1 and 5.8: does a finer reanalysis whose rainfall is corrected with gauges close the gap, and does a finer driving state help WRF place the 2009 storm?
+
+**Data.** CERRA (Copernicus European Regional ReAnalysis) is produced with HARMONIE-ALADIN at 5.5 km with 3D-Var assimilation and ERA5 lateral boundaries. CERRA-Land adds the MESCAN daily precipitation analysis, which corrects CERRA's first guess with in-situ gauges. Daily CERRA-Land precipitation for 1985–2025 was read for the same Istanbul box from the Copernicus analysis-ready store (0.05° remapping, 18 × 41 cells; `scripts/download_cerra_land.py`) and compared with the dam gauges, the ARF and the Groundsource flood days (`scripts/cerra_land_vs_dams.py`). The CERRA-Land value is stored on the day its 24-hour window ends; shifting it by one day raises the daily correlation with the gauges from 0.22 to 0.75.
+
+*Gauges, ERA5 and CERRA-Land (2011–2023 for the factors; 172 flood days with three or more reports).*
+
+| Measure | Gauges | ERA5 | CERRA-Land |
+|---|---:|---:|---:|
+| Gauge/reanalysis factor, European side (90 % CI) | – | 1.69 (1.43–1.99) | 1.53 (1.31–1.81) |
+| Gauge/reanalysis factor, Asian side (90 % CI) | – | 1.41 (1.11–1.78) | 1.08 (0.94–1.22) |
+| 24 h ARF at 0.25° (FEH 0.908) | – | – | 0.971 |
+| Flood days above 40 mm | 28.5 % | 6.4 % | 25.6 % |
+| ROC AUC, flood days | 0.815 | 0.81 | 0.857 |
+| 8–9 Sep 2009, Çatalca / Olimpiyat | 240 / 175 mm | – | about 94 / 52 mm |
+
+![CERRA-Land against the dam gauges](../outputs/figures/cerra_land_vs_dams.png)
+
+*Figure 12. Left: annual-maximum daily rainfall at the dams against CERRA-Land, 2011–2023. Right: 24-hour areal reduction factor computed from CERRA-Land at 0.25°.*
+
+On the Asian side the CERRA-Land factor is consistent with 1; on the European side most of the gap remains, and CERRA-Land annual maxima rarely exceed 35 mm where gauges reach 100–178 mm. Its ARF of 0.971 shows a field smoother than real rainfall (effective resolution coarser than 5.5 km), and the 2009 convective core is still missed. Its flood-day skill is the highest, but the maximum of 738 cells is compared with seven dams, which favours it. A plausible cause of the European-side result is a low density of Thracian gauges in MESCAN; this could not be checked.
+
+**CERRA-driven WRF.** The 2009 re-initialisation (8 Sep 12 UTC) was re-run with CERRA pressure-level analyses (21 levels, 1000–50 hPa, 3-hourly) above the surface and ERA5 surface and soil fields, all else as in Section 4 (`BC=cerra` in `wrf/02_run_case.sh`). On 9 September it gives 34.6 mm as the best value within 10 km of Olimpiyat (seven ERA5-driven members 17.9–31.1 mm; observed 175.2 mm), an Ayamama basin mean of 8.5 mm (3.0–11.3; about 150 observed) and a European-side median ratio of 0.37 (0.25–0.55). It is the wettest member (237 mm/day) but places the core over the Sea of Marmara (40.57° N, 28.38° E), near the southern edge of the 1 km domain.
+
+![2009 ensemble with the CERRA member](../outputs/wrf/ensemble/ens_2009_members.png)
+
+*Figure 13. 9 September 2009 rainfall in the 1 km domain: seven ERA5-driven members and the CERRA-driven run (red box: Ayamama).*
+
+A finer driving state does not fix the location error of the stationary convective core. The error is systematic across physics, stochastic and boundary perturbations, which points to data assimilation (radar and gauges) rather than resolution as the next step. CERRA-Land is a better daily hazard input than ERA5 on the Asian side, not yet on the European side.
+
 ## 6. Discussion
 
 ### 6.1 Coarse rainfall data and urban flash floods
@@ -512,10 +543,13 @@ An open catastrophe model built from ERA5, OpenStreetMap and the Copernicus DEM 
 4. A +2.5 °C climate raises the AAL by 119 % and the 1-in-200 loss by 49 %.
 5. The ERA5 correction, exposure detail and drainage dominate the uncertainty; the model uncertainty is about 40 times the Monte Carlo error of 50,000 years.
 6. Reported floods (Section 5.7) confirm that ERA5 under-states flood-day rainfall, and show that the model misses surface-water flooding in the dense centre.
+7. The gauge-corrected 5.5 km CERRA-Land reanalysis removes the bias on the Asian side (factor 1.08) but not on the European side (1.53), and a CERRA-driven WRF run still misplaces the 2009 convective core (Section 5.9).
 
 **Future work:**
 
 - [ ] Quantile mapping with full MGM daily series; test ERA5-Land at 0.1°
+- [x] Test the gauge-corrected CERRA-Land reanalysis and a CERRA-driven WRF run (v0.8.0, Section 5.9)
+- [ ] WRF boundary ensemble with NCEP FNL; radar and gauge data assimilation (WRFDA) for convective storms
 - [x] Areal reduction factor for catchment rainfall in the building module (v0.7, Section 5.8)
 - [ ] Istanbul areal reduction factors from AKOM gauges or radar; hourly ARF for an hourly hazard
 - [ ] Calibrate the rainfall–stage relation with WRF or WRF-Hydro discharges for Ayamama and Kağıthane

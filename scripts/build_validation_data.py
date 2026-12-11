@@ -89,7 +89,7 @@ bl = dict(n=B["n_buildings"], tiv_bn=round(B["TIV_EUR"] / 1e9, 1), can_flood=B["
           reported_usd_m=[round(x / 1e6) for x in v9["reported_economic_loss_2009_usd"]])
 assert bl["n"] == 145978 and abs(bl["aal_m"] - 91.6) < 0.1, "building summary differs from the paper (v0.7)"
 
-V = dict(version="v0.7.4", gs=gs, districts=dist, spearman=sd["spearman_flood_days_vs_model_AAL_per_mille"],
+V = dict(version="v0.8.0", gs=gs, districts=dist, spearman=sd["spearman_flood_days_vs_model_AAL_per_mille"],
          reports_districts=sd["reports_localised_le_50km2_in_districts"], arf=arf, ens=ens, bl=bl)
 js = json.dumps(V, separators=(",", ":"), ensure_ascii=False)
 open("docs/simulator/validation_data.json", "w", encoding="utf-8").write(js)

@@ -7,6 +7,8 @@ An open, end-to-end **probabilistic catastrophe model for flash/pluvial flood in
 
 ---
 
+> **v0.8.0 (11 Dec 2026): regional reanalysis.** The gauge-corrected 5.5 km CERRA-Land reanalysis removes the rainfall bias on the Asian side but not on the European side, and a CERRA-driven WRF run still misplaces the 2009 storm core. See the section below and paper Section 5.9.
+>
 > **v0.3 (22 Nov 2026): review revision.** Following an expert review, the ERA5 correction, the storm footprint, the validation and the uncertainty treatment were redone with official open data. Headline numbers changed. See [`CHANGELOG.md`](CHANGELOG.md) for what changed, when and why.
 
 **What this model is:** a research prototype and scenario tool whose results are very sensitive to assumptions. The losses below belong to an **illustrative EUR 5 bn portfolio**, not to Istanbul as a whole. It is not a pricing or internal-model tool.
@@ -109,6 +111,16 @@ A first ML component corrects ERA5 daily rainfall with gradient-boosted trees tr
 A gauge measures a point; ERA5 averages a cell of about 588 km², so part of the gauge/ERA5 gap is scale, not error. Areal reduction factors (ARF) from the UK Flood Studies Report formula and, independently, from the 1 km WRF fields of six Istanbul storms agree for daily rainfall (0.908 and 0.906): the scale effect is a factor of **1.10**, so of the daily factor of 1.69 (European side) about 1.53 is ERA5's own error. For one-hour rainfall the scale effect alone is **1.5–1.7**, so a daily factor must not be applied to hourly intensities (`scripts/areal_reduction.py`; robustness checks in `scripts/areal_reduction_checks.py`). The building module now reduces catchment rainfall by the daily ARF of each river system (Ayamama 0.949), which lowers its AAL from EUR 108.6 m to 91.6 m and its 1-in-200 loss from EUR 1,538 m to 1,420 m; the portfolio model, evaluated at points, is unchanged. See Section 5.8 of the paper.
 
 ![Areal reduction factors](outputs/figures/areal_reduction.png)
+
+### Regional reanalysis: CERRA-Land and a CERRA-driven WRF run (v0.8.0)
+
+CERRA-Land (Copernicus, 5.5 km) corrects its daily precipitation with gauges. Against the seven dam gauges (2011–2023) the gauge/reanalysis factor falls from 1.41 (ERA5) to **1.08 on the Asian side** (90 % CI 0.94–1.22, consistent with no bias) but only from 1.69 to **1.53 on the European side** (1.31–1.81). CERRA-Land separates reported flood days best (ROC AUC 0.86, gauges 0.82, ERA5 0.81) and exceeds 40 mm on 26 % of them (gauges 29 %, ERA5 6 %), but its rainfall field is smoother than real rain (24 h ARF at 0.25° 0.97 against 0.91) and it still misses the 2009 convective core (`scripts/download_cerra_land.py`, `scripts/cerra_land_vs_dams.py`).
+
+A WRF run of 2009 driven by CERRA above the surface (`BC=cerra bash wrf/02_run_case.sh ist2009r`) is the wettest ensemble member (237 mm/day) and gives the highest value near Olimpiyat (34.6 mm within 10 km; seven ERA5 members 17.9–31.1; observed 175.2), but it places the core over the Sea of Marmara. A finer driving state does not fix the location error; the next step is data assimilation. See Section 5.9 of the paper and [`wrf/README.md`](wrf/README.md).
+
+| | |
+|---|---|
+| ![CERRA-Land vs dam gauges](outputs/figures/cerra_land_vs_dams.png) | ![2009 ensemble with the CERRA member](outputs/wrf/ensemble/ens_2009_members.png) |
 
 ### Validation against reported floods (v0.6, experimental)
 
