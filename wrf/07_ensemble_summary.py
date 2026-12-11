@@ -2,7 +2,8 @@
 
     python wrf/07_ensemble_summary.py
 
-Reads wrf/cases/ist2009r/wrf/rain10min_d03_ist2009r[_<member>].nc and writes
+Reads wrf/cases/ist2009r/wrf/rain10min_d03_ist2009r[_<member>].nc and, if present, the
+CERRA-driven run wrf/cases/ist2009r_cerra/wrf/rain10min_d03_*, and writes
 outputs/wrf/ensemble/ens_2009_summary.csv and ens_2009_members.png.
 """
 import glob, os, re
@@ -11,13 +12,14 @@ import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
 
 CHANGE = {"control (ist2009r)": "Thompson + YSU", "e2": "Morrison microphysics",
           "e5": "no convection scheme at 3 km", "e6": "SKEBS seed 11", "e7": "SKEBS seed 23",
-          "e3b": "MYJ PBL + Eta surface layer", "e4b": "Morrison + MYJ PBL"}
+          "e3b": "MYJ PBL + Eta surface layer", "e4b": "Morrison + MYJ PBL",
+          "cerra": "CERRA 5.5 km upper air (ERA5 surface), Thompson + YSU"}
 BOX = dict(lon=(28.72, 28.88), lat=(40.96, 41.13))          # Ayamama basin box
 st = pd.read_csv("data/hazard/stations_2009_sep.csv")
 eu = st[st.lon < 29.0]                                       # European-side gauges
 
 def day9(path):
-    ds = xr.open_dataset(path)
+    ds = xr.open_mfdataset(path, combine="nested", concat_dim="Time") if isinstance(path, list) else xr.open_dataset(path)
     t = pd.to_datetime([str(x.decode() if isinstance(x, bytes) else x) for x in ds["Times"].values], format="%Y-%m-%d_%H:%M:%S")
     acc = (ds["RAINNC"] + ds["RAINC"]).values
     i0, i1 = t.get_loc(pd.Timestamp("2009-09-09 00:00")), t.get_loc(pd.Timestamp("2009-09-10 00:00"))
@@ -28,8 +30,11 @@ def best10(f, lat, lon, lo, la):
     return np.nan if dk.min() > 3 else float(f[dk <= 10].max())
 
 rows, fields = [], {}
-for p in sorted(glob.glob("wrf/cases/ist2009r/wrf/rain10min_d03_ist2009r*.nc")):
-    m = re.search(r"ist2009r_?(\w*)\.nc", p).group(1) or "control (ist2009r)"
+runs = [(re.search(r"ist2009r_?(\w*)\.nc", p).group(1) or "control (ist2009r)", p)
+        for p in sorted(glob.glob("wrf/cases/ist2009r/wrf/rain10min_d03_ist2009r*.nc"))]
+cer = sorted(glob.glob("wrf/cases/ist2009r_cerra/wrf/rain10min_d03_*"))   # CERRA-driven run (BC=cerra)
+if cer: runs.append(("cerra", cer))
+for m, p in runs:
     f, lat, lon = day9(p); fields[m] = f
     olim = st[st.station.str.lower().str.startswith("olimp")].iloc[0]
     box = (lon >= BOX["lon"][0]) & (lon <= BOX["lon"][1]) & (lat >= BOX["lat"][0]) & (lat <= BOX["lat"][1])
