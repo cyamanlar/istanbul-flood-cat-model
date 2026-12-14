@@ -13,11 +13,14 @@ Access: the analysis-ready Zarr store (geo-chunked, fast for long series over a 
 
     python scripts/download_cerra_land.py --test          # September 2009 only: a quick check
     python scripts/download_cerra_land.py                 # 1985 to the latest year
+    python scripts/download_cerra_land.py --wide          # wider box for storm transposition (v0.9)
 
 Needs: pip install xarray zarr fsspec aiohttp netCDF4
 Outputs:
   data/hazard/cerra_land/cerra_land_tp_daily_istanbul.nc   daily rain, Istanbul box (not in git)
   data/hazard/cerra_land_annual_max.csv                    annual max daily rain per 0.05 deg cell
+  with --wide: ..._wide.nc and cerra_land_annual_max_wide.csv over 40.3-42.2N, 26.5-31.0E
+  (Thrace, Kocaeli and the Black Sea coast: the storm-transposition domain)
 """
 import argparse, os, sys
 
@@ -28,6 +31,7 @@ import xarray as xr
 URL = ("https://arco.datastores.ecmwf.int/cadl-arco-geo-045/arco/reanalysis_cerra_land/"
        "total-precipitation/geoChunked.zarr")
 BOX = dict(lat=(40.70, 41.60), lon=(27.90, 29.95))    # same box as the ERA5 download
+WIDE = dict(lat=(40.30, 42.20), lon=(26.50, 31.00))   # storm-transposition domain (v0.9)
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
@@ -68,7 +72,11 @@ def main():
     ap.add_argument("--start", type=int, default=1985)
     ap.add_argument("--end", type=int, default=2100)
     ap.add_argument("--test", action="store_true")
+    ap.add_argument("--wide", action="store_true", help="wider box for storm transposition")
     a = ap.parse_args()
+    if a.wide:
+        BOX.update(WIDE)
+    tag = "_wide" if a.wide else ""
     ds = xr.open_zarr(URL, consolidated=True,
                       storage_options={"headers": {"Authorization": f"Bearer {api_key()}"}})
     v = "total_precipitation" if "total_precipitation" in ds else ("tp" if "tp" in ds else list(ds.data_vars)[0])
@@ -88,20 +96,22 @@ def main():
         print("\n(Station totals 8+9 Sep 2009 for comparison: Catalca 240 mm, Olimpiyat 175 mm on 9 Sep.)")
         return
     y1 = min(a.end, int(str(ds[t].values[-1])[:4]))
-    sub = box(ds[[v]].sel({t: slice(f"{a.start}-01-01", f"{y1}-12-31")}))
-    print(f"loading {sub[v].shape} cells x days ...")
-    sub = sub.load().rename({v: "tp", t: "time"})
+    parts = []
+    for y in range(a.start, y1 + 1):                 # year by year: a dropped connection costs one year
+        p_ = box(ds[[v]].sel({t: slice(f"{y}-01-01", f"{y}-12-31")})).load()
+        parts.append(p_); print(f"  {y}: {p_[v].shape}", flush=True)
+    sub = xr.concat(parts, dim=t).rename({v: "tp", t: "time"})
     sub["tp"].attrs.update(units="mm/day", long_name="CERRA-Land 24 h precipitation analysis")
     out = os.path.join(ROOT, "data/hazard/cerra_land"); os.makedirs(out, exist_ok=True)
-    nc = os.path.join(out, "cerra_land_tp_daily_istanbul.nc")
+    nc = os.path.join(out, f"cerra_land_tp_daily_istanbul{tag}.nc")
     sub.to_netcdf(nc); print("wrote", nc)
     yr = sub.tp.groupby("time.year")
     am = yr.max().to_dataframe(name="pmax_mm").reset_index()
     am["ndays"] = yr.count().to_dataframe(name="n").reset_index()["n"].values
     am = am.dropna(subset=["pmax_mm"])
     am[["lat", "lon", "year", "pmax_mm", "ndays"]].round(3).to_csv(
-        os.path.join(ROOT, "data/hazard/cerra_land_annual_max.csv"), index=False)
-    print("wrote data/hazard/cerra_land_annual_max.csv", len(am), "rows")
+        os.path.join(ROOT, f"data/hazard/cerra_land_annual_max{tag}.csv"), index=False)
+    print(f"wrote data/hazard/cerra_land_annual_max{tag}.csv", len(am), "rows")
 
 
 if __name__ == "__main__":
