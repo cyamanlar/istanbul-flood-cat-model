@@ -5,7 +5,7 @@ Dates are when the change was made. Each entry says what changed, why and with w
 ## Unreleased (v0.9, in progress) – 14 December 2026 – stochastic storm transposition (SST)
 
 Suggested in review: treat the storm location as a random variable and let surface heterogeneity, not the
-storm, carry the local signal. Scripts, tables and figures below; paper, README and simulator follow in v0.9.0.
+storm, carry the local signal. README (new section), paper (new Section 5.10, abstract, references; PDF rebuilt) and simulator (Validation tab: storm-transposition card, footer; test added) updated on the same day.
 
 * `scripts/orography_check.py`: no elevation effect inside Istanbul (CERRA-Land median annual maximum vs
   terrain: Spearman 0.06); the gradient is with distance to the Black Sea (northern strip about 30 % wetter).

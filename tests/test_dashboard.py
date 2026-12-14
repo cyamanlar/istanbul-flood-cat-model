@@ -51,6 +51,9 @@ def check_validation_data():
     assert V["bl"]["n"] == b["n_buildings"] and abs(V["bl"]["aal_m"] - b["AAL_EUR"] / 1e6) < 0.06, "building data differs from outputs/building_level/summary.json"
     c = json.load(open("outputs/tables/cerra_land_summary.json"))
     assert V["cerra"]["eu"][1] == c["factor_Europe_CERRA"] and V["cerra"]["as_"][1] == c["factor_Asia_CERRA"], "CERRA factors differ from cerra_land_summary.json"
+    s = {r["k"]: r for r in V["sst"]}
+    tab = {r["hazard"]: r for r in json.load(open("outputs/tables/sst_losses.json"))["table"] if r["basis"] != "AEP"}
+    assert abs(s["hyb_f"]["l200"] - tab["SST hybrid, gauge correction: fixed"]["L200"] / 1e6) < 0.06, "SST 1-in-200 differs from sst_losses.json"
     print(f"validation data: {V['gs']['flood_days']} flood days, 40 mm shares gauge {V['gs']['hit_gauge'][i]:.3f} / ERA5 {V['gs']['hit_era5'][i]:.3f}, 39 districts, ARF and factors match the outputs")
 
 

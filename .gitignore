@@ -14,3 +14,6 @@ wrf/*.log
 
 # CERRA-Land daily grid (rebuild with scripts/download_cerra_land.py)
 data/hazard/cerra_land/
+
+# local paper build file
+docs/_paper_build.html

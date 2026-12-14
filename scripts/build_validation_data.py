@@ -11,6 +11,7 @@ Sources (all produced by scripts in this repository):
   data/raw/istanbul_districts_geoboundaries.geojson district outlines (geoBoundaries, CC BY 4.0)
   outputs/tables/arf_multistorm.csv, arf_summary.json  areal reduction factors (v0.7)
   outputs/tables/cerra_land_summary.json  CERRA-Land vs dam gauges (v0.8)
+  outputs/tables/sst_losses.json          storm transposition losses (v0.9)
   outputs/tables/bias_zonal_factors.csv            zonal factors and year-block intervals (v0.7.1)
 """
 import json, os, re, sys, unicodedata
@@ -98,7 +99,15 @@ cerra = dict(period=C["period"], dam_years=C["dam_years"],
              auc=[C["auc_3plus_reports_gauges"], C["auc_3plus_reports_ERA5"], C["auc_3plus_reports_CERRA"]],
              arf=[C["arf_24h_FEH_588km2"], C["arf_24h_0.25deg_CERRA_median"]])
 
-V = dict(version="v0.8.0", gs=gs, districts=dist, spearman=sd["spearman_flood_days_vs_model_AAL_per_mille"],
+T = json.load(open("outputs/tables/sst_losses.json"))["table"]
+pick = [("current: ERA5 GEV x zonal factor, copula L=40 km", "cur40"), ("current: ERA5 GEV x zonal factor, copula L=66 km", "cur66"),
+        ("SST CERRA, gauge correction: fixed", "sst_c"), ("SST hybrid, gauge correction: none", "hyb_n"),
+        ("SST hybrid, gauge correction: fixed", "hyb_f"), ("SST hybrid, gauge correction: magnitude", "hyb_m")]
+sst = [dict(k=k, aal=round(r["AAL"] / 1e6, 2), l100=round(r["L100"] / 1e6, 1), l200=round(r["L200"] / 1e6, 1), tvar=round(r["TVaR99_5"] / 1e6, 1))
+       for h, k in pick for r in T if r["hazard"] == h and r["basis"] != "AEP"]
+assert len(sst) == 6, "sst_losses.json rows missing"
+
+V = dict(version="v0.9-dev", sst=sst, gs=gs, districts=dist, spearman=sd["spearman_flood_days_vs_model_AAL_per_mille"],
          reports_districts=sd["reports_localised_le_50km2_in_districts"], arf=arf, ens=ens, bl=bl, cerra=cerra)
 js = json.dumps(V, separators=(",", ":"), ensure_ascii=False)
 open("docs/simulator/validation_data.json", "w", encoding="utf-8").write(js)

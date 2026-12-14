@@ -7,6 +7,8 @@ An open, end-to-end **probabilistic catastrophe model for flash/pluvial flood in
 
 ---
 
+> **v0.9 in development (14 Dec 2026): stochastic storm transposition.** The storm location is now a random variable: 41 years of CERRA-Land storms, with 1 km WRF structure for five events, are moved across a statistically homogeneous region onto Istanbul. The 1-in-200 loss agrees with the current model (EUR 22–24 m); the average annual loss is higher and the extreme tail lighter; the gauge correction is the largest uncertainty. See the section below and [`CHANGELOG.md`](CHANGELOG.md).
+>
 > **v0.8.0 (11 Dec 2026): regional reanalysis.** The gauge-corrected 5.5 km CERRA-Land reanalysis removes the rainfall bias on the Asian side but not on the European side, and a CERRA-driven WRF run still misplaces the 2009 storm core. See the section below and paper Section 5.9.
 >
 > **v0.3 (22 Nov 2026): review revision.** Following an expert review, the ERA5 correction, the storm footprint, the validation and the uncertainty treatment were redone with official open data. Headline numbers changed. See [`CHANGELOG.md`](CHANGELOG.md) for what changed, when and why.
@@ -121,6 +123,32 @@ A WRF run of 2009 driven by CERRA above the surface (`BC=cerra bash wrf/02_run_c
 | | |
 |---|---|
 | ![CERRA-Land vs dam gauges](outputs/figures/cerra_land_vs_dams.png) | ![2009 ensemble with the CERRA member](outputs/wrf/ensemble/ens_2009_members.png) |
+
+### Storm location as a random variable: stochastic storm transposition (v0.9, in development)
+
+Convection-permitting WRF reproduces the intensity of Istanbul's convective storms but not where they fall (no 2009 ensemble member puts more than 44 mm on the portfolio; about 240 mm fell at Çatalca). Stochastic storm transposition (SST; Wright et al. 2013, 2017) treats the location as random instead: real storms from a long catalogue are moved across a region in which the rainfall climate is the same up to a scale factor.
+
+* **Region:** a SLAM homogeneity test (FitzGerald et al. 2026) on CERRA-Land annual maxima, with a shape-only variant (L-CV, L-skewness, L-kurtosis) so that storms can be moved and rescaled (`scripts/slam_istanbul.py`).
+* **Catalogue:** the 410 largest non-overlapping storms of 1985–2025 (10 a year on average; `scripts/cerra_storm_catalog.py`). In the hybrid catalogue the days with a WRF 1 km run (2009 with eight members, 2011, 2015, 2016, 2017) take the WRF field (`scripts/wrf_hybrid_catalog.py`).
+* **Rescaling:** storms are scaled by the ratio of the rainfall climatology at the target and the source (index ratio, capped 0.5–2). Inside Istanbul the climatology follows distance to the Black Sea, not elevation (`scripts/orography_check.py`; gradient-boosting map, block CV R² 0.90, `scripts/stochastic_rescaling.py`).
+* **Gauge correction:** CERRA-Land is lower than the dam gauges on the European side; the correction is applied as a fixed factor or as a magnitude-dependent factor held within the observed range. WRF parts are not corrected.
+
+At the seven dam gauges SST reproduces each cell's own 41-year record (ratio 0.87–0.98 for 2–20-year events; `scripts/sst_frequency.py`). Portfolio losses, 50,000 years (`scripts/sst_losses.py`, EUR m, largest event of the year):
+
+| Hazard | AAL | 1-in-100 | 1-in-200 | TVaR 99.5 % |
+|---|---|---|---|---|
+| Current model (ERA5 GEV, copula 40 km) | 1.19 | 16.7 | 21.9 | 39.8 |
+| Current model, copula 66 km | 1.19 | 18.6 | 24.5 | 46.1 |
+| SST, CERRA only, fixed gauge factor | 1.85 | 19.4 | 22.7 | 25.7 |
+| SST hybrid, fixed gauge factor | 1.85 | 20.2 | 23.7 | 30.9 |
+| SST hybrid, magnitude-dependent factor | 3.52 | 30.1 | 34.3 | 39.9 |
+| SST hybrid, no gauge correction | 0.39 | 7.0 | 9.2 | 20.3 |
+
+Two independent hazard methods agree on the 1-in-200 loss. SST gives a higher average annual loss because several damaging storms can occur in one year; the current model has the heavier tail because SST is bounded by the largest storm in the catalogue. The gauge correction moves the 1-in-200 loss by a factor of about four, far more than the choice of method or correlation length. The October 2026 storm (WRF, in place) gives EUR 12.7 m, about a 1-in-30-year loss on the hybrid curve.
+
+| | |
+|---|---|
+| ![SLAM homogeneous regions](outputs/figures/slam_istanbul.png) | ![SST losses](outputs/figures/sst_losses.png) |
 
 ### Validation against reported floods (v0.6, experimental)
 
@@ -240,7 +268,7 @@ Data sources and licences are listed in [`data/README.md`](data/README.md).
 
 * Rainfall–depth proxy instead of hydraulic routing; daily rather than hourly rainfall.
 * ERA5 factors come from 7 dam gauges over 13 years; the upper quantiles (ratio about 1.8) suggest the station-scale tail is heavier than the factor-scaled ERA5 tail.
-* One dominant event per year; clustering of storms within a year is not modelled.
+* The main model keeps one dominant event per year; the SST version (v0.9, in development) has several storms a year but is bounded by the largest storm in its 41-year catalogue.
 * The climate scaling (7 %/°C) is a stress test, not a projection.
 * Damage curves are not calibrated to Turkish claims; the portfolio is illustrative; the OSM gap fill covers the Ayamama basin only.
 
@@ -254,6 +282,8 @@ Next steps:
 - [ ] Istanbul areal reduction factors from AKOM gauges or radar; hourly ARF for an hourly hazard
 - [ ] Catchment-level rainfall–stage calibration with WRF-Hydro or a 2D hydraulic model
 - [ ] Hourly intensity in the hazard
+- [x] Storm location as a random variable: stochastic storm transposition with a hybrid CERRA-Land/WRF catalogue (v0.9, in development)
+- [ ] SST hazard in the main model and the simulator's loss engine; storm-type split (convective vs organised)
 - [ ] Oasis LMF run and CLIMADA cross-check
 - [ ] Heatwave module
 
@@ -267,6 +297,11 @@ Full list in the paper.
 * Gülbaz, S. et al. (2019). Flood modeling of Ayamama River watershed in Istanbul, Turkey. *J. Hydrol. Eng.* 24(1). doi:10.1061/(ASCE)HE.1943-5584.0001730
 * Yucel, I. (2015). Assessment of a flash flood event using different precipitation datasets. *Natural Hazards* 79, 1889–1911. doi:10.1007/s11069-015-1938-9
 * Nobre, A.D. et al. (2011). Height Above the Nearest Drainage. *J. Hydrol.* 404, 13–29. doi:10.1016/j.jhydrol.2011.03.051
+* Wright, D.B., Smith, J.A., Villarini, G., Baeck, M.L. (2013). Estimating the frequency of extreme rainfall using weather radar and stochastic storm transposition. *J. Hydrol.* 488, 150–165. doi:10.1016/j.jhydrol.2013.03.003
+* Wright, D.B., Mantilla, R., Peters-Lidard, C.D. (2017). A remote sensing-based tool for assessing rainfall-driven hazards (RainyDay). *Environ. Model. Softw.* 90, 34–54. doi:10.1016/j.envsoft.2016.12.006
+* Wright, D.B., Holman, K.D. (2019). Rescaling transposed extreme rainfall within a heterogeneous region. *J. Hydrol. Eng.* 24(6). doi:10.1061/(ASCE)HE.1943-5584.0001781
+* Zhou, Z., Smith, J.A., Wright, D.B., Baeck, M.L., Yang, L., Liu, S. (2019). Storm catalog-based analysis of rainfall heterogeneity and frequency in a complex terrain. *Water Resour. Res.* 55, 1871–1889. doi:10.1029/2018WR023567
+* FitzGerald, B., Wright, D., Yan, L., Dietrich, A.H., Sebastian, A. (2026). An L-moments-based hypothesis test to identify homogeneous storm transposition regions. *J. Hydrol.* 675, 135617. doi:10.1016/j.jhydrol.2026.135617
 * Aznar-Siguan, G., Bresch, D.N. (2019). CLIMADA v1. *GMD* 12, 3085–3097. doi:10.5194/gmd-12-3085-2019
 * İBB (2026). Statement of 15 October 2026 with AKOM Meteoroloji station totals for 13–15 October; full text reproduced by [ForInvest](https://www.foreks.com/haber/detay/6ad0b9d0390e6a39236ff436/FRKS/tr/ibb-istanbul-da-son-84-yilin-en-yuksek-yagis-rekoruna-ulasildi-15-10-26/) and [Evrensel/ANKA](https://www.evrensel.net/haber/6005085/son-84-yilin-en-yuksek-seviyesi-istanbula-aylik-toplam-yagisin-4-kati-bir-gunde-dustu).
 * İstanbul Valiliği (2026). Statement of 14 October 2026 (2,518 emergency calls, 1,277 flooding reports), [Anadolu Ajansı wire](https://www.foreks.com/haber/detay/6acfc24524008d7d43743184/AA/tr/istanbul-da-saganak-nedeniyle-2-bin-518-ihbar-yapildi-14-10-26/).
