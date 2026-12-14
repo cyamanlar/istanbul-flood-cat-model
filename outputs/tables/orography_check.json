@@ -1,0 +1,39 @@
+{
+  "cerra_cells_land": 195,
+  "period": "1985-2025",
+  "cerra_spearman_elev": 0.058,
+  "cerra_spearman_elev_p": 0.42,
+  "cerra_regression_mm_per_100m": -1.49,
+  "cerra_regression_mm_per_100m_se": 0.47,
+  "cerra_regression_mm_per_deg_lat": 48.4,
+  "cerra_regression_mm_per_deg_lon": 11.3,
+  "cerra_regression_r2": 0.685,
+  "cerra_median_amax_Europe": 40.1,
+  "cerra_median_amax_Asia": 42.4,
+  "cerra_Europe_vs_Asia_p": 0.49,
+  "wrf_storms": [
+    "ist2009",
+    "ist2011",
+    "ist2015",
+    "ist2016",
+    "ist2017",
+    "ist2026"
+  ],
+  "wrf_composite_spearman_elev": 0.068,
+  "wrf_composite_by_elev_bin": {
+    "(0, 50]": 0.342,
+    "(50, 100]": 0.382,
+    "(100, 150]": 0.404,
+    "(150, 200]": 0.341,
+    "(200, 300]": 0.34,
+    "(300, 600]": 0.463
+  },
+  "gauge_median_amax_by_side": {
+    "Asia": 43.0,
+    "Europe": 55.5
+  },
+  "cerra_at_dams_by_side": {
+    "Asia": 47.1,
+    "Europe": 37.0
+  }
+}

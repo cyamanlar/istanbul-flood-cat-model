@@ -1,0 +1,87 @@
+{
+  "step1_gauge_ratio": {
+    "Europe": {
+      "n": 52,
+      "E_R": 1.484,
+      "R_5_95": [
+        1.152,
+        1.87
+      ],
+      "slope_logR_per_z": 0.119,
+      "slope_90ci": [
+        0.028,
+        0.2
+      ],
+      "p_slope_le_0": 0.009,
+      "R_at_median": 1.468,
+      "R_at_z1645": 1.784
+    },
+    "Asia": {
+      "n": 39,
+      "E_R": 1.046,
+      "R_5_95": [
+        0.872,
+        1.24
+      ],
+      "slope_logR_per_z": 0.083,
+      "slope_90ci": [
+        -0.003,
+        0.156
+      ],
+      "p_slope_le_0": 0.057,
+      "R_at_median": 1.04,
+      "R_at_z1645": 1.192
+    }
+  },
+  "step2_lognormal_field": {
+    "mu_cv_r2_gbm_block0.25": 0.903,
+    "mu_cv_r2_linear_block0.25": 0.694,
+    "sigma_cv_r2_gbm_block0.25": -0.112,
+    "sigma_cv_r2_linear_block0.25": -0.271,
+    "mu_cv_r2_gbm_block0.5": 0.882,
+    "mu_cv_r2_linear_block0.5": 0.476,
+    "sigma_cv_r2_gbm_block0.5": -1.53,
+    "sigma_cv_r2_linear_block0.5": -1.85,
+    "mu_importance": {
+      "d_black_km": 1.465,
+      "d_marm_km": 0.204,
+      "elev5km_m": 0.015
+    },
+    "sigma_importance": {
+      "d_black_km": 0.473,
+      "d_marm_km": 1.237,
+      "elev5km_m": 0.608
+    },
+    "cells": 202,
+    "years": "1985-2025",
+    "median_annual_max_mm_range_ml": [
+      35.9,
+      61.7
+    ],
+    "sigma_range_ml": [
+      0.249,
+      0.352
+    ],
+    "corr_length_L_km_exponential": 66.0,
+    "corr_length_L_km_with_nugget": 66.0,
+    "nugget_c0": 1.0,
+    "hazard_corr_length_km_in_config": 40
+  },
+  "example_wettest_to_driest": {
+    "from_": [
+      41.5,
+      28.2
+    ],
+    "to": [
+      41.05,
+      28.45
+    ],
+    "distance_km": 54.2,
+    "ratio_ml_median": 0.581,
+    "sorted_ratio_E_R": 0.578,
+    "sorted_ratio_5_95": [
+      0.539,
+      0.619
+    ]
+  }
+}

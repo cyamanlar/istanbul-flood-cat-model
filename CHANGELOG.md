@@ -2,6 +2,40 @@
 
 Dates are when the change was made. Each entry says what changed, why and with which evidence.
 
+## Unreleased (v0.9, in progress) – 14 December 2026 – stochastic storm transposition (SST)
+
+Suggested in review: treat the storm location as a random variable and let surface heterogeneity, not the
+storm, carry the local signal. Scripts, tables and figures below; paper, README and simulator follow in v0.9.0.
+
+* `scripts/orography_check.py`: no elevation effect inside Istanbul (CERRA-Land median annual maximum vs
+  terrain: Spearman 0.06); the gradient is with distance to the Black Sea (northern strip about 30 % wetter).
+* `scripts/stochastic_rescaling.py`: magnitude-dependent gauge correction (log ratio on Gringorten normal
+  score, year-block bootstrap; Europe slope 0.119, p = 0.009; Asia 0.083, p = 0.057) and a gradient-boosting
+  map of the log-normal location of annual maxima (block CV R2 0.90; distance to the Black Sea dominant; the
+  scale parameter is not learnable and is held constant). Between-year correlation length of annual maxima
+  66 km (config 40 km), kept as a 40–66 km sensitivity range.
+* `scripts/download_cerra_land.py --wide` (26.5–31.0E, 40.3–42.2N) and `scripts/cerra_storm_catalog.py`:
+  41-year storm catalogue (10 n = 410 non-overlapping storms, 3x3-cell window mean; autumn dominated).
+* `scripts/slam_istanbul.py`: SLAM homogeneity test (FitzGerald et al. 2026) with a new shape-only variant
+  (L-CV, L-skewness, L-kurtosis: homogeneous up to a scale factor). European-side domain 133 (full) / 146
+  (shape) block positions, Asian side 97 / 404.
+* `scripts/sst_frequency.py`: SST rainfall frequency at the seven dam gauges (per-dam shape domain, minimum
+  100 positions, index-ratio rescaling, gauge correction without extrapolation beyond the observed range).
+  SST reproduces each cell's own 41-year record (ratio 0.87–0.98 at 2–20 years); the gauge correction is the
+  largest uncertainty (Europe 1-in-100: 127–213 mm).
+* `scripts/wrf_hybrid_catalog.py`: WRF 1 km storm days on the CERRA-Land grid, summed over CERRA's 06–06 UTC
+  window. WRF matches or exceeds the dam gauges (sorted-value ratio 1.08–1.44).
+* `scripts/sst_losses.py`: portfolio losses, 50,000 years, Poisson 10 storms a year, CERRA-only and hybrid
+  catalogues (CERRA dates and frequency, WRF structure for 2009, 2011, 2015, 2016, 2017).
+  * 1-in-200 gross loss with a fixed gauge factor: SST 22.7 m EUR (hybrid 23.7), current copula model 21.9
+    (40 km) / 24.5 (66 km): two independent hazard methods agree.
+  * AAL about 55 % higher under SST (several damaging storms a year); tail heavier in the current model
+    (TVaR 39.8 vs 25.7–30.9 m EUR), since SST is bounded by the largest catalogue storm.
+  * Gauge correction dominates the spread: 1-in-200 7.5 (none) to 34 m EUR (magnitude dependent).
+  * In place, no WRF member of 2009 puts more than 44 mm on the portfolio (observed about 240 mm at
+    Catalca): the model gives the intensity, not the position, which SST supplies at random.
+    October 2026 in place: 12.7 m EUR, about 1-in-30 years on the hybrid curve.
+
 ## v0.8.0 – 11 December 2026 – CERRA-Land and a CERRA-driven WRF run
 
 Suggested in review: test a 5.5 km regional reanalysis whose daily precipitation is corrected with gauges.

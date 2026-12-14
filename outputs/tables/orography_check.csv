@@ -1,0 +1,14 @@
+storm,q99_mm,rho_elev,core_mean_elev_m,land_mean_elev_m,kind,dam,side,gauge,cerra,elev_m
+ist2009,194.8,0.583,202.0,115.0,wrf_storm,,,,,
+ist2011,62.9,-0.121,110.0,115.0,wrf_storm,,,,,
+ist2015,245.6,-0.052,90.0,115.0,wrf_storm,,,,,
+ist2016,104.0,-0.306,113.0,115.0,wrf_storm,,,,,
+ist2017,223.7,0.101,75.0,115.0,wrf_storm,,,,,
+ist2026,272.5,-0.006,117.0,115.0,wrf_storm,,,,,
+,,,,,dam,Alibey,Europe,50.0,32.7,47.304473876953125
+,,,,,dam,B.çekmece,Europe,61.87,31.76,12.400562286376953
+,,,,,dam,Darlik,Asia,47.17,60.22,
+,,,,,dam,Elmali,Asia,42.66,40.3,82.98870086669922
+,,,,,dam,Sazlidere,Europe,47.56,31.73,31.6660213470459
+,,,,,dam,Terkos,Europe,62.6,51.98,20.647258758544922
+,,,,,dam,Ömerli,Asia,39.1,40.86,

@@ -1,0 +1,58 @@
+{
+  "European side (41.10N 28.75E) | full": {
+    "positions": 133,
+    "share_of_land_positions": 0.045,
+    "area_km2_of_centres": 4023,
+    "lat_range": [
+      40.94999999999973,
+      42.04999999999967
+    ],
+    "lon_range": [
+      26.649999999998972,
+      29.24999999999901
+    ]
+  },
+  "European side (41.10N 28.75E) | shape": {
+    "positions": 146,
+    "share_of_land_positions": 0.05,
+    "area_km2_of_centres": 4416,
+    "lat_range": [
+      40.94999999999973,
+      42.04999999999967
+    ],
+    "lon_range": [
+      26.649999999998972,
+      29.24999999999901
+    ]
+  },
+  "Asian side (41.05N 29.30E) | full": {
+    "positions": 97,
+    "share_of_land_positions": 0.033,
+    "area_km2_of_centres": 2934,
+    "lat_range": [
+      40.79999999999974,
+      41.249999999999716
+    ],
+    "lon_range": [
+      28.349999999998996,
+      29.749999999999016
+    ]
+  },
+  "Asian side (41.05N 29.30E) | shape": {
+    "positions": 404,
+    "share_of_land_positions": 0.138,
+    "area_km2_of_centres": 12221,
+    "lat_range": [
+      40.79999999999974,
+      42.09999999999967
+    ],
+    "lon_range": [
+      26.649999999998972,
+      29.99999999999902
+    ]
+  },
+  "land_positions_tested": 2924,
+  "block_cells": 25,
+  "bootstrap": 2000,
+  "fdr_q": 0.05
+}

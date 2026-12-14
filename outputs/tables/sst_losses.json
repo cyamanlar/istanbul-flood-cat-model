@@ -1,0 +1,518 @@
+{
+  "n_years": 50000,
+  "lam": 10,
+  "storms": 500488,
+  "domain_positions": 466,
+  "catalogue_storms": 410,
+  "target_cells": 68,
+  "locations": 1505,
+  "TIV_EUR": 5000000000.0,
+  "variants": {
+    "CERRA, gauge correction: none": {
+      "storms_above_threshold_per_year": 0.519,
+      "years_with_loss_share": 0.178,
+      "city_max_rain_RL100_mm": 141.1,
+      "city_max_rain_RL200_mm": 148.7
+    },
+    "CERRA, gauge correction: fixed": {
+      "storms_above_threshold_per_year": 1.871,
+      "years_with_loss_share": 0.581,
+      "city_max_rain_RL100_mm": 204.6,
+      "city_max_rain_RL200_mm": 216.4
+    },
+    "CERRA, gauge correction: magnitude": {
+      "storms_above_threshold_per_year": 2.014,
+      "years_with_loss_share": 0.658,
+      "city_max_rain_RL100_mm": 251.0,
+      "city_max_rain_RL200_mm": 265.5
+    },
+    "hybrid, gauge correction: none": {
+      "storms_above_threshold_per_year": 0.537,
+      "years_with_loss_share": 0.198,
+      "city_max_rain_RL100_mm": 176.1,
+      "city_max_rain_RL200_mm": 255.8
+    },
+    "hybrid, gauge correction: fixed": {
+      "storms_above_threshold_per_year": 1.868,
+      "years_with_loss_share": 0.583,
+      "city_max_rain_RL100_mm": 224.9,
+      "city_max_rain_RL200_mm": 255.8
+    },
+    "hybrid, gauge correction: magnitude": {
+      "storms_above_threshold_per_year": 2.009,
+      "years_with_loss_share": 0.658,
+      "city_max_rain_RL100_mm": 263.2,
+      "city_max_rain_RL200_mm": 283.0
+    },
+    "hybrid (WRF scaled to gauges), gauge correction: none": {
+      "storms_above_threshold_per_year": 0.533,
+      "years_with_loss_share": 0.192,
+      "city_max_rain_RL100_mm": 157.8,
+      "city_max_rain_RL200_mm": 191.8
+    },
+    "hybrid (WRF scaled to gauges), gauge correction: fixed": {
+      "storms_above_threshold_per_year": 1.865,
+      "years_with_loss_share": 0.58,
+      "city_max_rain_RL100_mm": 211.3,
+      "city_max_rain_RL200_mm": 225.4
+    },
+    "hybrid (WRF scaled to gauges), gauge correction: magnitude": {
+      "storms_above_threshold_per_year": 2.006,
+      "years_with_loss_share": 0.656,
+      "city_max_rain_RL100_mm": 254.9,
+      "city_max_rain_RL200_mm": 270.2
+    }
+  },
+  "hybrid": [
+    {
+      "storm": "ist2009",
+      "catalogue_date": "2009-09-09",
+      "in_catalogue": true,
+      "cerra_window_mm": 63.0,
+      "wrf_members": 8
+    },
+    {
+      "storm": "ist2011",
+      "catalogue_date": "2011-08-12",
+      "in_catalogue": true,
+      "cerra_window_mm": 70.4,
+      "wrf_members": 1
+    },
+    {
+      "storm": "ist2015",
+      "catalogue_date": "2015-09-30",
+      "in_catalogue": true,
+      "cerra_window_mm": 108.2,
+      "wrf_members": 1
+    },
+    {
+      "storm": "ist2016",
+      "catalogue_date": "2016-11-29",
+      "in_catalogue": true,
+      "cerra_window_mm": 74.4,
+      "wrf_members": 1
+    },
+    {
+      "storm": "ist2017",
+      "catalogue_date": "2017-07-19",
+      "in_catalogue": true,
+      "cerra_window_mm": 73.9,
+      "wrf_members": 1
+    }
+  ],
+  "wrf_gauge_ratio": {
+    "ist2011": 1.13,
+    "ist2015": 1.24,
+    "ist2016": 1.08,
+    "ist2017": 1.44,
+    "ist2009": 1.2225000000000001
+  },
+  "in_place": [
+    {
+      "case": "CERRA 2009-09-09",
+      "max_rain_on_portfolio_mm": 81.5,
+      "loss_EUR": 963,
+      "implied_RP_hybrid_fixed_OEP_yrs": 1.7
+    },
+    {
+      "case": "WRF ist2009 2009-09-08",
+      "max_rain_on_portfolio_mm": 20.1,
+      "loss_EUR": 0,
+      "implied_RP_hybrid_fixed_OEP_yrs": null
+    },
+    {
+      "case": "WRF ist2009r 2009-09-09",
+      "max_rain_on_portfolio_mm": 41.5,
+      "loss_EUR": 0,
+      "implied_RP_hybrid_fixed_OEP_yrs": null
+    },
+    {
+      "case": "WRF ist2009r_e2 2009-09-09",
+      "max_rain_on_portfolio_mm": 20.5,
+      "loss_EUR": 0,
+      "implied_RP_hybrid_fixed_OEP_yrs": null
+    },
+    {
+      "case": "WRF ist2009r_e3b 2009-09-09",
+      "max_rain_on_portfolio_mm": 24.1,
+      "loss_EUR": 0,
+      "implied_RP_hybrid_fixed_OEP_yrs": null
+    },
+    {
+      "case": "WRF ist2009r_e4b 2009-09-09",
+      "max_rain_on_portfolio_mm": 43.8,
+      "loss_EUR": 0,
+      "implied_RP_hybrid_fixed_OEP_yrs": null
+    },
+    {
+      "case": "WRF ist2009r_e5 2009-09-09",
+      "max_rain_on_portfolio_mm": 38.9,
+      "loss_EUR": 0,
+      "implied_RP_hybrid_fixed_OEP_yrs": null
+    },
+    {
+      "case": "WRF ist2009r_e6 2009-09-09",
+      "max_rain_on_portfolio_mm": 38.7,
+      "loss_EUR": 0,
+      "implied_RP_hybrid_fixed_OEP_yrs": null
+    },
+    {
+      "case": "WRF ist2009r_e7 2009-09-09",
+      "max_rain_on_portfolio_mm": 34.1,
+      "loss_EUR": 0,
+      "implied_RP_hybrid_fixed_OEP_yrs": null
+    },
+    {
+      "case": "WRF ist2011 2011-08-12",
+      "max_rain_on_portfolio_mm": 69.2,
+      "loss_EUR": 0,
+      "implied_RP_hybrid_fixed_OEP_yrs": null
+    },
+    {
+      "case": "WRF ist2015 2015-09-30",
+      "max_rain_on_portfolio_mm": 120.1,
+      "loss_EUR": 1258256,
+      "implied_RP_hybrid_fixed_OEP_yrs": 3.4
+    },
+    {
+      "case": "WRF ist2016 2016-11-29",
+      "max_rain_on_portfolio_mm": 90.9,
+      "loss_EUR": 105848,
+      "implied_RP_hybrid_fixed_OEP_yrs": 1.9
+    },
+    {
+      "case": "WRF ist2017 2017-07-19",
+      "max_rain_on_portfolio_mm": 183.6,
+      "loss_EUR": 1920302,
+      "implied_RP_hybrid_fixed_OEP_yrs": 4.3
+    },
+    {
+      "case": "WRF ist2026 2026-10-15",
+      "max_rain_on_portfolio_mm": 224.2,
+      "loss_EUR": 12697101,
+      "implied_RP_hybrid_fixed_OEP_yrs": 30.3
+    }
+  ],
+  "table": [
+    {
+      "hazard": "SST CERRA, gauge correction: none",
+      "catalogue": "CERRA",
+      "wrf_scaled": false,
+      "gauge": "none",
+      "basis": "AEP",
+      "AAL": 273764.6,
+      "L10": 541269.2,
+      "L25": 2247730.6,
+      "L50": 3831887.2,
+      "L100": 5780881.4,
+      "L200": 7657072.6,
+      "L500": 9557778.2,
+      "TVaR99_5": 9635370.5,
+      "L200_pct_TIV": 0.2
+    },
+    {
+      "hazard": "SST CERRA, gauge correction: none",
+      "catalogue": "CERRA",
+      "wrf_scaled": false,
+      "gauge": "none",
+      "basis": "OEP",
+      "AAL": 264981.3,
+      "L10": 530250.9,
+      "L25": 2167771.5,
+      "L50": 3691116.8,
+      "L100": 5543633.0,
+      "L200": 7455515.2,
+      "L500": 9277183.9,
+      "TVaR99_5": 9362521.9,
+      "L200_pct_TIV": 0.1
+    },
+    {
+      "hazard": "SST CERRA, gauge correction: fixed",
+      "catalogue": "CERRA",
+      "wrf_scaled": false,
+      "gauge": "fixed",
+      "basis": "AEP",
+      "AAL": 2082530.6,
+      "L10": 6685291.8,
+      "L25": 12970199.9,
+      "L50": 17561261.3,
+      "L100": 21875811.4,
+      "L200": 25320745.0,
+      "L500": 28575985.5,
+      "TVaR99_5": 29079804.5,
+      "L200_pct_TIV": 0.5
+    },
+    {
+      "hazard": "SST CERRA, gauge correction: fixed",
+      "catalogue": "CERRA",
+      "wrf_scaled": false,
+      "gauge": "fixed",
+      "basis": "OEP",
+      "AAL": 1847818.2,
+      "L10": 5918801.2,
+      "L25": 11567361.5,
+      "L50": 15533615.4,
+      "L100": 19395460.8,
+      "L200": 22694312.1,
+      "L500": 25866699.3,
+      "TVaR99_5": 25694250.4,
+      "L200_pct_TIV": 0.5
+    },
+    {
+      "hazard": "SST CERRA, gauge correction: magnitude",
+      "catalogue": "CERRA",
+      "wrf_scaled": false,
+      "gauge": "magnitude",
+      "basis": "AEP",
+      "AAL": 4221969.8,
+      "L10": 14169042.7,
+      "L25": 23501901.9,
+      "L50": 29545242.4,
+      "L100": 35386094.2,
+      "L200": 39587264.3,
+      "L500": 45829847.5,
+      "TVaR99_5": 46584316.4,
+      "L200_pct_TIV": 0.8
+    },
+    {
+      "hazard": "SST CERRA, gauge correction: magnitude",
+      "catalogue": "CERRA",
+      "wrf_scaled": false,
+      "gauge": "magnitude",
+      "basis": "OEP",
+      "AAL": 3633216.6,
+      "L10": 12210912.1,
+      "L25": 20593568.8,
+      "L50": 25354735.3,
+      "L100": 29758217.4,
+      "L200": 33593760.9,
+      "L500": 37454797.2,
+      "TVaR99_5": 37137199.8,
+      "L200_pct_TIV": 0.7
+    },
+    {
+      "hazard": "SST hybrid, gauge correction: none",
+      "catalogue": "hybrid",
+      "wrf_scaled": false,
+      "gauge": "none",
+      "basis": "AEP",
+      "AAL": 400961.1,
+      "L10": 801812.6,
+      "L25": 2821292.0,
+      "L50": 4776244.4,
+      "L100": 7144185.9,
+      "L200": 9497730.9,
+      "L500": 15322009.3,
+      "TVaR99_5": 20809709.0,
+      "L200_pct_TIV": 0.2
+    },
+    {
+      "hazard": "SST hybrid, gauge correction: none",
+      "catalogue": "hybrid",
+      "wrf_scaled": false,
+      "gauge": "none",
+      "basis": "OEP",
+      "AAL": 388034.9,
+      "L10": 778766.2,
+      "L25": 2718056.4,
+      "L50": 4548212.5,
+      "L100": 6956456.6,
+      "L200": 9205952.0,
+      "L500": 14973371.3,
+      "TVaR99_5": 20318600.1,
+      "L200_pct_TIV": 0.2
+    },
+    {
+      "hazard": "SST hybrid, gauge correction: fixed",
+      "catalogue": "hybrid",
+      "wrf_scaled": false,
+      "gauge": "fixed",
+      "basis": "AEP",
+      "AAL": 2089127.0,
+      "L10": 6408119.9,
+      "L25": 12780376.6,
+      "L50": 17809503.5,
+      "L100": 22396171.4,
+      "L200": 26146956.7,
+      "L500": 31358090.6,
+      "TVaR99_5": 34476591.4,
+      "L200_pct_TIV": 0.5
+    },
+    {
+      "hazard": "SST hybrid, gauge correction: fixed",
+      "catalogue": "hybrid",
+      "wrf_scaled": false,
+      "gauge": "fixed",
+      "basis": "OEP",
+      "AAL": 1854432.8,
+      "L10": 5636788.5,
+      "L25": 11490305.1,
+      "L50": 15778143.5,
+      "L100": 20179774.3,
+      "L200": 23695740.5,
+      "L500": 27710591.2,
+      "TVaR99_5": 30851080.0,
+      "L200_pct_TIV": 0.5
+    },
+    {
+      "hazard": "SST hybrid, gauge correction: magnitude",
+      "catalogue": "hybrid",
+      "wrf_scaled": false,
+      "gauge": "magnitude",
+      "basis": "AEP",
+      "AAL": 4095739.7,
+      "L10": 13316558.9,
+      "L25": 22906059.7,
+      "L50": 29468850.8,
+      "L100": 35068242.8,
+      "L200": 39935639.4,
+      "L500": 48082231.9,
+      "TVaR99_5": 49460014.0,
+      "L200_pct_TIV": 0.8
+    },
+    {
+      "hazard": "SST hybrid, gauge correction: magnitude",
+      "catalogue": "hybrid",
+      "wrf_scaled": false,
+      "gauge": "magnitude",
+      "basis": "OEP",
+      "AAL": 3524347.6,
+      "L10": 11592996.3,
+      "L25": 20099591.0,
+      "L50": 25425330.5,
+      "L100": 30058357.1,
+      "L200": 34277376.3,
+      "L500": 37786126.3,
+      "TVaR99_5": 39910265.7,
+      "L200_pct_TIV": 0.7
+    },
+    {
+      "hazard": "SST hybrid (WRF scaled to gauges), gauge correction: none",
+      "catalogue": "hybrid",
+      "wrf_scaled": true,
+      "gauge": "none",
+      "basis": "AEP",
+      "AAL": 318393.1,
+      "L10": 679005.3,
+      "L25": 2496212.3,
+      "L50": 4249778.9,
+      "L100": 6430795.8,
+      "L200": 8613542.5,
+      "L500": 10661947.9,
+      "TVaR99_5": 11766398.4,
+      "L200_pct_TIV": 0.2
+    },
+    {
+      "hazard": "SST hybrid (WRF scaled to gauges), gauge correction: none",
+      "catalogue": "hybrid",
+      "wrf_scaled": true,
+      "gauge": "none",
+      "basis": "OEP",
+      "AAL": 307712.6,
+      "L10": 665924.3,
+      "L25": 2411837.0,
+      "L50": 4091728.1,
+      "L100": 6273726.4,
+      "L200": 8265198.3,
+      "L500": 10296013.7,
+      "TVaR99_5": 11371683.6,
+      "L200_pct_TIV": 0.2
+    },
+    {
+      "hazard": "SST hybrid (WRF scaled to gauges), gauge correction: fixed",
+      "catalogue": "hybrid",
+      "wrf_scaled": true,
+      "gauge": "fixed",
+      "basis": "AEP",
+      "AAL": 2003916.5,
+      "L10": 6232527.6,
+      "L25": 12492177.7,
+      "L50": 17390704.5,
+      "L100": 21642908.2,
+      "L200": 25250825.2,
+      "L500": 29228351.1,
+      "TVaR99_5": 29426914.3,
+      "L200_pct_TIV": 0.5
+    },
+    {
+      "hazard": "SST hybrid (WRF scaled to gauges), gauge correction: fixed",
+      "catalogue": "hybrid",
+      "wrf_scaled": true,
+      "gauge": "fixed",
+      "basis": "OEP",
+      "AAL": 1777233.7,
+      "L10": 5483723.4,
+      "L25": 11291440.9,
+      "L50": 15435262.0,
+      "L100": 19462411.6,
+      "L200": 22603126.7,
+      "L500": 25998441.7,
+      "TVaR99_5": 25806574.5,
+      "L200_pct_TIV": 0.5
+    },
+    {
+      "hazard": "SST hybrid (WRF scaled to gauges), gauge correction: magnitude",
+      "catalogue": "hybrid",
+      "wrf_scaled": true,
+      "gauge": "magnitude",
+      "basis": "AEP",
+      "AAL": 4010354.1,
+      "L10": 13123552.7,
+      "L25": 22719882.3,
+      "L50": 29024200.7,
+      "L100": 34657956.7,
+      "L200": 39547290.4,
+      "L500": 45169156.2,
+      "TVaR99_5": 45917531.0,
+      "L200_pct_TIV": 0.8
+    },
+    {
+      "hazard": "SST hybrid (WRF scaled to gauges), gauge correction: magnitude",
+      "catalogue": "hybrid",
+      "wrf_scaled": true,
+      "gauge": "magnitude",
+      "basis": "OEP",
+      "AAL": 3453312.9,
+      "L10": 11370422.4,
+      "L25": 19738229.6,
+      "L50": 24890808.7,
+      "L100": 29426151.3,
+      "L200": 33584610.4,
+      "L500": 37448680.4,
+      "TVaR99_5": 37031428.6,
+      "L200_pct_TIV": 0.7
+    },
+    {
+      "hazard": "current: ERA5 GEV x zonal factor, copula L=40 km",
+      "catalogue": NaN,
+      "wrf_scaled": NaN,
+      "gauge": NaN,
+      "basis": "annual event",
+      "AAL": 1190457.9,
+      "L10": 3351503.9,
+      "L25": 7955528.3,
+      "L50": 12087474.2,
+      "L100": 16655095.7,
+      "L200": 21889272.9,
+      "L500": 30871793.0,
+      "TVaR99_5": 39751261.9,
+      "L200_pct_TIV": 0.4
+    },
+    {
+      "hazard": "current: ERA5 GEV x zonal factor, copula L=66 km",
+      "catalogue": NaN,
+      "wrf_scaled": NaN,
+      "gauge": NaN,
+      "basis": "annual event",
+      "AAL": 1193855.0,
+      "L10": 3049394.6,
+      "L25": 8306137.8,
+      "L50": 13393466.9,
+      "L100": 18573612.3,
+      "L200": 24491917.7,
+      "L500": 36776131.0,
+      "TVaR99_5": 46062050.0,
+      "L200_pct_TIV": 0.5
+    }
+  ]
+}

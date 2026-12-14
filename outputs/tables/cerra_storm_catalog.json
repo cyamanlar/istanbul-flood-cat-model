@@ -1,0 +1,132 @@
+{
+  "years": "1985-2025",
+  "n_years": 41,
+  "grid": [
+    38,
+    90
+  ],
+  "window_cells": 3,
+  "m10n": {
+    "m": 410,
+    "lam": 10.0,
+    "min_window_mm": 45.3,
+    "median_window_mm": 57.8,
+    "max_window_mm": 164.4,
+    "index_of_dispersion": 1.16,
+    "share_jun_oct": 0.456
+  },
+  "m20n": {
+    "m": 820,
+    "lam": 20.0,
+    "min_window_mm": 33.5,
+    "median_window_mm": 45.2,
+    "max_window_mm": 164.4,
+    "index_of_dispersion": 0.97,
+    "share_jun_oct": 0.393
+  },
+  "top10": [
+    {
+      "date": "2014-10-26",
+      "window_mm": 164.39999389648438,
+      "centre_lat": 42.15,
+      "centre_lon": 27.65
+    },
+    {
+      "date": "2009-09-09",
+      "window_mm": 163.10000610351562,
+      "centre_lat": 40.4,
+      "centre_lon": 28.1
+    },
+    {
+      "date": "2011-10-11",
+      "window_mm": 156.6999969482422,
+      "centre_lat": 41.55,
+      "centre_lon": 28.1
+    },
+    {
+      "date": "2011-09-23",
+      "window_mm": 156.1999969482422,
+      "centre_lat": 40.4,
+      "centre_lon": 27.95
+    },
+    {
+      "date": "2006-09-23",
+      "window_mm": 144.89999389648438,
+      "centre_lat": 42.05,
+      "centre_lon": 28.25
+    },
+    {
+      "date": "1997-02-17",
+      "window_mm": 135.8000030517578,
+      "centre_lat": 41.3,
+      "centre_lon": 28.8
+    },
+    {
+      "date": "2018-11-28",
+      "window_mm": 135.0,
+      "centre_lat": 42.0,
+      "centre_lon": 26.75
+    },
+    {
+      "date": "1994-11-13",
+      "window_mm": 135.0,
+      "centre_lat": 42.1,
+      "centre_lon": 27.9
+    },
+    {
+      "date": "1994-10-11",
+      "window_mm": 132.3000030517578,
+      "centre_lat": 41.5,
+      "centre_lon": 28.3
+    },
+    {
+      "date": "1998-09-30",
+      "window_mm": 125.9000015258789,
+      "centre_lat": 41.85,
+      "centre_lon": 27.0
+    }
+  ],
+  "known_events": {
+    "2009-09-09": [
+      {
+        "date": "2009-09-09",
+        "window_mm": 163.10000610351562,
+        "centre_lat": 40.4,
+        "centre_lon": 28.1
+      }
+    ],
+    "2017-07-18": [
+      {
+        "date": "2017-07-19",
+        "window_mm": 75.0,
+        "centre_lat": 41.05,
+        "centre_lon": 30.0
+      }
+    ],
+    "2026-10-14": "not in catalogue",
+    "2011-08-11": [
+      {
+        "date": "2011-08-12",
+        "window_mm": 90.0999984741211,
+        "centre_lat": 41.85,
+        "centre_lon": 29.45
+      }
+    ],
+    "2015-09-29": [
+      {
+        "date": "2015-09-30",
+        "window_mm": 121.9000015258789,
+        "centre_lat": 40.9,
+        "centre_lon": 30.8
+      }
+    ],
+    "2016-11-28": [
+      {
+        "date": "2016-11-29",
+        "window_mm": 91.5,
+        "centre_lat": 40.4,
+        "centre_lon": 27.3
+      }
+    ]
+  }
+}

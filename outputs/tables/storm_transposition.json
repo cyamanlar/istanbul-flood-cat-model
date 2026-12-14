@@ -1,0 +1,56 @@
+{
+  "heterogeneity_model": "HistGradientBoostingRegressor on CERRA-Land median annual max, physical predictors only",
+  "cerra_cells": 202,
+  "cv": "5-fold spatial block (0.25 deg) GroupKFold",
+  "cv_r2_gbm": 0.832,
+  "cv_r2_linear": 0.529,
+  "cv_r2_terrain_only": -0.18,
+  "permutation_importance": {
+    "distance to Black Sea (km)": 1.394,
+    "distance to Marmara Sea (km)": 0.253,
+    "terrain height, 5 km mean (m)": 0.042
+  },
+  "climatology_on_land_mm": {
+    "min": 33.5,
+    "median": 40.1,
+    "max": 59.5
+  },
+  "footprints": 13,
+  "storms": [
+    "ist2009",
+    "ist2011",
+    "ist2015",
+    "ist2016",
+    "ist2017",
+    "ist2026"
+  ],
+  "core_efolding_km_by_storm": {
+    "ist2009": 12.0,
+    "ist2011": 27.0,
+    "ist2015": 20.0,
+    "ist2016": ">30",
+    "ist2017": 30.0,
+    "ist2026": ">30"
+  },
+  "field_corr_length_km_by_storm": {
+    "ist2009": 17.0,
+    "ist2011": 38.5,
+    "ist2015": 17.0,
+    "ist2016": 47.5,
+    "ist2017": 27.0,
+    "ist2026": 42.5
+  },
+  "field_corr_length_km_median": 32.75,
+  "hazard_corr_length_km_in_config": 40,
+  "synthetic_storms": 40000,
+  "augmentation": "rotation +-30 deg, stretch 0.8-1.25",
+  "land_points_1km": 4882,
+  "p_gt100mm_per_storm": {
+    "mean": 0.0677,
+    "p5": 0.0464,
+    "p95": 0.0781
+  },
+  "spread_cv_transposed": 0.13,
+  "spread_cv_hindcast": 0.89,
+  "hindcast_land_share_never_gt100": 0.259
+}
