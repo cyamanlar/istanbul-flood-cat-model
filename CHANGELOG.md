@@ -35,6 +35,22 @@ storm, carry the local signal. README (new section), paper (new Section 5.10, ab
   * In place, no WRF member of 2009 puts more than 44 mm on the portfolio (observed about 240 mm at
     Catalca): the model gives the intensity, not the position, which SST supplies at random.
     October 2026 in place: 12.7 m EUR, about 1-in-30 years on the hybrid curve.
+* Surface water (15 December 2026; the review's second point, local signal from the surface):
+  * `scripts/download_surface_data.py` fetches open surface data (ESA WorldCover 2021, GHSL built-up
+    surface and population 2020, Copernicus DEM tiles east of 29.3E) into `data/external/surface/` (not in the repo).
+  * `scripts/surface_features.py`: per CERRA-Land cell in the province (248 cells) built-up, tree, open and
+    water shares, built-up surface, population, elevation, slope, closed depressions (priority-flood fill,
+    lakes and reservoirs excluded). Built-up, built-up surface and population are almost the same map at
+    5.5 km (Spearman 0.97–0.98), so reporting bias and imperviousness cannot be separated by covariates.
+  * `scripts/surface_water_ml.py`: drainage threshold per cell from 2,419 localised Groundsource reports
+    (2001–2025) with a hinge-logistic model whose intercept absorbs reporting propensity, then ML on surface
+    features. Negative result: report rates rise smoothly from 0.5 mm with no step (rate at >= 40 mm about
+    50 times the dry rate); the threshold sits at the lower bound (10 mm) in 31 of 37 cells; 17 % of report
+    days have under 2 mm anywhere in the city. A threshold-free wet/dry rate ratio varies between cells
+    (variance 2.4 times noise) but is highest in rural cells, and surface features do not predict it
+    (spatial-block CV R2 about 0). The fixed drainage capacity of the main model is kept. Daily 5.5 km
+    rainfall and news dates cannot resolve neighbourhood drainage; hourly gauge or radar rainfall, cause-coded
+    complaints or observed flood extent are needed.
 
 ## v0.8.0 – 11 December 2026 – CERRA-Land and a CERRA-driven WRF run
 

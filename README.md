@@ -150,6 +150,10 @@ Two independent hazard methods agree on the 1-in-200 loss. SST gives a higher av
 |---|---|
 | ![SLAM homogeneous regions](outputs/figures/slam_istanbul.png) | ![SST losses](outputs/figures/sst_losses.png) |
 
+### Surface water: can news reports map drainage capacity? (v0.9, in development; negative result)
+
+The review's second point was to let the surface, not the storm, carry the local signal. Open surface data (ESA WorldCover, GHSL, Copernicus DEM) were summarised for 248 CERRA-Land cells (`scripts/surface_features.py`), and 2,419 localised news reports of floods (Groundsource, 2001–2025) were used to estimate, cell by cell, the daily rain above which reports rise, with a model whose baseline absorbs how often a place is reported at all (`scripts/surface_water_ml.py`). No threshold can be identified: report rates rise smoothly from 0.5 mm (about 50 times the dry-day rate above 40 mm), 17 % of report days are dry across the city, and surface features do not predict the differences between cells (spatial-block CV R² about 0). Built-up area and population are nearly the same map at 5.5 km, so reporting bias cannot be separated from imperviousness. The model therefore keeps its fixed drainage capacity; hourly rainfall (AKOM gauges, radar), cause-coded complaints or observed flood extent are needed.
+
 ### Validation against reported floods (v0.6, experimental)
 
 Google's open Groundsource dataset (CC BY 4.0) holds flood reports extracted from news articles; 2,772 fall in Istanbul in 2009–2024 (`scripts/groundsource_validation.py`). ERA5 ranks flood days as well as the dam gauges (ROC AUC 0.81 on days with three or more reports) but under-states their rainfall: it exceeded 40 mm on 6 % of these flood days in 2011–2024, the gauges on 29 %. By district, reported floods concentrate in the dense centre (Fatih, Beyoğlu, Şişli), where the model's HAND flood zones see almost no risk (`scripts/groundsource_districts.py`, Spearman 0.01 against the model's district AAL): the model captures stream-corridor flooding but not surface-water flooding when drainage is overwhelmed. See Section 5.7 of the paper.
@@ -284,6 +288,8 @@ Next steps:
 - [ ] Hourly intensity in the hazard
 - [x] Storm location as a random variable: stochastic storm transposition with a hybrid CERRA-Land/WRF catalogue (v0.9, in development)
 - [ ] SST hazard in the main model and the simulator's loss engine; storm-type split (convective vs organised)
+- [x] Surface-water drainage map from news reports and open surface data: not identifiable with daily 5.5 km rainfall (v0.9)
+- [ ] Hourly AKOM gauge or radar rainfall for the surface-water module
 - [ ] Oasis LMF run and CLIMADA cross-check
 - [ ] Heatwave module
 

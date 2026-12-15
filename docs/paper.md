@@ -1,6 +1,6 @@
 # Probabilistic Pluvial Flood Catastrophe Model for Istanbul
 
-Working paper · November 2026 · Version 0.3 (revised 22 November 2026; Section 5.6 on machine learning added 2 December 2026; Section 5.7 on validation against reported floods added 4 December 2026; Section 5.8 on point and areal rainfall added 5 December 2026; Section 5.9 on the CERRA regional reanalysis added 11 December 2026 (v0.8.0); Section 5.10 on stochastic storm transposition added 14 December 2026 (v0.9, in development); Sections 3–7 brought up to date and uncertainty band widened after an independent audit, 5 December 2026) · Open code and data (MIT licence)
+Working paper · November 2026 · Version 0.3 (revised 22 November 2026; Section 5.6 on machine learning added 2 December 2026; Section 5.7 on validation against reported floods added 4 December 2026; Section 5.8 on point and areal rainfall added 5 December 2026; Section 5.9 on the CERRA regional reanalysis added 11 December 2026 (v0.8.0); Section 5.10 on stochastic storm transposition added 14 December 2026 and Section 5.11 on surface water 15 December 2026 (v0.9, in development); Sections 3–7 brought up to date and uncertainty band widened after an independent audit, 5 December 2026) · Open code and data (MIT licence)
 
 *Subtitle:* ERA5 hazard, building-level exposure and validation against the September 2009 flash flood
 
@@ -495,6 +495,18 @@ Two independent hazard methods agree on the 1-in-200 loss when the gauge correct
 Two checks support the hybrid design. Left in place, no WRF member of 2009 puts more than 44 mm on the portfolio (about 240 mm fell at Çatalca): the model has the intensity but not the position, which SST supplies at random. The October 2026 storm, after the end of CERRA-Land and outside the catalogue, gives EUR 12.7 m in place, about a 1-in-30-year loss on the hybrid curve.
 
 **What is new, and what is not.** SST, model-based catalogues and climatological rescaling are established (Wright et al. 2020; Yu et al. 2020; Dilshan et al. 2026a). To our knowledge (searches found none) this is the first SST-based hazard and loss estimate for Türkiye; it combines a gauge-corrected reanalysis catalogue with event-based 1 km WRF structure instead of a long convection-permitting climate run, learns the rescaling field with machine learning, justifies the region with SLAM, including a shape-only variant, and corrects to gauge scale with a magnitude-dependent factor. Open points: a storm-type split (convective versus organised), seasonal catalogues, and use of the SST hazard in the main model and the simulator.
+
+### 5.11 Can news reports map drainage capacity? (v0.9, in development)
+
+Section 5.7 showed that reported floods concentrate in the dense centre, where the HAND flood zones see little risk: surface water overwhelms drainage away from streams. The portfolio model uses one drainage capacity everywhere (70 mm/day in flood-prone zones). We asked whether reports and open surface data can replace it with a map.
+
+**Data.** For the 248 CERRA-Land cells in the province we derived the built-up, tree, open-land and water shares (ESA WorldCover 2021, 10 m), built-up surface and residents (GHSL 2020, about 100 m), elevation, slope and closed depressions (Copernicus DEM, priority-flood filling, lakes and reservoirs excluded) (`scripts/surface_features.py`). Groundsource reports localised to 50 km² or less (2,419 reports, 747 report days, 2001–2025) were placed on the nearest cell.
+
+**Method.** For each of the 37 cells with at least 15 report days, a hinge-logistic model links the daily probability of a report to CERRA-Land rain, logit p = a + s·max(0, R − T). The intercept a absorbs how often a place is reported at all (population, media attention); T, found by profile likelihood, would be the effective drainage threshold. Gradient boosting would then map T to surface features (`scripts/surface_water_ml.py`).
+
+**Result: not identifiable.** Report rates rise smoothly from 0.5 mm (twice the dry-day rate) to about 50 times the dry-day rate above 40 mm, with no step; T sits at the lower bound of the search (10 mm) in 31 of 37 cells, and 17 % of report days have less than 2 mm anywhere in the city (non-rain causes or date errors). A threshold-free measure, the ratio of report rates on days with at least 15 mm and with less than 5 mm (mean 16), varies between cells more than chance (variance 2.4 times the sampling variance) but is highest in rural cells, where dry-day reports are rare, and surface features do not predict it out of sample (spatial-block CV R² −0.01). Built-up share, built-up surface and population are almost the same map at this scale (Spearman 0.97–0.98), so reporting bias cannot be separated from imperviousness by adding covariates.
+
+**Consequence.** The fixed drainage capacity is kept, and no ML-derived map is used. Daily 5.5 km rainfall cannot resolve the short convective bursts that overwhelm neighbourhood drainage (Section 5.9), and news dates are noisy. The test needs hourly rainfall at street scale (AKOM gauges, radar), complaints coded by cause, or observed flood extent (Sentinel-1).
 
 ## 6. Discussion
 

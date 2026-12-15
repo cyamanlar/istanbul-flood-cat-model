@@ -1,0 +1,97 @@
+{
+  "reports_localised": 2419,
+  "report_days_any_cell": 747,
+  "cells": 248,
+  "min_report_days": 15,
+  "cells_fitted": 37,
+  "cells_responsive": 33,
+  "T_responsive_cerra_mm": {
+    "median": 10.0,
+    "p10": 10.0,
+    "p90": 28.500000000000007
+  },
+  "T_gauge_scale_mm_median": 14.7,
+  "model_drainage_capacity_mm": {
+    "prone": 70,
+    "standard": 140
+  },
+  "ml": {
+    "n_cells": 33,
+    "cv_folds": 5,
+    "cv_r2_gbm": -0.203,
+    "cv_r2_linear": -1.329,
+    "spearman_with_T": {
+      "wc_built": -0.34,
+      "wc_tree": 0.5,
+      "wc_water": -0.15,
+      "ghsl_built_share": -0.34,
+      "elev_m": 0.21,
+      "slope_deg": 0.38,
+      "sink_share": -0.14,
+      "sink_depth_m": -0.18,
+      "low_share": 0.35
+    }
+  },
+  "cells_T_at_lower_bound": 31,
+  "report_days_city_max_rain_below_2mm": 0.17,
+  "report_days_city_max_rain_below_10mm": 0.372,
+  "pooled_report_rate_by_rain_bin": {
+    "[0.0, 0.5)": {
+      "rate": 0.00217,
+      "cell_days": 186891
+    },
+    "[0.5, 2.0)": {
+      "rate": 0.00427,
+      "cell_days": 43789
+    },
+    "[2.0, 5.0)": {
+      "rate": 0.00558,
+      "cell_days": 39781
+    },
+    "[5.0, 10.0)": {
+      "rate": 0.01025,
+      "cell_days": 32967
+    },
+    "[10.0, 15.0)": {
+      "rate": 0.01582,
+      "cell_days": 16561
+    },
+    "[15.0, 20.0)": {
+      "rate": 0.03317,
+      "cell_days": 7928
+    },
+    "[20.0, 30.0)": {
+      "rate": 0.03417,
+      "cell_days": 7023
+    },
+    "[30.0, 40.0)": {
+      "rate": 0.05203,
+      "cell_days": 1826
+    },
+    "[40.0, 60.0)": {
+      "rate": 0.11086,
+      "cell_days": 884
+    },
+    "[60.0, 200.0)": {
+      "rate": 0.10625,
+      "cell_days": 160
+    }
+  },
+  "wet_dry_ratio": {
+    "cells": 37,
+    "mean_rate_ratio": 15.7,
+    "variance_ratio_to_noise": 2.36,
+    "spearman_with_features": {
+      "wc_built": -0.22,
+      "wc_tree": 0.39,
+      "wc_water": -0.24,
+      "ghsl_built_share": -0.24,
+      "elev_m": 0.11,
+      "slope_deg": 0.12,
+      "sink_share": -0.17,
+      "sink_depth_m": -0.23,
+      "low_share": 0.1
+    },
+    "cv_r2_gbm": -0.006
+  }
+}
