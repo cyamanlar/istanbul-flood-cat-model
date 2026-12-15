@@ -17,3 +17,6 @@ data/hazard/cerra_land/
 
 # local paper build file
 docs/_paper_build.html
+
+# IMERG half-hourly downloads and daily summary (rebuild with scripts/download_imerg.py)
+data/hazard/imerg/
