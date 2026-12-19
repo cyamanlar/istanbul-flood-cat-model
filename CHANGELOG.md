@@ -51,6 +51,15 @@ storm, carry the local signal. README (new section), paper (new Section 5.10, ab
     (spatial-block CV R2 about 0). The fixed drainage capacity of the main model is kept. Daily 5.5 km
     rainfall and news dates cannot resolve neighbourhood drainage; hourly gauge or radar rainfall, cause-coded
     complaints or observed flood extent are needed.
+* Sub-daily rainfall (19 December 2026): `scripts/download_imerg.py` fetches GPM IMERG Final half-hourly
+  rainfall (0.1 deg) for the Istanbul box from NOAA's open ERDDAP copy (no account; V06 2001–2023, V07
+  2024–Aug 2025; 9,009 days, a repeated day is dropped), and `scripts/surface_water_imerg.py` repeats the
+  test with the largest 30 min, 1 h and 3 h rain. Intensity does not help: CERRA-Land's daily total
+  separates reported flood days best (ROC AUC 0.78 for cell-days, 0.72 for city days), IMERG daily 0.76/0.70,
+  IMERG 1 h 0.76/0.68, 30 min 0.75/0.67; report rates still rise without a step (threshold on the lower
+  bound in 30–36 of 37 cells), and surface features still do not predict the cell differences (CV R2
+  −0.22 to 0.06). The limit is the reports (dates, places, non-rain causes) and the 5–10 km rain, not only
+  the daily time step.
 
 ## v0.8.0 – 11 December 2026 – CERRA-Land and a CERRA-driven WRF run
 

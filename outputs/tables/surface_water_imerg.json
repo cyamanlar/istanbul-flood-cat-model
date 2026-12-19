@@ -1,0 +1,103 @@
+{
+  "period": "2001-2023 (IMERG V06)",
+  "report_days": 606,
+  "cells_with_15_report_days": 37,
+  "metrics": {
+    "cerra_daily": {
+      "auc_cell_days": 0.777,
+      "auc_city_days": 0.724,
+      "rate_ratio_top_decile_vs_dry": 17.1,
+      "threshold_grid": [
+        0.8,
+        44.1
+      ],
+      "cells_threshold_at_lower_bound": 30,
+      "cells": 37,
+      "threshold_median": 0.8,
+      "wet_dry_ratio": {
+        "mean": 35.6,
+        "variance_ratio_to_noise": 2.05,
+        "spearman_built": -0.25,
+        "spearman_sink": -0.16,
+        "cv_r2_gbm": -0.215
+      }
+    },
+    "imerg_daily": {
+      "auc_cell_days": 0.76,
+      "auc_city_days": 0.695,
+      "rate_ratio_top_decile_vs_dry": 16.8,
+      "threshold_grid": [
+        0.8,
+        66.2
+      ],
+      "cells_threshold_at_lower_bound": 33,
+      "cells": 37,
+      "threshold_median": 0.8,
+      "wet_dry_ratio": {
+        "mean": 33.5,
+        "variance_ratio_to_noise": 1.72,
+        "spearman_built": -0.34,
+        "spearman_sink": -0.32,
+        "cv_r2_gbm": 0.043
+      }
+    },
+    "imerg_max3h": {
+      "auc_cell_days": 0.76,
+      "auc_city_days": 0.693,
+      "rate_ratio_top_decile_vs_dry": 15.8,
+      "threshold_grid": [
+        0.7,
+        40.9
+      ],
+      "cells_threshold_at_lower_bound": 34,
+      "cells": 37,
+      "threshold_median": 0.7,
+      "wet_dry_ratio": {
+        "mean": 30.0,
+        "variance_ratio_to_noise": 1.79,
+        "spearman_built": -0.16,
+        "spearman_sink": -0.3,
+        "cv_r2_gbm": -0.067
+      }
+    },
+    "imerg_max1h": {
+      "auc_cell_days": 0.756,
+      "auc_city_days": 0.678,
+      "rate_ratio_top_decile_vs_dry": 16.1,
+      "threshold_grid": [
+        0.7,
+        23.0
+      ],
+      "cells_threshold_at_lower_bound": 35,
+      "cells": 37,
+      "threshold_median": 0.7,
+      "wet_dry_ratio": {
+        "mean": 23.7,
+        "variance_ratio_to_noise": 1.49,
+        "spearman_built": -0.21,
+        "spearman_sink": -0.43,
+        "cv_r2_gbm": 0.062
+      }
+    },
+    "imerg_max30": {
+      "auc_cell_days": 0.754,
+      "auc_city_days": 0.669,
+      "rate_ratio_top_decile_vs_dry": 15.5,
+      "threshold_grid": [
+        0.7,
+        28.7
+      ],
+      "cells_threshold_at_lower_bound": 36,
+      "cells": 37,
+      "threshold_median": 0.7,
+      "wet_dry_ratio": {
+        "mean": 20.6,
+        "variance_ratio_to_noise": 1.47,
+        "spearman_built": -0.21,
+        "spearman_sink": -0.42,
+        "cv_r2_gbm": -0.154
+      }
+    }
+  },
+  "imerg_duplicate_days_dropped": 1
+}

@@ -103,9 +103,10 @@ def build():
                      coords={"time": days, "lat": lat, "lon": lon},
                      attrs={"source": "GPM IMERG Final half-hourly via NOAA AOML ERDDAP; V06B to 2024, V07B from 2025",
                             "days": "UTC calendar days"})
-    out = out.sortby("time")
+    keep = ~pd.Index(days).duplicated(keep="first")              # a stray half-hour can repeat a day in the next month's file
+    out = out.isel(time=np.where(keep)[0]).sortby("time")
     out.to_netcdf(OUT)
-    print(f"wrote {OUT}: {len(days)} days, {days.min().date()} to {days.max().date()}, "
+    print(f"wrote {OUT}: {out.sizes['time']} days, {days.min().date()} to {days.max().date()}, "
           f"grid {len(lat)} x {len(lon)}; largest half-hour rate {float(np.nanmax(out.max30_mmh)):.1f} mm/h", flush=True)
 
 
