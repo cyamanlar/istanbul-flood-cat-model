@@ -154,82 +154,84 @@ def cmax(r):
     m = np.zeros(NY); np.maximum.at(m, yr_of, r.max(1)); return m
 
 
-VAR = ("none", "fixed", "magnitude")
-CATS = (("CERRA", False), ("hybrid", False), ("hybrid", True))
-rows, curves, extra = [], {}, {}
-for cat, wscaled in CATS:
-    for v in VAR:
-        name = f"{cat}{' (WRF scaled to gauges)' if wscaled else ''}, gauge correction: {v}"
-        rain = make_rain(cat, v, wscaled)
-        act = np.where(rain.max(1) > thr)[0]
-        res = financial.run_losses(rain[act], grid_s, loc_s, cfg, np.random.default_rng(cfg["random_seed"] + 1))
-        g = res["gross"]
-        aep = np.bincount(yr_of[act], weights=g, minlength=NY)
-        oep = np.zeros(NY); np.maximum.at(oep, yr_of[act], g)
-        for basis, arr in (("AEP", aep), ("OEP", oep)):
-            rows.append(dict(hazard=f"SST {name}", catalogue=cat, wrf_scaled=wscaled, gauge=v, basis=basis, **metrics(arr)))
-        curves[name] = np.sort(oep)[::-1]
-        cm = cmax(rain)
-        extra[name] = dict(storms_above_threshold_per_year=round(len(act) / NY, 3), years_with_loss_share=round(float((aep > 0).mean()), 3),
-                           city_max_rain_RL100_mm=round(float(np.quantile(cm, 0.99)), 1), city_max_rain_RL200_mm=round(float(np.quantile(cm, 0.995)), 1))
-        del rain
-        print(name, round(rows[-1]["AAL"] / 1e6, 2), round(rows[-1]["L200"] / 1e6, 1), f"{time.time() - t0:.0f}s", flush=True)
+SETUP_ONLY = os.environ.get("SST_SETUP_ONLY") == "1"      # set up the catalogue and engine only (used by sst_uncertainty_season.py)
+if not SETUP_ONLY:
+    VAR = ("none", "fixed", "magnitude")
+    CATS = (("CERRA", False), ("hybrid", False), ("hybrid", True))
+    rows, curves, extra = [], {}, {}
+    for cat, wscaled in CATS:
+        for v in VAR:
+            name = f"{cat}{' (WRF scaled to gauges)' if wscaled else ''}, gauge correction: {v}"
+            rain = make_rain(cat, v, wscaled)
+            act = np.where(rain.max(1) > thr)[0]
+            res = financial.run_losses(rain[act], grid_s, loc_s, cfg, np.random.default_rng(cfg["random_seed"] + 1))
+            g = res["gross"]
+            aep = np.bincount(yr_of[act], weights=g, minlength=NY)
+            oep = np.zeros(NY); np.maximum.at(oep, yr_of[act], g)
+            for basis, arr in (("AEP", aep), ("OEP", oep)):
+                rows.append(dict(hazard=f"SST {name}", catalogue=cat, wrf_scaled=wscaled, gauge=v, basis=basis, **metrics(arr)))
+            curves[name] = np.sort(oep)[::-1]
+            cm = cmax(rain)
+            extra[name] = dict(storms_above_threshold_per_year=round(len(act) / NY, 3), years_with_loss_share=round(float((aep > 0).mean()), 3),
+                               city_max_rain_RL100_mm=round(float(np.quantile(cm, 0.99)), 1), city_max_rain_RL200_mm=round(float(np.quantile(cm, 0.995)), 1))
+            del rain
+            print(name, round(rows[-1]["AAL"] / 1e6, 2), round(rows[-1]["L200"] / 1e6, 1), f"{time.time() - t0:.0f}s", flush=True)
 
-# in-place storms (no transposition, no secondary uncertainty): CERRA 2009 and the WRF runs incl. 2026
-cfg0 = {**cfg, "vulnerability": {**cfg["vulnerability"], "secondary_uncertainty_cv": 0}}
-inplace = []
-i09 = np.where(dates == "2009-09-09")[0]
-cases = ([("CERRA 2009-09-09", Pc[i09[0]], False)] if len(i09) else []) + \
-        [(f"WRF {r} {d}", np.where(cov, np.nan_to_num(f), 0), True) for r, d, f in zip(W["runs"], W["dates"], W["fields"])]
-oep_ref = curves["hybrid, gauge correction: fixed"]
-for nm, F, isw in cases:
-    x = F[iu, ju][None, :] * (1.0 if isw else np.exp(A))
-    l = float(financial.run_losses(x, grid_s, loc_s, cfg0, rng)["gross"][0])
-    inplace.append(dict(case=nm, max_rain_on_portfolio_mm=round(float(x.max()), 1), loss_EUR=round(l),
-                        implied_RP_hybrid_fixed_OEP_yrs=round(float(NY / max((oep_ref >= l).sum(), 1)), 1) if l > 0 else None))
-print(pd.DataFrame(inplace).to_string(), flush=True)
+    # in-place storms (no transposition, no secondary uncertainty): CERRA 2009 and the WRF runs incl. 2026
+    cfg0 = {**cfg, "vulnerability": {**cfg["vulnerability"], "secondary_uncertainty_cv": 0}}
+    inplace = []
+    i09 = np.where(dates == "2009-09-09")[0]
+    cases = ([("CERRA 2009-09-09", Pc[i09[0]], False)] if len(i09) else []) + \
+            [(f"WRF {r} {d}", np.where(cov, np.nan_to_num(f), 0), True) for r, d, f in zip(W["runs"], W["dates"], W["fields"])]
+    oep_ref = curves["hybrid, gauge correction: fixed"]
+    for nm, F, isw in cases:
+        x = F[iu, ju][None, :] * (1.0 if isw else np.exp(A))
+        l = float(financial.run_losses(x, grid_s, loc_s, cfg0, rng)["gross"][0])
+        inplace.append(dict(case=nm, max_rain_on_portfolio_mm=round(float(x.max()), 1), loss_EUR=round(l),
+                            implied_RP_hybrid_fixed_OEP_yrs=round(float(NY / max((oep_ref >= l).sum(), 1)), 1) if l > 0 else None))
+    print(pd.DataFrame(inplace).to_string(), flush=True)
 
-# current hazard at corr_length 40 and 66 km
-amax, synthetic = hazard.load_annual_max(cfg, cells, np.random.default_rng(cfg["random_seed"]))
-gev = hazard.fit_cells(amax, regional_shape=cfg["hazard"].get("regional_shape", True))
-for L in (40, 66):
-    ev = hazard.simulate_event_set(gev, NY, L, np.random.default_rng(cfg["random_seed"]), cfg["hazard"].get("max_daily_rain_mm", 400.0))
-    g = financial.run_losses(ev, gev, loc, cfg, np.random.default_rng(cfg["random_seed"] + 1))["gross"]
-    rows.append(dict(hazard=f"current: ERA5 GEV x zonal factor, copula L={L} km", basis="annual event", **metrics(g)))
-    curves[f"current, L={L} km"] = np.sort(g)[::-1]
-    print("current", L, rows[-1]["AAL"] / 1e6, rows[-1]["L200"] / 1e6, f"{time.time() - t0:.0f}s", flush=True)
+    # current hazard at corr_length 40 and 66 km
+    amax, synthetic = hazard.load_annual_max(cfg, cells, np.random.default_rng(cfg["random_seed"]))
+    gev = hazard.fit_cells(amax, regional_shape=cfg["hazard"].get("regional_shape", True))
+    for L in (40, 66):
+        ev = hazard.simulate_event_set(gev, NY, L, np.random.default_rng(cfg["random_seed"]), cfg["hazard"].get("max_daily_rain_mm", 400.0))
+        g = financial.run_losses(ev, gev, loc, cfg, np.random.default_rng(cfg["random_seed"] + 1))["gross"]
+        rows.append(dict(hazard=f"current: ERA5 GEV x zonal factor, copula L={L} km", basis="annual event", **metrics(g)))
+        curves[f"current, L={L} km"] = np.sort(g)[::-1]
+        print("current", L, rows[-1]["AAL"] / 1e6, rows[-1]["L200"] / 1e6, f"{time.time() - t0:.0f}s", flush=True)
 
-tab = pd.DataFrame(rows)
-tab["L200_pct_TIV"] = tab.L200 / tiv * 100
-tab.round(1).to_csv("outputs/tables/sst_losses.csv", index=False)
-json.dump(dict(n_years=NY, lam=LAM, storms=int(NS), domain_positions=int(len(pos)), catalogue_storms=int(len(keep)),
-               target_cells=int(len(ucell)), locations=int(len(loc)), TIV_EUR=float(tiv), variants=extra,
-               hybrid=hyb_log, wrf_gauge_ratio=WRF_RATIO, in_place=inplace,
-               table=tab.round(1).to_dict(orient="records")), open("outputs/tables/sst_losses.json", "w"), indent=2)
+    tab = pd.DataFrame(rows)
+    tab["L200_pct_TIV"] = tab.L200 / tiv * 100
+    tab.round(1).to_csv("outputs/tables/sst_losses.csv", index=False)
+    json.dump(dict(n_years=NY, lam=LAM, storms=int(NS), domain_positions=int(len(pos)), catalogue_storms=int(len(keep)),
+                   target_cells=int(len(ucell)), locations=int(len(loc)), TIV_EUR=float(tiv), variants=extra,
+                   hybrid=hyb_log, wrf_gauge_ratio=WRF_RATIO, in_place=inplace,
+                   table=tab.round(1).to_dict(orient="records")), open("outputs/tables/sst_losses.json", "w"), indent=2)
 
-fig, ax = plt.subplots(1, 2, figsize=(15, 5.5))
-col = {"none": "#2f78d6", "fixed": "#e0a02b", "magnitude": "#e0712b"}
-rp = NY / np.arange(1, NY + 1)
-for name, c in curves.items():
-    if name.startswith("current"):
-        ax[0].plot(rp, c / 1e6, color="0.3", ls="--" if "40" in name else ":", lw=1.6, label=name)
-    elif "scaled" not in name:
-        ax[0].plot(rp, c / 1e6, color=col[name.split(": ")[1]], lw=2 if name.startswith("hybrid") else 1, alpha=1 if name.startswith("hybrid") else .5,
-                   label=("SST " + name).replace(", gauge correction", ""))
-ax[0].set_xscale("log"); ax[0].set_xlim(2, 1000); ax[0].axvline(200, color="0.8", lw=0.8); ax[0].set_ylim(0, 80)
-ax[0].set_xticks([2, 5, 10, 25, 50, 100, 200, 500]); ax[0].set_xticklabels([2, 5, 10, 25, 50, 100, 200, 500])
-ax[0].set_xlabel("return period (years)"); ax[0].set_ylabel("gross loss (EUR m)"); ax[0].legend(frameon=False, fontsize=7.5)
-ax[0].set_title("Occurrence exceedance (largest event of the year); thin = CERRA-only catalogue", fontsize=10)
-t = tab[tab.basis != "AEP"]
-lab = [h.replace("SST ", "").replace(", gauge correction:", " |").replace("current: ERA5 GEV x zonal factor, copula ", "current ")
-       .replace(" (WRF scaled to gauges)", "+WRF/gauge") for h in t.hazard]
-cl = [col.get(h.split(": ")[-1], "0.6") for h in t.hazard]
-ax[1].barh(lab, t.L200 / 1e6, color=cl); ax[1].invert_yaxis()
-ax[1].set_xlabel("1-in-200 gross loss (EUR m)"); ax[1].set_title("1-in-200 (OEP for SST)", fontsize=10); ax[1].tick_params(axis="y", labelsize=8)
-for a in ax:
-    a.spines[["top", "right"]].set_visible(False)
-plt.tight_layout(); plt.savefig("outputs/figures/sst_losses.png", dpi=120)
-print(tab[tab.basis != "AEP"][["hazard", "basis", "AAL", "L100", "L200", "L200_pct_TIV", "TVaR99_5"]].assign(
-    AAL=lambda d: (d.AAL / 1e6).round(2), L100=lambda d: (d.L100 / 1e6).round(1), L200=lambda d: (d.L200 / 1e6).round(1),
-    TVaR99_5=lambda d: (d.TVaR99_5 / 1e6).round(1), L200_pct_TIV=lambda d: d.L200_pct_TIV.round(2)).to_string())
-print(f"done {time.time() - t0:.0f}s")
+    fig, ax = plt.subplots(1, 2, figsize=(15, 5.5))
+    col = {"none": "#2f78d6", "fixed": "#e0a02b", "magnitude": "#e0712b"}
+    rp = NY / np.arange(1, NY + 1)
+    for name, c in curves.items():
+        if name.startswith("current"):
+            ax[0].plot(rp, c / 1e6, color="0.3", ls="--" if "40" in name else ":", lw=1.6, label=name)
+        elif "scaled" not in name:
+            ax[0].plot(rp, c / 1e6, color=col[name.split(": ")[1]], lw=2 if name.startswith("hybrid") else 1, alpha=1 if name.startswith("hybrid") else .5,
+                       label=("SST " + name).replace(", gauge correction", ""))
+    ax[0].set_xscale("log"); ax[0].set_xlim(2, 1000); ax[0].axvline(200, color="0.8", lw=0.8); ax[0].set_ylim(0, 80)
+    ax[0].set_xticks([2, 5, 10, 25, 50, 100, 200, 500]); ax[0].set_xticklabels([2, 5, 10, 25, 50, 100, 200, 500])
+    ax[0].set_xlabel("return period (years)"); ax[0].set_ylabel("gross loss (EUR m)"); ax[0].legend(frameon=False, fontsize=7.5)
+    ax[0].set_title("Occurrence exceedance (largest event of the year); thin = CERRA-only catalogue", fontsize=10)
+    t = tab[tab.basis != "AEP"]
+    lab = [h.replace("SST ", "").replace(", gauge correction:", " |").replace("current: ERA5 GEV x zonal factor, copula ", "current ")
+           .replace(" (WRF scaled to gauges)", "+WRF/gauge") for h in t.hazard]
+    cl = [col.get(h.split(": ")[-1], "0.6") for h in t.hazard]
+    ax[1].barh(lab, t.L200 / 1e6, color=cl); ax[1].invert_yaxis()
+    ax[1].set_xlabel("1-in-200 gross loss (EUR m)"); ax[1].set_title("1-in-200 (OEP for SST)", fontsize=10); ax[1].tick_params(axis="y", labelsize=8)
+    for a in ax:
+        a.spines[["top", "right"]].set_visible(False)
+    plt.tight_layout(); plt.savefig("outputs/figures/sst_losses.png", dpi=120)
+    print(tab[tab.basis != "AEP"][["hazard", "basis", "AAL", "L100", "L200", "L200_pct_TIV", "TVaR99_5"]].assign(
+        AAL=lambda d: (d.AAL / 1e6).round(2), L100=lambda d: (d.L100 / 1e6).round(1), L200=lambda d: (d.L200 / 1e6).round(1),
+        TVaR99_5=lambda d: (d.TVaR99_5 / 1e6).round(1), L200_pct_TIV=lambda d: d.L200_pct_TIV.round(2)).to_string())
+    print(f"done {time.time() - t0:.0f}s")

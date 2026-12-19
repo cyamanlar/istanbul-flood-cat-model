@@ -1,0 +1,46 @@
+{
+  "version": "hybrid catalogue, fixed gauge factor",
+  "bootstrap_resamples": 50,
+  "bootstrap_years_each": 15000,
+  "R4_bootstrap": {
+    "AAL": {
+      "central_m": 2.11,
+      "p5_m": 1.57,
+      "p95_m": 2.78
+    },
+    "L100": {
+      "central_m": 20.36,
+      "p5_m": 16.18,
+      "p95_m": 23.5
+    },
+    "L200": {
+      "central_m": 24.04,
+      "p5_m": 19.71,
+      "p95_m": 26.43
+    },
+    "TVaR99_5": {
+      "central_m": 31.32,
+      "p5_m": 23.36,
+      "p95_m": 39.21
+    }
+  },
+  "R5_seasons": {
+    "warm May-Oct": {
+      "storms": 178,
+      "rate_per_year": 4.34,
+      "AAL": 1.13,
+      "L100": 15.89,
+      "L200": 20.41,
+      "TVaR99_5": 28.66
+    },
+    "cold Nov-Apr": {
+      "storms": 232,
+      "rate_per_year": 5.66,
+      "AAL": 0.94,
+      "L100": 16.54,
+      "L200": 20.78,
+      "TVaR99_5": 24.7
+    },
+    "warm_share_of_AAL": 0.546
+  }
+}

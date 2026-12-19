@@ -1,0 +1,51 @@
+{
+  "simulations": 10000,
+  "method": "R1 - Is the magnitude-dependent gauge/CERRA-Land ratio real, or an artefact of small sorted samples?\n(v0.9 revision; tests step 1 of scripts/stochastic_rescaling.py)\n\nObserved statistic (as in stochastic_rescaling.py): per side, gauge and CERRA-Land annual maxima of\nall dams (2011-2023) are sorted separately; log(gauge_k / CERRA_k) is regressed on the Gringorten\nnormal score of k; slope b.\nNull A, \"same shape\" (the Wright & Holman assumption): each dam's gauge sample is its own CERRA-Land\n  cell distribution times a constant c_d (the dam's mean ratio). Both samples (13 years each) are drawn\n  independently from the cell's 41-year CERRA record (1985-2025), so only sampling noise and the pooling\n  of dams with different c_d act. p_A = share of simulated slopes >= observed.\nNull B, \"extra point-scale spread\": gauge = c_d * CERRA * eps, eps lognormal with the spread that makes\n  each dam's simulated gauge log-sd equal its observed log-sd (point rain is more variable than a 5.5 km\n  cell). If B reproduces the slope, the magnitude dependence is the scale effect, not CERRA missing\n  extremes more.",
+  "sides": {
+    "Europe": {
+      "n": 52,
+      "slope_observed": 0.119,
+      "nullA_same_shape": {
+        "mean": -0.02,
+        "p95": 0.053,
+        "p_ge_observed": 0.0015
+      },
+      "nullB_point_spread": {
+        "mean": 0.136,
+        "p5_p95": [
+          0.058,
+          0.217
+        ],
+        "p_ge_observed": 0.6324
+      },
+      "gauge_logsd_minus_cerra_logsd": {
+        "Terkos": 0.076,
+        "B.çekmece": 0.064,
+        "Sazlidere": 0.297,
+        "Alibey": 0.105
+      }
+    },
+    "Asia": {
+      "n": 39,
+      "slope_observed": 0.083,
+      "nullA_same_shape": {
+        "mean": -0.008,
+        "p95": 0.066,
+        "p_ge_observed": 0.0188
+      },
+      "nullB_point_spread": {
+        "mean": 0.128,
+        "p5_p95": [
+          0.046,
+          0.213
+        ],
+        "p_ge_observed": 0.8154
+      },
+      "gauge_logsd_minus_cerra_logsd": {
+        "Ömerli": 0.155,
+        "Darlik": -0.028,
+        "Elmali": 0.208
+      }
+    }
+  }
+}

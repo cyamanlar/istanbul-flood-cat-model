@@ -1,0 +1,37 @@
+{
+  "reps": 5,
+  "rain_sigma": 0.4,
+  "scenarios": {
+    "ideal": {
+      "cells": 185,
+      "within_10mm": 0.319,
+      "at_lower_bound": 0.059,
+      "corr_T_hat_T": 0.263,
+      "median_report_days": 25
+    },
+    "dates": {
+      "cells": 185,
+      "within_10mm": 0.265,
+      "at_lower_bound": 0.081,
+      "corr_T_hat_T": 0.218,
+      "median_report_days": 26
+    },
+    "rain": {
+      "cells": 185,
+      "within_10mm": 0.286,
+      "at_lower_bound": 0.108,
+      "corr_T_hat_T": -0.09,
+      "median_report_days": 29
+    },
+    "both": {
+      "cells": 185,
+      "within_10mm": 0.254,
+      "at_lower_bound": 0.184,
+      "corr_T_hat_T": 0.154,
+      "median_report_days": 30
+    }
+  },
+  "observed": {
+    "at_lower_bound": 0.838
+  }
+}

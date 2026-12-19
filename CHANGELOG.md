@@ -60,6 +60,23 @@ storm, carry the local signal. README (new section), paper (new Section 5.10, ab
   bound in 30–36 of 37 cells), and surface features still do not predict the cell differences (CV R2
   −0.22 to 0.06). The limit is the reports (dates, places, non-rain causes) and the 5–10 km rain, not only
   the daily time step.
+* Revision after an internal review (19 December 2026):
+  * R1 `scripts/gauge_ratio_null_test.py`: the rise of the gauge/CERRA ratio with event size is not a sampling
+    artefact (same-shape null: p = 0.0015 Europe, 0.019 Asia; 10,000 simulations) but is fully explained by the
+    larger spread of point rainfall (simulated slope 0.14/0.13 against 0.12/0.08 observed): a scale effect, not
+    CERRA missing large storms. The magnitude-dependent factor stays, with this interpretation.
+  * R2 `scripts/surface_water_power_test.py`: with about 25 report days per cell the threshold method recovers
+    only 32 % of injected 20–60 mm thresholds within 10 mm even in the ideal case (25–29 % with date or rain
+    errors), so the negative result does not show that thresholds are absent; but the observed pile-up on the
+    lower bound (84 %) is unlike what such thresholds give (6–18 %): reports respond to small rain amounts.
+  * R3 text: "independent methods" replaced (both hazards share the gauge scaling); hybrid catalogue framed as a
+    sensitivity test; Groundsource report growth (from 2009, about five times more report days after 2017),
+    Poisson dispersion (1.16) and SLAM bootstrap size (2,000) noted.
+  * R4 `scripts/sst_uncertainty_season.py`: year-block bootstrap of the catalogue: 1-in-200 EUR 24.0 m
+    (5–95 % 19.7–26.4 m), AAL 2.1 m (1.6–2.8), TVaR 99.5 % 31.3 m (23.4–39.2); the main model's 21.9–24.5 m lies inside.
+  * R5 same script: warm-season (May–Oct) and cold-season storms give similar 1-in-200 losses alone (20.4 and
+    20.8 m); the warm season carries 55 % of the AAL and the larger TVaR (28.7 against 24.7 m).
+  * `scripts/sst_losses.py` gains `SST_SETUP_ONLY=1` (set up without writing outputs); results unchanged.
 
 ## v0.8.0 – 11 December 2026 – CERRA-Land and a CERRA-driven WRF run
 
