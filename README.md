@@ -188,6 +188,15 @@ The model is fit for **portfolio steering and scenario analysis**. It is not yet
 | JRC global depth–damage functions (Huizinga et al., 2017) | Vulnerability | JRC technical report | Values in code |
 | Station values from publications (MGM records, 2009 totals) | Bias check, 2009 replay | Cited publications | Yes |
 | OSM Nominatim geocoding | 2009 survey locations | ODbL | Coordinates in code |
+| Groundsource flood reports (Google Research, Zenodo doi:10.5281/zenodo.18647054) | Validation, surface-water test | CC BY 4.0 | No (151 MB; derived tables only) |
+| geoBoundaries Türkiye ADM2 | District outlines | CC BY 4.0 | Yes (`data/raw/istanbul_districts_geoboundaries.geojson`) |
+| CERRA-Land daily precipitation, 1985–2025 (Copernicus C3S) | Storm catalogue, SST, gauge comparison (v0.8–0.9) | Copernicus licence | Annual maxima yes; 205 MB grid no (`scripts/download_cerra_land.py --wide`) |
+| GPM IMERG Final half-hourly, 0.1° (NASA GES DISC, via NOAA AOML ERDDAP) | Surface-water test with sub-daily rain (v0.9) | NASA open data | No (`scripts/download_imerg.py`, no account) |
+| ESA WorldCover 2021 v200 (doi:10.5281/zenodo.7254221) | Land cover, surface water (v0.9) | CC BY 4.0 | No (`scripts/download_surface_data.py`); per-cell table yes |
+| JRC GHSL built-up surface and population 2020 (R2023A) | Built-up share, population (v0.9) | CC BY 4.0 | No (`scripts/download_surface_data.py`); per-cell table yes |
+| Copernicus DEM GLO-30 tiles east of 29.3E (AWS open data) | Slope, depressions (v0.9) | Copernicus DEM licence | No (`scripts/download_surface_data.py`) |
+
+Files too large for GitHub (over 100 MB) or kept by their providers are downloaded again by the scripts named above; `data/README.md` lists every file with its source, licence, size and script. Only derived tables are committed.
 
 ---
 

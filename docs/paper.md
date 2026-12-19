@@ -680,6 +680,10 @@ All results can be reproduced from the repository `istanbul-flood-cat-model` (MI
 | Portfolio model | `python run_model.py` | EP curve, PML table, district ranking, climate test, Oasis files |
 | Building-level model | `python run_building_level.py --data-dir <OSM and DEM folder>` | 2009 validation, building EP curve |
 
+v0.9 (Sections 5.10–5.11), in order: `python scripts/download_cerra_land.py --wide` (Copernicus CDS key), `scripts/cerra_storm_catalog.py`, `scripts/slam_istanbul.py`, `scripts/stochastic_rescaling.py`, `scripts/wrf_hybrid_catalog.py` (needs the WRF case output), `scripts/sst_frequency.py`, `scripts/sst_losses.py`, `scripts/sst_uncertainty_season.py`, `scripts/gauge_ratio_null_test.py`; surface water: `scripts/download_surface_data.py`, `scripts/surface_features.py`, `scripts/surface_water_ml.py`, `scripts/surface_water_power_test.py`, `scripts/download_imerg.py` (no account, about 6 h), `scripts/surface_water_imerg.py`.
+
+**Data availability.** All inputs are open: ERA5 and CERRA-Land (Copernicus Climate Change Service), GPM IMERG Final (NASA GES DISC, copy on NOAA AOML ERDDAP), ESA WorldCover 2021, JRC GHSL 2020, Copernicus DEM GLO-30, OpenStreetMap, Microsoft building footprints, Istanbul Metropolitan Municipality open data and Groundsource (CC BY 4.0). Gridded files larger than GitHub's 100 MB limit are not stored in the repository; the scripts above download them again from their providers, and `data/README.md` lists each file with its source, licence, size and script. The derived tables on which the results rest are in the repository.
+
 Uncertainty analysis (Section 5.5): `python scripts/sensitivity_uncertainty.py`, then `python scripts/plot_uncertainty.py` for Figure 7; ensemble: `python scripts/epistemic_uncertainty.py` (resumes in steps). Checks: `python tests/test_reproducibility.py`.
 
 Key settings (`config.json`): random seed 2026 (portfolio stream 2126); 50,000 simulated years; regional GEV shape; rainfall cap 400 mm/day; correlation length 40 km; zonal bias factors 1.69 / 1.55 / 1.41 with an ensemble band of ×0.82–1.22; deductible 1 % of TIV; secondary-uncertainty CV 0.4; Clausius–Clapeyron rate 7 %/°C.

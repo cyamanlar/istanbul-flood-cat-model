@@ -26,3 +26,18 @@ No personal data are included. OpenStreetMap address and name tags were removed 
 | `external/` (not in the repository) | MGM hourly gauges and Istanbul radar, September 2009 | MGM, supplied for research | Not redistributed; only derived tables are published |
 | `external/groundsource/groundsource_enriched.parquet` (not in the repository, 151 MB) | 2.65 million flood reports extracted from news, 2000–2026, with polygon centroids; 3,048 fall in the Istanbul box | Google Research Groundsource (Zenodo DOI 10.5281/zenodo.18647054), enriched copy from Hugging Face `rdjarbeng/groundsource-enriched`, downloaded 4 Dec 2026 | CC BY 4.0 |
 | `raw/istanbul_districts_geoboundaries.geojson` | Outlines of the 39 Istanbul districts (simplified) | geoBoundaries Türkiye ADM2, gbOpen (github.com/wmgeolab/geoBoundaries), downloaded 4 Dec 2026 | CC BY 4.0 |
+
+### Added in v0.9 (14–19 December 2026)
+
+Large gridded files are not stored in the repository (GitHub refuses files over 100 MB, and the sources keep the authoritative copies). Each script below downloads them again from the open source; the small derived tables that the results rest on are in the repository.
+
+| Path | Content | Source | Licence / terms | Size | Get it with |
+|---|---|---|---|---|---|
+| `hazard/cerra_land/cerra_land_tp_daily_istanbul_wide.nc` (not in the repository) | CERRA-Land daily precipitation, 1985–2025, 26.5–31.0E, 40.3–42.2N, 0.05° | Copernicus Climate Change Service, CERRA-Land (MESCAN analysis), analysis-ready store | Copernicus licence: free use with attribution | 205 MB | `scripts/download_cerra_land.py --wide` (needs a free CDS account key) |
+| `hazard/cerra_land_annual_max_wide.csv` (in the repository) | Annual maximum daily rainfall per CERRA-Land cell, derived from the file above | Derived | Copernicus licence | 3.6 MB | same script |
+| `hazard/imerg/imerg_daily_istanbul.nc` (not in the repository) | Daily total and largest 30 min, 1 h and 3 h rain, 0.1°, 2001–Aug 2025, from GPM IMERG Final half-hourly (V06 to 2023, V07 from 2024) | NASA GES DISC GPM_3IMERGHH (Huffman et al., doi:10.5067/GPM/IMERG/3B-HH/06 and /07), copy on NOAA AOML ERDDAP | NASA open data, no restrictions | 40 MB (raw monthly files about 400 MB) | `scripts/download_imerg.py` (no account; about 6 h) |
+| `external/surface/ESA_WorldCover_10m_2021_v200_N39E027_Map.tif` (not in the repository) | Land cover, 10 m | ESA WorldCover 2021 v200 (Zanaga et al. 2022, doi:10.5281/zenodo.7254221) | CC BY 4.0 | 76 MB | `scripts/download_surface_data.py` |
+| `external/surface/GHS_BUILT_S_E2020_…_R5_C21.tif`, `GHS_POP_E2020_…_R5_C21.tif` (not in the repository) | Built-up surface and residential population 2020, 3 arcsec | European Commission JRC, Global Human Settlement Layer R2023A | CC BY 4.0 | 32 + 121 MB (zipped) | `scripts/download_surface_data.py` |
+| `external/surface/Copernicus_DSM_COG_10_N4{0,1}_00_E029_00_DEM.tif` (not in the repository) | Copernicus DEM GLO-30 tiles east of 29.3E | ESA, Copernicus DEM (doi:10.5270/ESA-c5d3d65), AWS open data | Copernicus DEM licence: free use with attribution | 39 + 9 MB | `scripts/download_surface_data.py` |
+| `outputs/tables/surface_features.csv` (in the repository) | Per-cell land cover, built-up surface, population, elevation, slope and depressions derived from the files above | Derived, `scripts/surface_features.py` | CC BY 4.0 / Copernicus | 30 kB | — |
+| `outputs/hazard/*.npz` (in the repository) | Storm catalogue, SLAM regions, WRF footprints on the CERRA grid | Derived | as their sources | 4.7 MB | the v0.9 scripts |
