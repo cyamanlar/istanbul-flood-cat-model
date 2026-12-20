@@ -608,7 +608,7 @@ if (typeof module !== "undefined") module.exports = FloodEngine;
     st_tail: "The change is mostly in the tail: it moves the capital need more than the premium.",
     st_both: "Premium and capital need move together.",
     how: "<strong>How it works.</strong> ERA5 annual-maximum daily rainfall for 32 grid cells is fitted with a GEV distribution with a regional shape, scaled to gauge level with matched-period factors and sampled as 10,000 spatially correlated years. Rainfall above the drainage capacity becomes water depth, and JRC European depth–damage curves turn depth into loss. This browser version uses the mean damage ratio and one illustrative portfolio. Across 40 runs that vary every uncertain assumption, the full model gives a median 1-in-200 loss of EUR 34 m (90 % range 21–54 m).",
-    foot: 'Illustrative portfolio and assumptions; not a view of risk for any real company or for the city as a whole. Model v0.9.0 (20 Dec 2026). Code, data, changelog and paper: <a href="https://github.com/cyamanlar/istanbul-flood-cat-model">github.com/cyamanlar/istanbul-flood-cat-model</a>.',
+    foot: 'Illustrative portfolio and assumptions; not a view of risk for any real company or for the city as a whole. Losses are not validated against observed losses or claims: they are sensitivity results. Model v0.9.0 (20 Dec 2026). Code, data, changelog and paper: <a href="https://github.com/cyamanlar/istanbul-flood-cat-model">github.com/cyamanlar/istanbul-flood-cat-model</a>.',
     pct: "% of today", mmday: "mm/day",
     eyebrow: "Istanbul · flash floods from heavy rain",
     art_alt: "Illustration of an Istanbul street in heavy rain: water covers the street, a shopkeeper sweeps water from a corner shop, a minibus stands in the water, a commuter with an umbrella wades through, and a depth gauge shows the water level.",
@@ -650,7 +650,7 @@ if (typeof module !== "undefined") module.exports = FloodEngine;
     st_tail: "Değişim çoğunlukla kuyrukta: sermaye ihtiyacını primden daha çok etkiliyor.",
     st_both: "Prim ve sermaye ihtiyacı birlikte değişiyor.",
     how: "<strong>Nasıl çalışıyor?</strong> 32 grid hücresinde ERA5 yıllık en yüksek günlük yağışına bölgesel şekil parametreli GEV dağılımı uydurulur, eşleştirilmiş dönem katsayılarıyla istasyon düzeyine taşınır ve mekânsal korelasyonlu 10.000 yıl üretilir. Drenaj kapasitesini aşan yağış su derinliğine, derinlik de JRC Avrupa hasar eğrileriyle kayba çevrilir. Bu tarayıcı sürümü ortalama hasar oranını ve tek bir örnek portföyü kullanır. Tüm belirsiz varsayımları değiştiren 40 çalıştırmada tam model 200 yılda bir kayıp için 34 milyon € ortanca (%90 aralık 21–54 milyon €) veriyor.",
-    foot: 'Örnek portföy ve varsayımlar; gerçek bir şirketin ya da kentin tamamının riski değildir. Model v0.9.0 (20 Aralık 2026). Kod, veri, değişiklik kaydı ve makale: <a href="https://github.com/cyamanlar/istanbul-flood-cat-model">github.com/cyamanlar/istanbul-flood-cat-model</a>.',
+    foot: 'Örnek portföy ve varsayımlar; gerçek bir şirketin ya da kentin tamamının riski değildir. Kayıplar gözlenmiş kayıplarla veya hasar dosyalarıyla doğrulanmadı: duyarlılık sonuçlarıdır. Model v0.9.0 (20 Aralık 2026). Kod, veri, değişiklik kaydı ve makale: <a href="https://github.com/cyamanlar/istanbul-flood-cat-model">github.com/cyamanlar/istanbul-flood-cat-model</a>.',
     pct: "bugünün %'si", mmday: "mm/gün",
     eyebrow: "İstanbul · şiddetli yağmurla gelen ani sel",
     art_alt: "Şiddetli yağmurda bir İstanbul sokağının çizimi: sokağı su basmış, bir bakkal kapısındaki suyu süpürüyor, bir minibüs suyun içinde duruyor, şemsiyeli bir kişi suyun içinden geçiyor, bir ölçüm çubuğu su seviyesini gösteriyor.",
@@ -940,7 +940,7 @@ if (typeof module !== "undefined") module.exports = FloodEngine;
   const T = {
     tr: {
       tab_val: "Doğrulama", tab_arf: "Ölçek (ARF)",
-      v_caveat: "Model gerçek sel kayıtlarıyla karşılaştırılıyor: Google Groundsource (haberlerden çıkarılmış sel kayıtları, CC BY 4.0). Haberler kalabalık ilçeleri ve 2014 sonrasını daha çok kapsar; kayıtlar sel olup olmadığını söyler, su derinliğini değil.",
+      v_caveat: "Model gerçek sel kayıtlarıyla karşılaştırılıyor: Google Groundsource (haberlerden çıkarılmış sel kayıtları, CC BY 4.0). Haberler kalabalık ilçeleri ve 2014 sonrasını daha çok kapsar; kayıtlar sel olup olmadığını söyler, su derinliğini değil. Kayıt günlerinin %21'inde ERA5 ve istasyonlar 2 mm'den az yağış gösteriyor (burada sel günü sayılan, üç ve daha fazla kayıtlı günlerde %7,5).",
       rain_t: "Sel bildirilen günlerde yağış", rain_n: p => `En az 3 haber kaydı olan ${p.n} gün (${p.per}). Yağış: o gün ya da önceki gün, 7 baraj istasyonunun ya da ERA5 hücrelerinin en yükseği.`,
       thr_l: "Eşik", g_l: "baraj istasyonları eşiği aştı", e_l: "ERA5 eşiği aştı",
       leg_g: "Baraj istasyonları", leg_e: "ERA5 (0,25°)", ax_x: "Günlük yağış eşiği (mm)", ax_y: "Sel günlerinin payı",
@@ -971,7 +971,7 @@ if (typeof module !== "undefined") module.exports = FloodEngine;
     },
     en: {
       tab_val: "Validation", tab_arf: "Scale (ARF)",
-      v_caveat: "The model is compared with real flood reports: Google Groundsource (flood reports extracted from news, CC BY 4.0). News covers dense districts and the years after 2014 better; reports tell whether it flooded, not how deep.",
+      v_caveat: "The model is compared with real flood reports: Google Groundsource (flood reports extracted from news, CC BY 4.0). News covers dense districts and the years after 2014 better; reports tell whether it flooded, not how deep. On 21 % of report days ERA5 and the gauges show less than 2 mm of rain (7.5 % of days with three or more reports, which count as flood days here).",
       rain_t: "Rain on reported flood days", rain_n: p => `${p.n} days with at least 3 reports (${p.per}). Rain: the day or the day before, highest of the 7 dam gauges or of the ERA5 cells.`,
       thr_l: "Threshold", g_l: "dam gauges above threshold", e_l: "ERA5 above threshold",
       leg_g: "Dam gauges", leg_e: "ERA5 (0.25°)", ax_x: "Daily rainfall threshold (mm)", ax_y: "Share of flood days",
@@ -1003,10 +1003,11 @@ if (typeof module !== "undefined") module.exports = FloodEngine;
   };
   const SC = [
     { c: { tr: "Yağış frekansı", en: "Rainfall frequency" }, e: { tr: "76 yıl ERA5, bölgesel GEV; 7 baraj, 91 baraj-yılı", en: "76-year ERA5, regional GEV; 7 dam gauges, 91 dam-years" }, s: "part", g: { tr: "Bölge başına tek katsayı; 13 yıl", en: "One factor per zone; 13 years" } },
+    { c: { tr: "Yağış düzeltmesi (ML)", en: "Rainfall correction (ML)" }, e: { tr: "Olasılıksal yöntemler (EMOS, kantil GBM) tek katsayıdan CRPS'te %13 iyi; uygulanabilirlik alanı Terkos'u önceden işaretliyor", en: "Probabilistic methods (EMOS, quantile GBM) beat one factor by 13 % in CRPS; area of applicability flags Terkos in advance" }, s: "part", g: { tr: "7 istasyonla anlamlı değil; daha çok istasyon, ERA5-ecPoint", en: "Not significant with 7 gauges; more gauges, ERA5-ecPoint" } },
     { c: { tr: "Nokta ve alan yağışı", en: "Point vs areal rainfall" }, e: { tr: "İngiltere formülü ve 1 km WRF günlükte 0,002 farkla uyuşuyor", en: "UK formula and 1 km WRF agree within 0.002 for daily rain" }, s: "ok", g: { tr: "Saatlik ARF gözlemle", en: "Hourly ARF from observations" } },
     { c: { tr: "Mekânsal bağımlılık", en: "Spatial dependence" }, e: { tr: "40 km; 2009 radarı 22 km, barajlar 34–51 km", en: "40 km; 2009 radar 22 km, dam gauges 34–51 km" }, s: "part", g: { tr: "Daha çok radar fırtınası", en: "More radar storms" } },
     { c: { tr: "Sel günleri", en: "Flood occurrence" }, e: { tr: "2.772 haber kaydı; ERA5 sel günlerini sıralıyor (AUC 0,81) ama yağışı düşük gösteriyor", en: "2,772 news reports; ERA5 ranks flood days (AUC 0.81) but under-states their rain" }, s: "part", g: { tr: "Derinlik değil, yalnızca olay", en: "Occurrence only, no depth" } },
-    { c: { tr: "Sel yerleri", en: "Flood location" }, e: { tr: "İlçe bazında örtüşmüyor (Spearman 0,01)", en: "No match by district (Spearman 0.01)" }, s: "no", g: { tr: "Drenaj kapasitesi; yüzey akışı", en: "Drainage capacity; surface flow" } },
+    { c: { tr: "Sel yerleri", en: "Flood location" }, e: { tr: "İlçe bazında örtüşmüyor (Spearman 0,01; sigorta değeri başına −0,38)", en: "No match by district (Spearman 0.01; −0.38 per unit of insured value)" }, s: "no", g: { tr: "Drenaj kapasitesi; yüzey akışı", en: "Drainage capacity; surface flow" } },
     { c: { tr: "Yağış → derinlik", en: "Rainfall → depth" }, e: { tr: "2009 Ayamama derinlikleri, MAE 0,40 m", en: "2009 Ayamama depths, MAE 0.40 m" }, s: "part", g: { tr: "Aynı olayla kalibre; ikinci olay gerekli", en: "Calibrated on the same event; needs a second event" } },
     { c: { tr: "WRF olayları", en: "WRF events" }, e: { tr: "Organize sistemlerde iyi (Ekim 2026: 1,01); konvektifte konum hatalı", en: "Good for organised systems (Oct 2026: 1.01); convective location wrong" }, s: "part", g: { tr: "Veri asimilasyonu (WRFDA)", en: "Data assimilation (WRFDA)" } },
     { c: { tr: "Derinlik → hasar", en: "Depth → damage" }, e: { tr: "JRC Avrupa eğrileri; 2009 kaybı 3–8 kat fazla", en: "JRC European curves; 2009 loss overstated 3–8 times" }, s: "no", g: { tr: "Türk hasar verisi", en: "Turkish claims data" } },

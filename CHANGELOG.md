@@ -98,6 +98,8 @@ storm, carry the local signal. README (new section), paper (new Section 5.10, ab
     losses (README, paper abstract).
   * `requirements.txt` lists all packages the scripts import (scipy, xarray, netCDF4, openpyxl, shapely,
     rasterio, pyarrow).
+  * Simulator: loss-status note in the footer, Groundsource plausibility in the validation caveat, new
+    scorecard row for the probabilistic rainfall correction, flood-location row with the exposure check.
 
 ## v0.8.0 – 11 December 2026 – CERRA-Land and a CERRA-driven WRF run
 
