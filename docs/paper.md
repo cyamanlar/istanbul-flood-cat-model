@@ -1,6 +1,6 @@
 # Probabilistic Pluvial Flood Catastrophe Model for Istanbul
 
-Working paper · November 2026 · Version 0.3 (revised 22 November 2026; Section 5.6 on machine learning added 2 December 2026; Section 5.7 on validation against reported floods added 4 December 2026; Section 5.8 on point and areal rainfall added 5 December 2026; Section 5.9 on the CERRA regional reanalysis added 11 December 2026 (v0.8.0); Section 5.10 on stochastic storm transposition added 14 December 2026 and Section 5.11 on surface water 15 and 19 December 2026; internal review revision 19 December 2026 (v0.9, in development); Sections 3–7 brought up to date and uncertainty band widened after an independent audit, 5 December 2026) · Open code and data (MIT licence)
+Working paper · December 2026 · Version 0.9.0 (20 December 2026; first revised as version 0.3 on 22 November 2026; Section 5.6 on machine learning added 2 December 2026; Section 5.7 on validation against reported floods added 4 December 2026; Section 5.8 on point and areal rainfall added 5 December 2026; Section 5.9 on the CERRA regional reanalysis added 11 December 2026 (v0.8.0); Section 5.10 on stochastic storm transposition added 14 December 2026 and Section 5.11 on surface water 15 and 19 December 2026; internal review revisions 19–20 December 2026 (v0.9.0); Sections 3–7 brought up to date and uncertainty band widened after an independent audit, 5 December 2026) · Open code and data (MIT licence)
 
 *Subtitle:* ERA5 hazard, building-level exposure and validation against the September 2009 flash flood
 
@@ -461,7 +461,7 @@ On the Asian side the CERRA-Land factor is consistent with 1; on the European si
 
 A finer driving state does not fix the location error of the stationary convective core. The error is systematic across physics, stochastic and boundary perturbations, which points to data assimilation (radar and gauges) rather than resolution as the next step. CERRA-Land is a better daily hazard input than ERA5 on the Asian side, not yet on the European side.
 
-### 5.10 Storm location as a random variable: stochastic storm transposition (v0.9, in development)
+### 5.10 Storm location as a random variable: stochastic storm transposition (v0.9)
 
 Sections 5.1 and 5.9 show that neither reanalysis nor convection-permitting WRF places Istanbul's convective cores: WRF gives their intensity but not their position. Stochastic storm transposition (SST; Wright et al. 2013, 2017, 2020) turns this from a weakness into an assumption: observed storms are moved at random across a region in which the rainfall climate is the same up to a scale factor, so the hazard at a site no longer depends on where past storms happened to fall.
 
@@ -499,7 +499,7 @@ Two checks support the hybrid design. Left in place, no WRF member of 2009 puts 
 
 **What is new, and what is not.** SST, model-based catalogues and climatological rescaling are established (Wright et al. 2020; Yu et al. 2020; Dilshan et al. 2026a). To our knowledge (searches found none) this is the first SST-based hazard and loss estimate for Türkiye; it combines a gauge-corrected reanalysis catalogue with event-based 1 km WRF structure instead of a long convection-permitting climate run, learns the rescaling field with machine learning, justifies the region with SLAM, including a shape-only variant, and corrects to gauge scale with a magnitude-dependent factor, showing that its magnitude dependence is the point-versus-cell scale effect. Open points: SLAM was run with 2,000 bootstrap samples (FitzGerald et al. use 10,000), so positions at the edge of the regions may change; the false-rejection rate of the shape-only variant has not been simulated; and the SST hazard is not yet used in the main model and the simulator.
 
-### 5.11 Can news reports map drainage capacity? (v0.9, in development)
+### 5.11 Can news reports map drainage capacity? (v0.9)
 
 Section 5.7 showed that reported floods concentrate in the dense centre, where the HAND flood zones see little risk: surface water overwhelms drainage away from streams. The portfolio model uses one drainage capacity everywhere (70 mm/day in flood-prone zones). We asked whether reports and open surface data can replace it with a map.
 

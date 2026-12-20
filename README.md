@@ -7,7 +7,7 @@ An open, end-to-end **probabilistic catastrophe model for flash/pluvial flood in
 
 ---
 
-> **v0.9 in development (14 Dec 2026): stochastic storm transposition.** The storm location is now a random variable: 41 years of CERRA-Land storms, with 1 km WRF structure for five events, are moved across a statistically homogeneous region onto Istanbul. The 1-in-200 loss agrees with the current model within sampling uncertainty (EUR 24.0 m, 19.7–26.4 m, against 21.9–24.5 m), though both rest on the same gauge scaling; the average annual loss is higher and the extreme tail lighter; the gauge correction is the largest uncertainty. See the section below and [`CHANGELOG.md`](CHANGELOG.md).
+> **v0.9.0 (20 Dec 2026): stochastic storm transposition.** The storm location is now a random variable: 41 years of CERRA-Land storms, with 1 km WRF structure for five events, are moved across a statistically homogeneous region onto Istanbul. The 1-in-200 loss agrees with the current model within sampling uncertainty (EUR 24.0 m, 19.7–26.4 m, against 21.9–24.5 m), though both rest on the same gauge scaling; the average annual loss is higher and the extreme tail lighter; the gauge correction is the largest uncertainty. See the section below and [`CHANGELOG.md`](CHANGELOG.md).
 >
 > **v0.8.0 (11 Dec 2026): regional reanalysis.** The gauge-corrected 5.5 km CERRA-Land reanalysis removes the rainfall bias on the Asian side but not on the European side, and a CERRA-driven WRF run still misplaces the 2009 storm core. See the section below and paper Section 5.9.
 >
@@ -124,7 +124,7 @@ A WRF run of 2009 driven by CERRA above the surface (`BC=cerra bash wrf/02_run_c
 |---|---|
 | ![CERRA-Land vs dam gauges](outputs/figures/cerra_land_vs_dams.png) | ![2009 ensemble with the CERRA member](outputs/wrf/ensemble/ens_2009_members.png) |
 
-### Storm location as a random variable: stochastic storm transposition (v0.9, in development)
+### Storm location as a random variable: stochastic storm transposition (v0.9)
 
 Convection-permitting WRF reproduces the intensity of Istanbul's convective storms but not where they fall (no 2009 ensemble member puts more than 44 mm on the portfolio; about 240 mm fell at Çatalca). Stochastic storm transposition (SST; Wright et al. 2013, 2017) treats the location as random instead: real storms from a long catalogue are moved across a region in which the rainfall climate is the same up to a scale factor.
 
@@ -150,7 +150,7 @@ The two hazard structures agree on the 1-in-200 loss within sampling uncertainty
 |---|---|
 | ![SLAM homogeneous regions](outputs/figures/slam_istanbul.png) | ![SST losses](outputs/figures/sst_losses.png) |
 
-### Surface water: can news reports map drainage capacity? (v0.9, in development; negative result)
+### Surface water: can news reports map drainage capacity? (v0.9; negative result)
 
 The review's second point was to let the surface, not the storm, carry the local signal. Open surface data (ESA WorldCover, GHSL, Copernicus DEM) were summarised for 248 CERRA-Land cells (`scripts/surface_features.py`), and 2,419 localised news reports of floods (Groundsource, 2001–2025) were used to estimate, cell by cell, the daily rain above which reports rise, with a model whose baseline absorbs how often a place is reported at all (`scripts/surface_water_ml.py`). No threshold can be identified: report rates rise smoothly from 0.5 mm (about 50 times the dry-day rate above 40 mm), 17 % of report days are dry across the city, and surface features do not predict the differences between cells (spatial-block CV R² about 0). Built-up area and population are nearly the same map at 5.5 km, so reporting bias cannot be separated from imperviousness. A repeat with half-hourly satellite rainfall (GPM IMERG, 2001–2023; `scripts/download_imerg.py`, `scripts/surface_water_imerg.py`) does no better, and a power test shows that with about 25 report days per cell the method could not map thresholds even if they existed (`scripts/surface_water_power_test.py`): the largest 1 h or 30 min rain separates reported flood days less well than the CERRA-Land daily total (ROC AUC 0.76 and 0.75 against 0.78), and no threshold appears. The model therefore keeps its fixed drainage capacity; street-scale hourly rainfall (AKOM gauges, radar), cause-coded complaints or observed flood extent are needed.
 
@@ -281,7 +281,7 @@ Data sources and licences are listed in [`data/README.md`](data/README.md).
 
 * Rainfall–depth proxy instead of hydraulic routing; daily rather than hourly rainfall.
 * ERA5 factors come from 7 dam gauges over 13 years; the upper quantiles (ratio about 1.8) suggest the station-scale tail is heavier than the factor-scaled ERA5 tail.
-* The main model keeps one dominant event per year; the SST version (v0.9, in development) has several storms a year but is bounded by the largest storm in its 41-year catalogue.
+* The main model keeps one dominant event per year; the SST version (v0.9) has several storms a year but is bounded by the largest storm in its 41-year catalogue.
 * The climate scaling (7 %/°C) is a stress test, not a projection.
 * Damage curves are not calibrated to Turkish claims; the portfolio is illustrative; the OSM gap fill covers the Ayamama basin only.
 
@@ -295,7 +295,7 @@ Next steps:
 - [ ] Istanbul areal reduction factors from AKOM gauges or radar; hourly ARF for an hourly hazard
 - [ ] Catchment-level rainfall–stage calibration with WRF-Hydro or a 2D hydraulic model
 - [ ] Hourly intensity in the hazard
-- [x] Storm location as a random variable: stochastic storm transposition with a hybrid CERRA-Land/WRF catalogue (v0.9, in development)
+- [x] Storm location as a random variable: stochastic storm transposition with a hybrid CERRA-Land/WRF catalogue (v0.9)
 - [ ] SST hazard in the main model and the simulator's loss engine; storm-type split (convective vs organised)
 - [x] Surface-water drainage map from news reports and open surface data: not identifiable with daily 5.5 km rainfall (v0.9)
 - [x] Half-hourly satellite rainfall (IMERG) in the surface-water test: no gain over daily totals (v0.9)

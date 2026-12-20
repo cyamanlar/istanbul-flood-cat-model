@@ -2,7 +2,7 @@
 
 Dates are when the change was made. Each entry says what changed, why and with which evidence.
 
-## Unreleased (v0.9, in progress) – 14 December 2026 – stochastic storm transposition (SST)
+## v0.9.0 – 20 December 2026 (work from 14 December) – stochastic storm transposition (SST)
 
 Suggested in review: treat the storm location as a random variable and let surface heterogeneity, not the
 storm, carry the local signal. README (new section), paper (new Section 5.10, abstract, references; PDF rebuilt) and simulator (Validation tab: storm-transposition card, footer; test added) updated on the same day.
