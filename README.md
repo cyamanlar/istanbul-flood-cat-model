@@ -7,6 +7,8 @@ An open, end-to-end **probabilistic catastrophe model for flash/pluvial flood in
 
 ---
 
+> **Status of the loss numbers.** All losses refer to an illustrative EUR 5 bn portfolio with a terrain-based (HAND) depth proxy. They are not validated against observed losses or insurance claims and are sensitivity results, not a risk estimate for any real portfolio.
+>
 > **v0.9.0 (20 Dec 2026): stochastic storm transposition.** The storm location is now a random variable: 41 years of CERRA-Land storms, with 1 km WRF structure for five events, are moved across a statistically homogeneous region onto Istanbul. The 1-in-200 loss agrees with the current model within sampling uncertainty (EUR 24.0 m, 19.7–26.4 m, against 21.9–24.5 m), though both rest on the same gauge scaling; the average annual loss is higher and the extreme tail lighter; the gauge correction is the largest uncertainty. See the section below and [`CHANGELOG.md`](CHANGELOG.md).
 >
 > **v0.8.0 (11 Dec 2026): regional reanalysis.** The gauge-corrected 5.5 km CERRA-Land reanalysis removes the rainfall bias on the Asian side but not on the European side, and a CERRA-driven WRF run still misplaces the 2009 storm core. See the section below and paper Section 5.9.
@@ -104,7 +106,7 @@ The building-level module now covers 145,978 buildings. The replay gives an Ayam
 
 ### Machine learning (v0.5, experimental)
 
-A first ML component corrects ERA5 daily rainfall with gradient-boosted trees trained on the ERA5 field around seven IBB dam gauges, followed by quantile mapping (`scripts/ml_bias_correction.py`). Tested on gauges it never saw (leave-one-dam-out), it is unbiased for annual maxima and slightly better than the fixed zonal factors overall (MAE 22.8 vs 23.4 mm), with large gains at four dams and a clear failure at Terkos. Seven gauges are too few for a reliable spatial model, so the zonal factors stay in use; the roadmap is more stations, then ML emulators of the flood-depth and WRF steps.
+A first ML component corrects ERA5 daily rainfall with gradient-boosted trees trained on the ERA5 field around seven IBB dam gauges, followed by quantile mapping (`scripts/ml_bias_correction.py`). Tested on gauges it never saw (leave-one-dam-out), it is unbiased for annual maxima and slightly better than the fixed zonal factors overall (MAE 22.8 vs 23.4 mm), with large gains at four dams and a clear failure at Terkos. A probabilistic test (`scripts/ml_distributional.py`, v0.9.0) scores full predictive distributions with the CRPS: a log-normal EMOS-type regression and boosted quantile regression beat one gauge factor by about 13 % (not significant with seven gauges), and an area-of-applicability check flags Terkos, where every method fails, in advance. Seven gauges are too few for a reliable spatial model, so the zonal factors stay in use; the roadmap is more stations, then ML emulators of the flood-depth and WRF steps.
 
 ![ML bias correction](outputs/figures/ml_bias_correction.png)
 
@@ -235,6 +237,7 @@ python run_building_level.py              # building-level model + 2009 validati
 python scripts/era5_bias_check.py         # ERA5 vs stations (Figure 1)
 python scripts/bias_matched_period.py     # v0.3 ERA5 factors from IBB dam gauges
 python scripts/ml_bias_correction.py      # v0.5 experimental: ML (boosted trees + quantile mapping) ERA5 correction, leave-one-dam-out
+python scripts/ml_distributional.py       # v0.9.0: probabilistic corrections scored with the CRPS, area of applicability
 python scripts/groundsource_validation.py # v0.6 experimental: rainfall vs news-derived flood reports (needs data/external/groundsource, see data/README.md)
 python scripts/groundsource_districts.py  # v0.6 experimental: reported floods by district vs the model's district AAL
 python scripts/areal_reduction.py         # v0.7: point vs grid-cell rainfall, ARF from FEH and 1 km WRF (needs wrf/cases/*/wrf/rain10min_d03_*.nc)

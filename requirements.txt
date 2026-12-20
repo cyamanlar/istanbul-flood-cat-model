@@ -1,10 +1,17 @@
+# core model (run_model.py, tests)
 numpy>=1.24
 pandas>=2.0
 matplotlib>=3.7
-# optional - real ERA5 data
+scipy>=1.10
+scikit-learn>=1.3
+# data scripts (ERA5/CERRA-Land/IMERG NetCDF, IBB dam Excel files, surface data, Groundsource)
+xarray>=2023.1
+netCDF4>=1.6
+openpyxl>=3.1
+shapely>=2.0
+rasterio>=1.3
+pyarrow>=14
+# optional - downloads from the Copernicus Climate Data Store
 # cdsapi>=0.7
-# xarray>=2023.1
-# netCDF4>=1.6
 # optional - CLIMADA cross-check (install via conda-forge)
 # climada>=5.0
-scikit-learn>=1.3

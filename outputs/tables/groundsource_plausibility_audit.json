@@ -1,0 +1,28 @@
+{
+  "period": "2009-01-01 to 2024-12-31",
+  "report_days": 604,
+  "report_days_with_gauge_data": 516,
+  "all_report_days": {
+    "lt_2mm": 0.214,
+    "lt_5mm": 0.31,
+    "lt_10mm": 0.435
+  },
+  "report_days_gauge_years": {
+    "lt_2mm": 0.215,
+    "lt_5mm": 0.316,
+    "lt_10mm": 0.442
+  },
+  "days_with_3plus_reports": {
+    "n": 214,
+    "lt_2mm": 0.075,
+    "lt_5mm": 0.121,
+    "lt_10mm": 0.201
+  },
+  "days_with_1_report": {
+    "n": 283,
+    "lt_2mm": 0.314,
+    "lt_5mm": 0.456,
+    "lt_10mm": 0.611
+  },
+  "interpretation": "Share of report days with less than the given rain in both ERA5 and the gauges (day or day before). One minus the 2 mm share is an upper bound on the share of report days that can be rain-driven floods; the dataset's own authors estimate about 75 % precision globally."
+}

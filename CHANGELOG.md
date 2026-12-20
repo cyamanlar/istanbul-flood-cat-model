@@ -86,6 +86,18 @@ storm, carry the local signal. README (new section), paper (new Section 5.10, ab
     as future work.
   * `scripts/groundsource_exposure_check.py`: the district mismatch survives normalising by exposure (flood days
     per EUR bn insured value vs AAL per mille: Spearman -0.38, p = 0.02; partial given insured value -0.19).
+* Editor's review (20 December 2026):
+  * `scripts/ml_distributional.py`: predictive distributions scored with the CRPS, leave-one-dam-out (91
+    dam-years). One gauge factor with log-normal spread 17.7 mm; EMOS-type log-normal regression 15.3 mm
+    (skill +0.13, 90 % CI -0.04 to +0.31); boosted quantile regression 15.4 mm (+0.13) but 78 % coverage of
+    its 90 % intervals; training-gauge climatology 15.9 mm. Area of applicability (Meyer and Pebesma 2021)
+    flags Terkos (DI 2.65 > 1.23), where every method fails. Zonal factors stay in use.
+  * `scripts/groundsource_plausibility_audit.py`: 21 % of Istanbul report days have < 2 mm in ERA5 and the
+    gauges (31 % of single-report days, 7.5 % of days with three or more reports).
+  * Loss figures labelled as sensitivities of an illustrative portfolio, not validated against observed
+    losses (README, paper abstract).
+  * `requirements.txt` lists all packages the scripts import (scipy, xarray, netCDF4, openpyxl, shapely,
+    rasterio, pyarrow).
 
 ## v0.8.0 – 11 December 2026 – CERRA-Land and a CERRA-driven WRF run
 

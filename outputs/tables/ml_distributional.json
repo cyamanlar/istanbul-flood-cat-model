@@ -1,0 +1,83 @@
+{
+  "dam_years": 91,
+  "validation": "leave-one-dam-out",
+  "quantiles": 39,
+  "methods": {
+    "clim": {
+      "crps_mm": 15.87,
+      "coverage_90": 0.879,
+      "width_90_mm": 82.5,
+      "median_mae_mm": 22.46,
+      "crpss_vs_factor": 0.102,
+      "crpss_ci90": [
+        -0.11,
+        0.295
+      ]
+    },
+    "factor": {
+      "crps_mm": 17.67,
+      "coverage_90": 0.879,
+      "width_90_mm": 106.5,
+      "median_mae_mm": 23.46
+    },
+    "emos": {
+      "crps_mm": 15.29,
+      "coverage_90": 0.857,
+      "width_90_mm": 78.9,
+      "median_mae_mm": 21.07,
+      "crpss_vs_factor": 0.134,
+      "crpss_ci90": [
+        -0.037,
+        0.306
+      ]
+    },
+    "qgbm": {
+      "crps_mm": 15.44,
+      "coverage_90": 0.78,
+      "width_90_mm": 67.6,
+      "median_mae_mm": 20.78,
+      "crpss_vs_factor": 0.126,
+      "crpss_ci90": [
+        -0.04,
+        0.303
+      ]
+    }
+  },
+  "area_of_applicability": {
+    "Alibey": {
+      "DI": 0.2,
+      "threshold": 1.41,
+      "inside_AOA": true
+    },
+    "B.çekmece": {
+      "DI": 1.45,
+      "threshold": 1.56,
+      "inside_AOA": true
+    },
+    "Darlik": {
+      "DI": 0.6,
+      "threshold": 1.5,
+      "inside_AOA": true
+    },
+    "Elmali": {
+      "DI": 0.2,
+      "threshold": 1.28,
+      "inside_AOA": true
+    },
+    "Sazlidere": {
+      "DI": 0.36,
+      "threshold": 1.57,
+      "inside_AOA": true
+    },
+    "Terkos": {
+      "DI": 2.65,
+      "threshold": 1.23,
+      "inside_AOA": false
+    },
+    "Ömerli": {
+      "DI": 0.34,
+      "threshold": 1.66,
+      "inside_AOA": true
+    }
+  }
+}
