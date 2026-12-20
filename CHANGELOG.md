@@ -77,6 +77,15 @@ storm, carry the local signal. README (new section), paper (new Section 5.10, ab
   * R5 same script: warm-season (May–Oct) and cold-season storms give similar 1-in-200 losses alone (20.4 and
     20.8 m); the warm season carries 55 % of the AAL and the larger TVaR (28.7 against 24.7 m).
   * `scripts/sst_losses.py` gains `SST_SETUP_ONLY=1` (set up without writing outputs); results unchanged.
+* Second internal review (19 December 2026, editor's reading):
+  * References checked against Crossref (37 DOIs, none retracted). Fixed: Hally et al. (2015) DOI and pages
+    (nhess-15-537-2015, 537-555); DOI added for Ipek Senbek et al. (2026); peer-reviewed Toros et al. (2018)
+    added next to the 2010 newsletter and cited in Section 2.1.
+  * ERA5 literature: Lavers et al. (2022, 2024), Hewson and Pillosu (2021) and Pillosu et al. (2026, ERA5-ecPoint)
+    added to Section 6.1; the local contribution is the scale/error split; an ERA5-ecPoint comparison is listed
+    as future work.
+  * `scripts/groundsource_exposure_check.py`: the district mismatch survives normalising by exposure (flood days
+    per EUR bn insured value vs AAL per mille: Spearman -0.38, p = 0.02; partial given insured value -0.19).
 
 ## v0.8.0 – 11 December 2026 – CERRA-Land and a CERRA-driven WRF run
 

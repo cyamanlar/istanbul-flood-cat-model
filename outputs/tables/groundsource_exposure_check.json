@@ -1,0 +1,28 @@
+{
+  "districts": 39,
+  "exposure_proxy": "model TIV per district (EUR m)",
+  "spearman_flood_days_vs_AAL": {
+    "rho": 0.01,
+    "p": 0.954
+  },
+  "spearman_flood_days_vs_TIV": {
+    "rho": 0.46,
+    "p": 0.003
+  },
+  "spearman_flood_days_per_bn_TIV_vs_AAL": {
+    "rho": -0.38,
+    "p": 0.017
+  },
+  "partial_spearman_flood_days_vs_AAL_given_TIV": -0.19,
+  "top8_by_flood_days_per_bn_TIV": [
+    "Sile",
+    "Catalca",
+    "Beyoglu",
+    "Bakirkoy",
+    "Besiktas",
+    "Sariyer",
+    "Fatih",
+    "Sisli"
+  ],
+  "note": "TIV is a model-built exposure proxy, not population; reports may still carry media bias."
+}
