@@ -23,6 +23,27 @@ Figure 8b, reference) updated on the same day.
   2011; avoids the forecaster's dilemma, Lerch et al. 2017): quantile GBM +0.25 (0.15-0.37), EMOS +0.20
   (0.07-0.33), quantile mapping -0.51. New table `outputs/tables/dam_daily_era5.csv` (daily gauge and ERA5
   features at the dams), figure `outputs/figures/ml_distributional_pot.png`, paper paragraph and two references.
+* Independent review (24 December 2026): leave-one-dam-out lets same-day gauge values at neighbouring dams
+  (two dams share an ERA5 cell) reach the held-out dam. New option `CV=dam-year` leaves out one dam and one
+  year (91 folds); skill now also against climatology. Quantile GBM: CRPS skill vs climatology +0.22 -> +0.11
+  (90 % CI 0.03-0.19), threshold-weighted >= 40 mm +0.14 -> +0.04 (-0.01-0.07, not significant); EMOS +0.10 ->
+  +0.08 (0.01-0.14). About half of the boosted model's apparent gain was leakage. Paper and README now report
+  the leakage-proof numbers as the result.
+* `scripts/ml_benchmark.py` (all items of the independent review that need no new data): leave-one-dam-and-
+  year-out; climatology reference; calibrated quantile mapping (no variance inflation); censored-normal EMOS
+  with all predictors, ridge penalty, closed-form CRPS in mm; quantile GBM (17 levels) and quantile regression
+  forest with the same predictors; hyperparameters fixed in advance; CRPS and threshold-weighted CRPS
+  integrated from the predictive CDF (analytic for parametric methods), tail sensitivity; dam x year
+  bootstrap, Diebold-Mariano and sign tests; reliability with effective sample size; samples heavy-rain days,
+  ERA5-wet days and annual maxima, all on the 07-07 day; misses; return levels at held-out dams.
+  Heavy-rain days (594): censored EMOS +0.125 (90 % CI 0.057-0.191, DM p = 0.0002, 7/7 dams), twCRPS >= 40 mm
+  +0.080 (0.009-0.163); QRF +0.098 (0.025-0.167); quantile GBM +0.084 (n.s.); factor +0.014; quantile mapping
+  -0.117. ERA5-wet days (12,588): twCRPS >= 40 mm EMOS +0.048 (0.017-0.087), quantile GBM +0.043
+  (0.006-0.080), factor -0.14, quantile mapping -0.47. Annual maxima: no method beats climatology. 27 % of
+  gauge days >= 40 mm had < 10 mm in ERA5. Return levels at held-out dams: factor and quantile mapping +23 %.
+* `scripts/arf_uncertainty.py`: daily scale factor 1/ARF 1.10 (90 % bootstrap interval over cells 1.08-1.13),
+  hourly 1.72 (1.62-1.84); a lower bound on the uncertainty.
+* Paper: CERRA-Land caveat (MESCAN assimilates gauge observations; dam gauges not documented as included).
 * Zenodo archiving: release v0.9.1 (tag on 547daa7, the v0.9.0 simulator update) has the DOI
   10.5281/zenodo.25612123; the concept DOI for all versions, 10.5281/zenodo.25612122, is in the README badge and
   in the paper's Appendix A.

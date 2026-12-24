@@ -21,7 +21,9 @@ Methods (same as the annual-maximum test; log1p scale because gauges can be dry 
   qgbm   gradient-boosted quantile regression on ERA5 day rain, 3x3 max and mean, max hourly rate,
          wet hours, previous and next day, month (sin, cos), lat, lon; quantiles sorted
 
-Validation: leave-one-dam-out; CRPS by the quantile score over 39 levels; skill with a
+Validation: leave-one-dam-out; with the environment variable CV=dam-year, leave-one-dam-and-year-out
+(training excludes the held-out dam and every other dam in the held-out year, so same-day gauge values
+at neighbouring dams cannot reach the prediction; outputs get the suffix _dam_year); CRPS by the quantile score over 39 levels; skill with a
 year-block bootstrap; reliability as in the annual-maximum test. For the heaviest rain the
 threshold-weighted CRPS (Gneiting and Ranjan, 2011) with weight on 40 mm and above (the model's
 stage threshold) is used: scoring only days on which the gauge was heavy would select on the
@@ -178,15 +180,37 @@ def boot_skill(a, b, years, yv, rng, n=2000):
     return [round(float(np.percentile(vals, 5)), 3), round(float(np.percentile(vals, 95)), 3)]
 
 
+CV = __import__("os").environ.get("CV", "dam")
+SUF = "_dam_year" if CV == "dam-year" else ""
+
+
+def _fold(args):
+    E, d, y = args
+    if y is None:
+        tr, te = (E.dam != d).values, (E.dam == d).values
+    else:
+        tr = ((E.dam != d) & (E.year != y)).values
+        te = ((E.dam == d) & (E.year == y)).values
+    if te.sum() == 0:
+        return te, None
+    return te, fit_predict(E[tr], E[te])
+
+
 def main():
     D = daily_table()
     E = select_events(D)
     E["dam_lat"] = E.dam_lat.astype(float); E["dam_lon"] = E.dam_lon.astype(float)
     preds = {k: np.zeros((len(E), len(TAU))) for k in METHODS}
-    for dam in E.dam.unique():
-        te = (E.dam == dam).values
-        for k, v in fit_predict(E[~te], E[te]).items():
-            preds[k][te] = v
+    if CV == "dam-year":
+        jobs = [(E, d, y) for d in E.dam.unique() for y in sorted(E.year.unique())]
+    else:
+        jobs = [(E, d, None) for d in E.dam.unique()]
+    from concurrent.futures import ProcessPoolExecutor
+    with ProcessPoolExecutor(max_workers=4) as ex:
+        for te, res in ex.map(_fold, jobs):
+            if res is not None:
+                for k, v in res.items():
+                    preds[k][te] = v
     y = E.gauge.values
     heavy = y >= HEAVY
     crps = {k: crps_q(v, y) for k, v in preds.items()}
@@ -205,6 +229,11 @@ def main():
                       "coverage_90": round(float(((y >= v[:, lo]) & (y <= v[:, hi])).mean()), 3),
                       "reliability_mad": round(float(abs(obs - TAU).mean()), 3),
                       "levels_outside_90band": int(((obs < band_lo) | (obs > band_hi)).sum())}
+    for k in ["factor", "eqm", "emos", "qgbm"]:
+        summary[k]["crpss_vs_clim"] = round(float(1 - crps[k].mean() / crps["clim"].mean()), 3)
+        summary[k]["crpss_vs_clim_ci90"] = boot_skill(crps[k], crps["clim"], years, yv, rng)
+        summary[k]["twcrpss_vs_clim"] = round(float(1 - tw[k].mean() / tw["clim"].mean()), 3)
+        summary[k]["twcrpss_vs_clim_ci90"] = boot_skill(tw[k], tw["clim"], years, yv, rng)
     for k in ["clim", "eqm", "emos", "qgbm"]:
         summary[k]["crpss_vs_factor"] = round(float(1 - crps[k].mean() / crps["factor"].mean()), 3)
         summary[k]["crpss_vs_factor_ci90"] = boot_skill(crps[k], crps["factor"], years, yv, rng)
@@ -218,15 +247,16 @@ def main():
     for k in ["clim", "eqm", "emos", "qgbm"]:
         per[f"crpss_{k}"] = (1 - per[k] / per["factor"]).round(3)
     per["events"] = E.groupby("dam").size()
-    per.to_csv(TAB / "ml_distributional_pot_per_dam.csv")
+    per.to_csv(TAB / f"ml_distributional_pot_per_dam{SUF}.csv")
     out = {"sample": {"events": int(n), "heavy_events_gauge_ge_40mm": int(heavy.sum()),
                       "selection": f"ERA5 07-07 local day >= cell's {PCT}th percentile, declustered {GAP} days",
                       "years": [int(E.year.min()), int(E.year.max())], "dams": int(E.dam.nunique()),
                       "spearman_era5_gauge": round(float(pd.Series(E.r_loc.values).corr(pd.Series(y), method="spearman")), 3)},
-           "validation": "leave-one-dam-out", "quantiles": len(TAU), "methods": summary}
-    (TAB / "ml_distributional_pot.json").write_text(json.dumps(out, indent=2, ensure_ascii=False), encoding="utf-8")
+           "validation": "leave-one-dam-and-year-out" if CV == "dam-year" else "leave-one-dam-out", "quantiles": len(TAU), "methods": summary}
+    (TAB / f"ml_distributional_pot{SUF}.json").write_text(json.dumps(out, indent=2, ensure_ascii=False), encoding="utf-8")
     print(json.dumps(out, indent=2, ensure_ascii=False)); print(per)
-    plot(E, preds, per, summary, y, band_lo, band_hi)
+    if not SUF:
+        plot(E, preds, per, summary, y, band_lo, band_hi)
 
 
 NAMES = {"clim": "climatology", "eqm": "quantile mapping (QDM baseline)", "emos": "EMOS log-normal",

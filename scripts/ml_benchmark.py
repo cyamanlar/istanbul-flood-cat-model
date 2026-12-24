@@ -1,0 +1,434 @@
+"""Leakage-proof benchmark of corrections for ERA5 heavy daily rainfall at the dam gauges
+(v0.10; answers the independent review of 24-25 December 2026).
+
+What changed against scripts/ml_distributional.py and scripts/ml_distributional_pot.py
+  * Validation: leave one dam AND one year out (91 folds). Plain leave-one-dam-out lets the other
+    dams' gauge values on the same day reach the prediction (the dams share storms; Alibey and
+    Elmali share an ERA5 cell), which roughly doubled the boosted model's skill.
+  * Reference: climatology of the training gauges; every skill score is against it.
+  * Baselines: one gauge factor (the model's approach); quantile mapping with its spread
+    calibrated by minimum CRPS (no added variance inflation).
+  * Distributional methods with the same predictors: censored-normal EMOS (point mass at zero,
+    log-link spread, ridge penalty, closed-form CRPS in mm, i.e. fitted on the scale it is scored);
+    quantile gradient boosting (17 levels from 0.005 to 0.995, dense in the tails; the CDF between
+    them is integrated, so no pinball quadrature); quantile regression forest (weighted
+    empirical CDF, Meinshausen 2006).
+  * Hyperparameters fixed in advance (below) and identical for every sample; no tuning on results.
+  * Scores: CRPS and threshold-weighted CRPS (rain >= 40 mm) by integrating the predictive CDF on a
+    0.5 mm grid. Parametric methods use their analytic CDF. Quantile methods use a piecewise-linear
+    CDF with an exponential upper tail fitted to the last decile; a linear-to-cap tail is reported
+    as a sensitivity.
+  * Uncertainty: two-way (dam x year) block bootstrap of skill; Diebold-Mariano test on date-mean
+    score differences with Newey-West variance; sign test over the 7 dams; reliability bands with
+    the effective sample size = number of distinct dates.
+  * Samples, all on the 07-07 local day (gauges are read in the morning):
+      pot     ERA5 at the dam's cell >= the cell's 98th percentile, declustered by 2 days
+      wet     every day with ERA5 >= 0.5 mm at the dam's cell (no gauge selection)
+      annmax  per dam-year, the gauge annual maximum and the features of ERA5's annual-maximum day
+  * Misses: share of gauge days >= 40 mm that each sample leaves out because ERA5 was low.
+  * Return levels: for each held-out dam, the mixture of its annual-maximum predictive
+    distributions against the empirical 2-, 5- and 10-year levels of the gauge.
+
+Input:  outputs/tables/dam_daily_era5.csv (written by scripts/ml_distributional_pot.py)
+Output: outputs/tables/ml_benchmark.json, outputs/tables/ml_benchmark_per_dam.csv,
+        outputs/figures/ml_benchmark.png
+Runtime: about 30-60 min on 2 cores (the wet-day sample dominates). SAMPLES=pot,annmax skips it.
+"""
+import json
+import os
+os.environ.setdefault("OMP_NUM_THREADS", "1")
+from concurrent.futures import ProcessPoolExecutor
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+from scipy.optimize import minimize, minimize_scalar
+from scipy.stats import binom, norm
+from sklearn.ensemble import HistGradientBoostingRegressor, RandomForestRegressor
+
+ROOT = Path(__file__).resolve().parents[1]
+TAB, FIG = ROOT / "outputs" / "tables", ROOT / "outputs" / "figures"
+SEED = 2026
+PCT, GAP, HEAVY, WET = 98, 2, 40.0, 0.5
+GRID = np.arange(0.0, 600.25, 0.5)
+DZ = 0.5
+FEATS = ["r_loc", "r_t", "nb_max", "nb_mean", "hr_max", "wet_h", "r_tm1", "r_tp1", "msin", "mcos", "dam_lat", "dam_lon"]
+# hyperparameters fixed in advance
+TAU_FULL = np.linspace(0.005, 0.995, 99)           # levels for reliability diagrams
+TAU_Q = np.r_[0.005, 0.01, 0.025, 0.05, np.arange(0.1, 0.91, 0.1), 0.95, 0.975, 0.99, 0.995]  # quantile-GBM levels
+TAU_WET = TAU_Q
+HGB = dict(max_iter=200, learning_rate=0.05, max_leaf_nodes=15, min_samples_leaf=20, l2_regularization=1.0)
+QRF = dict(n_estimators=300, min_samples_leaf=10, max_features=0.5)
+RIDGE = 0.01
+METHODS_ALL = ["clim", "factor", "qm", "emos", "qgbm", "qrf"]
+NAMES = {"clim": "climatology (reference)", "factor": "one gauge factor", "qm": "quantile mapping (QDM baseline)",
+         "emos": "censored EMOS", "qgbm": "quantile GBM", "qrf": "quantile regression forest"}
+
+
+# ---------------------------------------------------------------- samples
+def load():
+    D = pd.read_csv(TAB / "dam_daily_era5.csv", parse_dates=["date"])
+    D = D[D.year <= 2023].copy()
+    for c in ["dam_lat", "dam_lon"]:
+        D[c] = D[c].astype(float)
+    return D
+
+
+def sample_pot(D):
+    keep = []
+    for dam, d in D.groupby("dam"):
+        thr = np.percentile(d.r_loc, PCT)
+        c = d[d.r_loc >= thr].sort_values("r_loc", ascending=False)
+        taken = []
+        for i, r in c.iterrows():
+            if all(abs((r.date - t).days) > GAP for t in taken):
+                taken.append(r.date); keep.append(i)
+    return D.loc[keep].sort_values(["dam", "date"]).reset_index(drop=True)
+
+
+def sample_wet(D):
+    return D[D.r_loc >= WET].reset_index(drop=True)
+
+
+def sample_annmax(D):
+    rows = []
+    for (dam, y), g in D.groupby(["dam", "year"]):
+        r = g.loc[g.r_loc.idxmax()].copy()
+        r["gauge"] = g.gauge.max()
+        rows.append(r)
+    A = pd.DataFrame(rows).reset_index(drop=True)
+    for c in FEATS + ["gauge"]:
+        A[c] = A[c].astype(float)
+    A["year"] = A.year.astype(int)
+    A["date"] = pd.to_datetime(A.date)
+    return A
+
+
+# ---------------------------------------------------------------- predictive CDFs on GRID
+def cdf_lognormal1p(mu, s):
+    return norm.cdf((np.log1p(GRID)[None, :] - mu[:, None]) / s)
+
+
+def cdf_censnorm(mu, sig):
+    F = norm.cdf((GRID[None, :] - mu[:, None]) / sig[:, None])
+    return F  # F(0) = mass at zero
+
+
+def cdf_from_quantiles(Q, tau, tail="exp"):
+    F = np.empty((len(Q), len(GRID)))
+    k = max(1, int(round(0.1 * len(tau))))
+    for i, q in enumerate(Q):
+        q = np.maximum.accumulate(np.maximum(q, 0.0)) + np.arange(len(q)) * 1e-9
+        f = np.interp(GRID, q, tau)
+        lo = GRID < q[0]
+        f[lo] = tau[0] * (GRID[lo] / q[0] if q[0] > 0 else 1.0)
+        hi = GRID > q[-1]
+        if tail == "exp":
+            beta = max((q[-1] - q[-1 - k]) / np.log((1 - tau[-1 - k]) / (1 - tau[-1])), 0.5)
+            f[hi] = 1 - (1 - tau[-1]) * np.exp(-(GRID[hi] - q[-1]) / beta)
+        else:  # linear to 1 at q_top + 2 * (q_top - q_lastdecile)
+            cap = q[-1] + 2 * max(q[-1] - q[-1 - k], 1.0)
+            f[hi] = np.minimum(1.0, tau[-1] + (1 - tau[-1]) * (GRID[hi] - q[-1]) / (cap - q[-1]))
+        F[i] = f
+    return F
+
+
+def cdf_weighted_ecdf(W, y_tr):
+    order = np.argsort(y_tr)
+    ys, Ws = y_tr[order], W[:, order]
+    cw = np.cumsum(Ws, axis=1)
+    idx = np.searchsorted(ys, GRID, side="right")
+    F = np.zeros((len(W), len(GRID)))
+    m = idx > 0
+    F[:, m] = cw[:, idx[m] - 1]
+    return np.clip(F, 0, 1)
+
+
+def crps_grid(F, y):
+    H = GRID[None, :] >= y[:, None]
+    return ((F - H) ** 2).sum(1) * DZ
+
+
+def twcrps_grid(F, y):
+    m = GRID >= HEAVY
+    H = GRID[None, m] >= y[:, None]
+    return ((F[:, m] - H) ** 2).sum(1) * DZ
+
+
+# ---------------------------------------------------------------- methods
+def crps_cn0(y, mu, sig):
+    """Closed-form CRPS of a normal left-censored at 0 (point mass at 0), y >= 0, in mm."""
+    z, l = (y - mu) / sig, -mu / sig
+    base = z * (2 * norm.cdf(z) - 1) + 2 * norm.pdf(z) - 1 / np.sqrt(np.pi)
+    low = l * norm.cdf(l) ** 2 + 2 * norm.pdf(l) * norm.cdf(l) - norm.cdf(np.sqrt(2) * l) / np.sqrt(np.pi)
+    return sig * (base - low)
+
+
+def fit_emos(Ztr, y):
+    k = Ztr.shape[1]
+    zr = Ztr[:, 0]
+
+    def unpack(p):
+        return p[0] + Ztr @ p[1:k + 1], np.exp(p[k + 1] + p[k + 2] * zr)
+
+    def loss(p):
+        mu, sig = unpack(p)
+        return crps_cn0(y, mu, sig).mean() + RIDGE * np.sum(p[1:k + 1] ** 2)
+    p0 = np.r_[y.mean(), np.zeros(k), np.log(y.std() + 1e-3), 0.0]
+    return minimize(loss, p0, method="L-BFGS-B", options={"maxiter": 3000}).x
+
+
+def fit_predict(tr, te, tau, use_qrf):
+    out = {}
+    y = tr.gauge.values
+    ly = np.log1p(y)
+    # climatology (empirical CDF of the training gauges)
+    W = np.full((len(te), len(y)), 1.0 / len(y))
+    out["clim"] = cdf_weighted_ecdf(W[:1], y).repeat(len(te), axis=0)
+    # one gauge factor
+    f = y.sum() / max(tr.r_loc.sum(), 1e-6)
+    s = np.std(ly - np.log1p(f * tr.r_loc.values), ddof=1)
+    out["factor"] = cdf_lognormal1p(np.log1p(f * te.r_loc.values), s)
+    # quantile mapping, spread calibrated by minimum CRPS on the training data
+    e_s, g_s = np.sort(tr.r_loc.values), np.sort(y)
+
+    def qmap(x):
+        p = np.clip((np.searchsorted(e_s, x, side="right") - 0.5) / len(e_s), 0.5 / len(e_s), 1 - 0.5 / len(e_s))
+        return np.quantile(g_s, p)
+    mtr = np.log1p(qmap(tr.r_loc.values))
+    sub = np.random.default_rng(SEED).choice(len(y), min(len(y), 1500), replace=False)
+    res = minimize_scalar(lambda ls: crps_grid(cdf_lognormal1p(mtr[sub], np.exp(ls)), y[sub]).mean(),
+                          bounds=(np.log(0.02), np.log(3.0)), method="bounded")
+    out["qm"] = cdf_lognormal1p(np.log1p(qmap(te.r_loc.values)), np.exp(res.x))
+    # censored EMOS with all predictors
+    Xtr, Xte = tr[FEATS].values.astype(float), te[FEATS].values.astype(float)
+    Xtr[:, :8], Xte[:, :8] = np.log1p(Xtr[:, :8]), np.log1p(Xte[:, :8])
+    m, sd = Xtr.mean(0), Xtr.std(0)
+    sd[sd == 0] = 1
+    Ztr, Zte = (Xtr - m) / sd, (Xte - m) / sd
+    p = fit_emos(Ztr, y)
+    k = Ztr.shape[1]
+    out["emos"] = cdf_censnorm(p[0] + Zte @ p[1:k + 1], np.exp(p[k + 1] + p[k + 2] * Zte[:, 0]))
+    # quantile gradient boosting
+    Q = np.column_stack([HistGradientBoostingRegressor(loss="quantile", quantile=t, random_state=SEED, **HGB)
+                         .fit(tr[FEATS], y).predict(te[FEATS]) for t in tau])
+    Q = np.sort(Q, axis=1)
+    out["qgbm"] = cdf_from_quantiles(Q, tau, "exp")
+    out["qgbm_lineartail"] = cdf_from_quantiles(Q, tau, "linear")
+    # quantile regression forest
+    if use_qrf:
+        rf = RandomForestRegressor(random_state=SEED, n_jobs=1, **QRF).fit(tr[FEATS], y)
+        Ltr, Lte = rf.apply(tr[FEATS]), rf.apply(te[FEATS])
+        Wq = np.zeros((len(te), len(y)))
+        for t in range(Ltr.shape[1]):
+            same = Lte[:, t][:, None] == Ltr[:, t][None, :]
+            Wq += same / same.sum(1, keepdims=True)
+        out["qrf"] = cdf_weighted_ecdf(Wq / Ltr.shape[1], y)
+    return out
+
+
+def _fold(args):
+    E, d, yr, tau, use_qrf, keep_cdf = args
+    tr = ((E.dam != d) & (E.year != yr)).values
+    te = ((E.dam == d) & (E.year == yr)).values
+    if te.sum() == 0:
+        return te, None
+    res = fit_predict(E[tr], E[te], tau, use_qrf)
+    y = E.gauge.values[te]
+    scores = {k: (crps_grid(F, y), twcrps_grid(F, y)) for k, F in res.items()}
+    # PIT (randomised at the zero mass) and, for annual maxima, CDF values at fixed levels
+    rng = np.random.default_rng(SEED)
+    pit = {}
+    for k, F in res.items():
+        Fy = np.array([np.interp(v, GRID, F[i]) for i, v in enumerate(y)])
+        F0 = F[:, 0]
+        pit[k] = np.where(y <= 0, rng.uniform(0, 1, len(y)) * F0, Fy)
+    keepF = {k: F for k, F in res.items()} if keep_cdf else None
+    return te, (scores, pit, keepF)
+
+
+def run_sample(E, tau, use_qrf, keep_cdf=False):
+    jobs = [(E, d, yr, tau, use_qrf, keep_cdf) for d in E.dam.unique() for yr in sorted(E.year.unique())]
+    n = len(E)
+    crps, tw, pit, cdf = {}, {}, {}, {}
+    with ProcessPoolExecutor(max_workers=int(os.environ.get("WORKERS", "2"))) as ex:
+        for te, res in ex.map(_fold, jobs):
+            if res is None:
+                continue
+            sc, pt, kf = res
+            for k, (c, t) in sc.items():
+                crps.setdefault(k, np.full(n, np.nan))[te] = c
+                tw.setdefault(k, np.full(n, np.nan))[te] = t
+                pit.setdefault(k, np.full(n, np.nan))[te] = pt[k]
+                if kf is not None:
+                    cdf.setdefault(k, np.zeros((n, len(GRID))))[te] = kf[k]
+    return crps, tw, pit, cdf
+
+
+# ---------------------------------------------------------------- uncertainty
+def two_way_boot(E, a, b, B=2000):
+    dams, years = np.array(sorted(E.dam.unique())), np.array(sorted(E.year.unique()))
+    di = {d: i for i, d in enumerate(dams)}; yi = {y: i for i, y in enumerate(years)}
+    Sa, Sb = np.zeros((len(dams), len(years))), np.zeros((len(dams), len(years)))
+    np.add.at(Sa, (E.dam.map(di).values, E.year.map(yi).values), a)
+    np.add.at(Sb, (E.dam.map(di).values, E.year.map(yi).values), b)
+    rng = np.random.default_rng(SEED)
+    out = []
+    for _ in range(B):
+        wd = np.bincount(rng.integers(0, len(dams), len(dams)), minlength=len(dams))
+        wy = np.bincount(rng.integers(0, len(years), len(years)), minlength=len(years))
+        out.append(1 - (wd @ Sa @ wy) / (wd @ Sb @ wy))
+    return [round(float(np.percentile(out, 5)), 3), round(float(np.percentile(out, 95)), 3)]
+
+
+def dm_test(E, a, b, lag=3):
+    d = pd.Series(b - a).groupby(E.date.values).mean().sort_index().values  # positive = a better
+    n = len(d); dc = d - d.mean()
+    v = dc @ dc / n
+    for L in range(1, lag + 1):
+        v += 2 * (1 - L / (lag + 1)) * (dc[L:] @ dc[:-L]) / n
+    z = d.mean() / np.sqrt(v / n)
+    return round(float(z), 2), round(float(2 * (1 - norm.cdf(abs(z)))), 4)
+
+
+def summarise(E, crps, tw, pit, methods):
+    ref_c, ref_t = crps["clim"], tw["clim"]
+    neff = E.date.nunique()
+    lo_b, hi_b = binom.ppf(0.05, neff, TAU_FULL) / neff, binom.ppf(0.95, neff, TAU_FULL) / neff
+    out = {"n": int(len(E)), "n_effective_dates": int(neff), "heavy_gauge_days": int((E.gauge >= HEAVY).sum()), "methods": {}}
+    per = {}
+    for k in methods:
+        c, t = crps[k], tw[k]
+        rel = np.array([(pit[k] <= u).mean() for u in TAU_FULL])
+        r = {"crps_mm": round(float(c.mean()), 3), "twcrps_40": round(float(t.mean()), 4),
+             "reliability_mad": round(float(abs(rel - TAU_FULL).mean()), 3),
+             "levels_outside_band_neff": int(((rel < lo_b) | (rel > hi_b)).sum())}
+        if k != "clim":
+            r["crpss"] = round(float(1 - c.mean() / ref_c.mean()), 3)
+            r["crpss_ci90_dam_year"] = two_way_boot(E, c, ref_c)
+            r["crpss_dm_z_p"] = dm_test(E, c, ref_c)
+            r["twcrpss"] = round(float(1 - t.mean() / ref_t.mean()), 3)
+            r["twcrpss_ci90_dam_year"] = two_way_boot(E, t, ref_t)
+            r["twcrpss_dm_z_p"] = dm_test(E, t, ref_t)
+            pdam = 1 - pd.Series(c).groupby(E.dam.values).mean() / pd.Series(ref_c).groupby(E.dam.values).mean()
+            per[k] = pdam.round(3)
+            npos = int((pdam > 0).sum())
+            r["dams_positive"] = npos
+            r["sign_test_p"] = round(float(binom.sf(npos - 1, len(pdam), 0.5)), 4)
+        out["methods"][k] = r
+    if "qgbm_lineartail" in tw:
+        out["tail_sensitivity_qgbm_twcrpss"] = {"exponential": out["methods"]["qgbm"]["twcrpss"],
+                                                "linear_to_cap": round(float(1 - tw["qgbm_lineartail"].mean() / ref_t.mean()), 3)}
+    return out, pd.DataFrame(per)
+
+
+def return_levels(E, cdf, methods):
+    res = {}
+    for k in methods:
+        errs = []
+        for d, g in E.groupby("dam"):
+            idx = g.index.values
+            Fm = cdf[k][idx].mean(0)
+            for p, T in [(0.5, 2), (0.8, 5), (0.9, 10)]:
+                qm = float(np.interp(p, Fm, GRID))
+                qo = float(np.quantile(g.gauge.values, p))
+                errs.append(dict(dam=d, T=T, model=qm, obs=qo, rel_err=(qm - qo) / qo))
+        e = pd.DataFrame(errs)
+        res[k] = {"mean_abs_rel_error": round(float(e.rel_err.abs().mean()), 3),
+                  "mean_rel_error": round(float(e.rel_err.mean()), 3),
+                  "by_T": {int(T): round(float(gg.rel_err.abs().mean()), 3) for T, gg in e.groupby("T")}}
+    return res
+
+
+def misses(D, P, W):
+    h = D[D.gauge >= HEAVY]
+    key = lambda df: set(zip(df.dam, df.date))
+    kp, kw = key(P), key(W)
+    hk = list(zip(h.dam, h.date))
+    return {"gauge_days_ge_40mm": int(len(h)),
+            "share_in_pot_sample": round(float(np.mean([x in kp for x in hk])), 3),
+            "share_in_wet_sample": round(float(np.mean([x in kw for x in hk])), 3),
+            "era5_below_10mm_share": round(float((h.r_loc < 10).mean()), 3),
+            "era5_median_mm_on_those_days": round(float(h.r_loc.median()), 1)}
+
+
+def main():
+    samples = os.environ.get("SAMPLES", "pot,annmax,wet").split(",")
+    D = load()
+    P, A, W = sample_pot(D), sample_annmax(D), sample_wet(D)
+    out = {"validation": "leave-one-dam-and-year-out", "hyperparameters": {"qgbm": HGB, "qrf": QRF, "emos_ridge": RIDGE},
+           "misses": misses(D, P, W), "samples": {}}
+    per_all = []
+    figdata = {}
+    for name in samples:
+        E = {"pot": P, "annmax": A, "wet": W}[name]
+        tau = TAU_Q
+        use_qrf = name != "wet"
+        methods = [m for m in METHODS_ALL if use_qrf or m != "qrf"]
+        crps, tw, pit, cdf = run_sample(E, tau, use_qrf, keep_cdf=(name == "annmax"))
+        summ, per = summarise(E, crps, tw, pit, methods)
+        if name == "annmax":
+            summ["return_levels_heldout_dam"] = return_levels(E, cdf, methods)
+        out["samples"][name] = summ
+        per.insert(0, "sample", name); per_all.append(per)
+        figdata[name] = (E, pit, summ)
+        print(name, json.dumps(summ["methods"], indent=1)[:2000], flush=True)
+    pd.concat(per_all).to_csv(TAB / "ml_benchmark_per_dam.csv")
+    (TAB / "ml_benchmark.json").write_text(json.dumps(out, indent=2, ensure_ascii=False), encoding="utf-8")
+    plot(figdata)
+
+
+STYLE = {"factor": ("v", "#9a9a9a"), "qm": ("^", "#2a9d8f"), "emos": ("o", "#14213d"),
+         "qgbm": ("D", "#b8610e"), "qrf": ("s", "#7b4fa0"), "clim": ("x", "#6b6b6b")}
+
+
+def plot(figdata):
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    plt.rcParams.update({"font.size": 9, "axes.spines.top": False, "axes.spines.right": False})
+    names = [n for n in ["pot", "wet", "annmax"] if n in figdata]
+    label = {"pot": "heavy-rain days", "wet": "ERA5-wet days", "annmax": "annual maxima"}
+    fig, axs = plt.subplots(1, 2, figsize=(7.2, 3.8), gridspec_kw={"width_ratios": [1.3, 1], "wspace": 0.4})
+    ax = axs[0]
+    meths = ["factor", "qm", "emos", "qgbm", "qrf"]
+    for j, n in enumerate(names):
+        summ = figdata[n][2]["methods"]
+        for i, k in enumerate(meths):
+            if k not in summ:
+                continue
+            m, c = STYLE[k]
+            y0 = j + (i - 2) * 0.14
+            s, (lo, hi) = summ[k]["crpss"], summ[k]["crpss_ci90_dam_year"]
+            ax.errorbar(s, y0, xerr=[[s - lo], [hi - s]], fmt=m, color=c, ms=4, lw=1, capsize=0,
+                        label=NAMES[k] if j == 0 else None)
+    ax.axvline(0, color="#999", lw=0.8)
+    ax.set_yticks(range(len(names)), [f"{label[n]}\n(n = {figdata[n][2]['n']})" for n in names])
+    ax.set_xlabel("CRPS skill vs climatology, 90 % interval\n(higher = better \u2192)")
+    ax.set_title("a  Leakage-proof skill (dam \u00d7 year)", loc="left", fontsize=9)
+    ax.legend(loc="upper left", bbox_to_anchor=(-0.05, -0.25), ncol=2, frameon=False, fontsize=7)
+    bx = axs[1]
+    E, pit, summ = figdata["pot"] if "pot" in figdata else figdata[names[0]]
+    neff = summ["n_effective_dates"]
+    bx.fill_between(TAU_FULL, binom.ppf(0.05, neff, TAU_FULL) / neff, binom.ppf(0.95, neff, TAU_FULL) / neff,
+                    color="#e6e6e6", lw=0, label=f"90 % band (n_eff = {neff} dates)")
+    bx.plot([0, 1], [0, 1], color="#999", lw=0.8)
+    for k in ["clim", "factor", "emos", "qgbm", "qrf"]:
+        if k not in pit:
+            continue
+        m, c = STYLE[k]
+        rel = [(pit[k] <= u).mean() for u in TAU_FULL]
+        bx.plot(TAU_FULL, rel, color=c, lw=1.1, marker=m, ms=2.5, markevery=10,
+                label=f"{NAMES[k].split(' (')[0]} ({summ['methods'][k]['reliability_mad']:.3f})")
+    bx.set_xlim(0, 1); bx.set_ylim(0, 1); bx.set_aspect("equal")
+    bx.set_xlabel("nominal probability"); bx.set_ylabel("fraction of PIT values below")
+    bx.set_title("b  Reliability, heavy-rain days", loc="left", fontsize=9)
+    bx.legend(loc="upper left", bbox_to_anchor=(-0.05, -0.25), frameon=False, fontsize=7,
+              title="mean departure", title_fontsize=7)
+    FIG.mkdir(parents=True, exist_ok=True)
+    fig.savefig(FIG / "ml_benchmark.png", dpi=300, bbox_inches="tight")
+    plt.close(fig)
+
+
+if __name__ == "__main__":
+    main()

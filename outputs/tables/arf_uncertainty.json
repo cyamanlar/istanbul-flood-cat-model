@@ -1,0 +1,90 @@
+{
+  "method": "bootstrap over ERA5 cells (5000 resamples); lower bound on uncertainty",
+  "durations": {
+    "1h": {
+      "cells": 31,
+      "arf_mean": 0.582,
+      "arf_ci90": [
+        0.545,
+        0.619
+      ],
+      "scale_factor": 1.719,
+      "scale_factor_ci90": [
+        1.616,
+        1.836
+      ],
+      "cell_range": [
+        0.376,
+        0.825
+      ]
+    },
+    "3h": {
+      "cells": 32,
+      "arf_mean": 0.744,
+      "arf_ci90": [
+        0.706,
+        0.781
+      ],
+      "scale_factor": 1.344,
+      "scale_factor_ci90": [
+        1.281,
+        1.417
+      ],
+      "cell_range": [
+        0.503,
+        0.961
+      ]
+    },
+    "6h": {
+      "cells": 32,
+      "arf_mean": 0.826,
+      "arf_ci90": [
+        0.79,
+        0.861
+      ],
+      "scale_factor": 1.21,
+      "scale_factor_ci90": [
+        1.162,
+        1.266
+      ],
+      "cell_range": [
+        0.556,
+        0.978
+      ]
+    },
+    "12h": {
+      "cells": 32,
+      "arf_mean": 0.877,
+      "arf_ci90": [
+        0.855,
+        0.898
+      ],
+      "scale_factor": 1.141,
+      "scale_factor_ci90": [
+        1.114,
+        1.169
+      ],
+      "cell_range": [
+        0.728,
+        0.995
+      ]
+    },
+    "24h": {
+      "cells": 32,
+      "arf_mean": 0.906,
+      "arf_ci90": [
+        0.882,
+        0.931
+      ],
+      "scale_factor": 1.103,
+      "scale_factor_ci90": [
+        1.075,
+        1.134
+      ],
+      "cell_range": [
+        0.719,
+        0.999
+      ]
+    }
+  }
+}

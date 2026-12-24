@@ -1,0 +1,498 @@
+{
+  "validation": "leave-one-dam-and-year-out",
+  "hyperparameters": {
+    "qgbm": {
+      "max_iter": 200,
+      "learning_rate": 0.05,
+      "max_leaf_nodes": 15,
+      "min_samples_leaf": 20,
+      "l2_regularization": 1.0
+    },
+    "qrf": {
+      "n_estimators": 300,
+      "min_samples_leaf": 10,
+      "max_features": 0.5
+    },
+    "emos_ridge": 0.01
+  },
+  "misses": {
+    "gauge_days_ge_40mm": 132,
+    "share_in_pot_sample": 0.583,
+    "share_in_wet_sample": 1.0,
+    "era5_below_10mm_share": 0.273,
+    "era5_median_mm_on_those_days": 20.9
+  },
+  "samples": {
+    "pot": {
+      "n": 594,
+      "n_effective_dates": 151,
+      "heavy_gauge_days": 76,
+      "methods": {
+        "clim": {
+          "crps_mm": 9.195,
+          "twcrps_40": 2.4341,
+          "reliability_mad": 0.003,
+          "levels_outside_band_neff": 0
+        },
+        "factor": {
+          "crps_mm": 9.07,
+          "twcrps_40": 2.802,
+          "reliability_mad": 0.06,
+          "levels_outside_band_neff": 50,
+          "crpss": 0.014,
+          "crpss_ci90_dam_year": [
+            -0.114,
+            0.121
+          ],
+          "crpss_dm_z_p": [
+            0.05,
+            0.9581
+          ],
+          "twcrpss": -0.151,
+          "twcrpss_ci90_dam_year": [
+            -0.629,
+            0.07
+          ],
+          "twcrpss_dm_z_p": [
+            -1.83,
+            0.067
+          ],
+          "dams_positive": 3,
+          "sign_test_p": 0.7734
+        },
+        "qm": {
+          "crps_mm": 10.275,
+          "twcrps_40": 3.1232,
+          "reliability_mad": 0.047,
+          "levels_outside_band_neff": 40,
+          "crpss": -0.117,
+          "crpss_ci90_dam_year": [
+            -0.331,
+            0.061
+          ],
+          "crpss_dm_z_p": [
+            -1.88,
+            0.0598
+          ],
+          "twcrpss": -0.283,
+          "twcrpss_ci90_dam_year": [
+            -0.974,
+            0.061
+          ],
+          "twcrpss_dm_z_p": [
+            -1.71,
+            0.0868
+          ],
+          "dams_positive": 2,
+          "sign_test_p": 0.9375
+        },
+        "emos": {
+          "crps_mm": 8.044,
+          "twcrps_40": 2.2387,
+          "reliability_mad": 0.02,
+          "levels_outside_band_neff": 9,
+          "crpss": 0.125,
+          "crpss_ci90_dam_year": [
+            0.057,
+            0.191
+          ],
+          "crpss_dm_z_p": [
+            3.67,
+            0.0002
+          ],
+          "twcrpss": 0.08,
+          "twcrpss_ci90_dam_year": [
+            0.009,
+            0.163
+          ],
+          "twcrpss_dm_z_p": [
+            1.98,
+            0.0481
+          ],
+          "dams_positive": 7,
+          "sign_test_p": 0.0078
+        },
+        "qgbm": {
+          "crps_mm": 8.421,
+          "twcrps_40": 2.3622,
+          "reliability_mad": 0.066,
+          "levels_outside_band_neff": 65,
+          "crpss": 0.084,
+          "crpss_ci90_dam_year": [
+            -0.01,
+            0.169
+          ],
+          "crpss_dm_z_p": [
+            1.92,
+            0.0544
+          ],
+          "twcrpss": 0.03,
+          "twcrpss_ci90_dam_year": [
+            -0.027,
+            0.091
+          ],
+          "twcrpss_dm_z_p": [
+            0.71,
+            0.4757
+          ],
+          "dams_positive": 7,
+          "sign_test_p": 0.0078
+        },
+        "qrf": {
+          "crps_mm": 8.295,
+          "twcrps_40": 2.3205,
+          "reliability_mad": 0.006,
+          "levels_outside_band_neff": 0,
+          "crpss": 0.098,
+          "crpss_ci90_dam_year": [
+            0.025,
+            0.167
+          ],
+          "crpss_dm_z_p": [
+            2.77,
+            0.0056
+          ],
+          "twcrpss": 0.047,
+          "twcrpss_ci90_dam_year": [
+            -0.038,
+            0.109
+          ],
+          "twcrpss_dm_z_p": [
+            0.77,
+            0.4422
+          ],
+          "dams_positive": 7,
+          "sign_test_p": 0.0078
+        }
+      },
+      "tail_sensitivity_qgbm_twcrpss": {
+        "exponential": 0.03,
+        "linear_to_cap": 0.03
+      }
+    },
+    "annmax": {
+      "n": 91,
+      "n_effective_dates": 32,
+      "heavy_gauge_days": 60,
+      "methods": {
+        "clim": {
+          "crps_mm": 16.166,
+          "twcrps_40": 14.1486,
+          "reliability_mad": 0.012,
+          "levels_outside_band_neff": 0
+        },
+        "factor": {
+          "crps_mm": 19.26,
+          "twcrps_40": 17.0135,
+          "reliability_mad": 0.025,
+          "levels_outside_band_neff": 0,
+          "crpss": -0.191,
+          "crpss_ci90_dam_year": [
+            -0.575,
+            0.092
+          ],
+          "crpss_dm_z_p": [
+            -1.51,
+            0.1319
+          ],
+          "twcrpss": -0.202,
+          "twcrpss_ci90_dam_year": [
+            -0.661,
+            0.115
+          ],
+          "twcrpss_dm_z_p": [
+            -1.21,
+            0.2265
+          ],
+          "dams_positive": 1,
+          "sign_test_p": 0.9922
+        },
+        "qm": {
+          "crps_mm": 20.705,
+          "twcrps_40": 17.8909,
+          "reliability_mad": 0.041,
+          "levels_outside_band_neff": 0,
+          "crpss": -0.281,
+          "crpss_ci90_dam_year": [
+            -0.673,
+            0.037
+          ],
+          "crpss_dm_z_p": [
+            -2.35,
+            0.019
+          ],
+          "twcrpss": -0.265,
+          "twcrpss_ci90_dam_year": [
+            -0.736,
+            0.089
+          ],
+          "twcrpss_dm_z_p": [
+            -1.51,
+            0.1302
+          ],
+          "dams_positive": 1,
+          "sign_test_p": 0.9922
+        },
+        "emos": {
+          "crps_mm": 17.342,
+          "twcrps_40": 15.2069,
+          "reliability_mad": 0.055,
+          "levels_outside_band_neff": 11,
+          "crpss": -0.073,
+          "crpss_ci90_dam_year": [
+            -0.177,
+            0.048
+          ],
+          "crpss_dm_z_p": [
+            -0.69,
+            0.4927
+          ],
+          "twcrpss": -0.075,
+          "twcrpss_ci90_dam_year": [
+            -0.183,
+            0.051
+          ],
+          "twcrpss_dm_z_p": [
+            -0.59,
+            0.5546
+          ],
+          "dams_positive": 1,
+          "sign_test_p": 0.9922
+        },
+        "qgbm": {
+          "crps_mm": 17.811,
+          "twcrps_40": 15.639,
+          "reliability_mad": 0.059,
+          "levels_outside_band_neff": 23,
+          "crpss": -0.102,
+          "crpss_ci90_dam_year": [
+            -0.217,
+            0.027
+          ],
+          "crpss_dm_z_p": [
+            -1.1,
+            0.2723
+          ],
+          "twcrpss": -0.105,
+          "twcrpss_ci90_dam_year": [
+            -0.231,
+            0.043
+          ],
+          "twcrpss_dm_z_p": [
+            -0.96,
+            0.3371
+          ],
+          "dams_positive": 0,
+          "sign_test_p": 1.0
+        },
+        "qrf": {
+          "crps_mm": 16.965,
+          "twcrps_40": 14.8813,
+          "reliability_mad": 0.02,
+          "levels_outside_band_neff": 1,
+          "crpss": -0.049,
+          "crpss_ci90_dam_year": [
+            -0.122,
+            0.024
+          ],
+          "crpss_dm_z_p": [
+            -1.04,
+            0.2992
+          ],
+          "twcrpss": -0.052,
+          "twcrpss_ci90_dam_year": [
+            -0.133,
+            0.03
+          ],
+          "twcrpss_dm_z_p": [
+            -0.98,
+            0.327
+          ],
+          "dams_positive": 0,
+          "sign_test_p": 1.0
+        }
+      },
+      "tail_sensitivity_qgbm_twcrpss": {
+        "exponential": -0.105,
+        "linear_to_cap": -0.105
+      },
+      "return_levels_heldout_dam": {
+        "clim": {
+          "mean_abs_rel_error": 0.124,
+          "mean_rel_error": 0.024,
+          "by_T": {
+            "2": 0.165,
+            "5": 0.09,
+            "10": 0.117
+          }
+        },
+        "factor": {
+          "mean_abs_rel_error": 0.266,
+          "mean_rel_error": 0.233,
+          "by_T": {
+            "2": 0.218,
+            "5": 0.189,
+            "10": 0.392
+          }
+        },
+        "qm": {
+          "mean_abs_rel_error": 0.271,
+          "mean_rel_error": 0.232,
+          "by_T": {
+            "2": 0.199,
+            "5": 0.198,
+            "10": 0.416
+          }
+        },
+        "emos": {
+          "mean_abs_rel_error": 0.12,
+          "mean_rel_error": 0.016,
+          "by_T": {
+            "2": 0.167,
+            "5": 0.085,
+            "10": 0.109
+          }
+        },
+        "qgbm": {
+          "mean_abs_rel_error": 0.124,
+          "mean_rel_error": -0.026,
+          "by_T": {
+            "2": 0.174,
+            "5": 0.085,
+            "10": 0.113
+          }
+        },
+        "qrf": {
+          "mean_abs_rel_error": 0.125,
+          "mean_rel_error": 0.023,
+          "by_T": {
+            "2": 0.163,
+            "5": 0.096,
+            "10": 0.117
+          }
+        }
+      }
+    },
+    "wet": {
+      "n": 12588,
+      "n_effective_dates": 2320,
+      "heavy_gauge_days": 132,
+      "methods": {
+        "clim": {
+          "crps_mm": 3.67,
+          "twcrps_40": 0.2133,
+          "reliability_mad": 0.004,
+          "levels_outside_band_neff": 12
+        },
+        "factor": {
+          "crps_mm": 2.884,
+          "twcrps_40": 0.2434,
+          "reliability_mad": 0.14,
+          "levels_outside_band_neff": 97,
+          "crpss": 0.214,
+          "crpss_ci90_dam_year": [
+            0.165,
+            0.259
+          ],
+          "crpss_dm_z_p": [
+            11.82,
+            0.0
+          ],
+          "twcrpss": -0.141,
+          "twcrpss_ci90_dam_year": [
+            -0.463,
+            0.025
+          ],
+          "twcrpss_dm_z_p": [
+            -1.65,
+            0.0991
+          ],
+          "dams_positive": 7,
+          "sign_test_p": 0.0078
+        },
+        "qm": {
+          "crps_mm": 3.001,
+          "twcrps_40": 0.313,
+          "reliability_mad": 0.078,
+          "levels_outside_band_neff": 92,
+          "crpss": 0.182,
+          "crpss_ci90_dam_year": [
+            0.122,
+            0.239
+          ],
+          "crpss_dm_z_p": [
+            10.64,
+            0.0
+          ],
+          "twcrpss": -0.467,
+          "twcrpss_ci90_dam_year": [
+            -1.115,
+            -0.143
+          ],
+          "twcrpss_dm_z_p": [
+            -3.1,
+            0.002
+          ],
+          "dams_positive": 7,
+          "sign_test_p": 0.0078
+        },
+        "emos": {
+          "crps_mm": 2.75,
+          "twcrps_40": 0.2031,
+          "reliability_mad": 0.026,
+          "levels_outside_band_neff": 67,
+          "crpss": 0.25,
+          "crpss_ci90_dam_year": [
+            0.226,
+            0.274
+          ],
+          "crpss_dm_z_p": [
+            22.63,
+            0.0
+          ],
+          "twcrpss": 0.048,
+          "twcrpss_ci90_dam_year": [
+            0.017,
+            0.087
+          ],
+          "twcrpss_dm_z_p": [
+            2.49,
+            0.0129
+          ],
+          "dams_positive": 7,
+          "sign_test_p": 0.0078
+        },
+        "qgbm": {
+          "crps_mm": 2.734,
+          "twcrps_40": 0.2041,
+          "reliability_mad": 0.074,
+          "levels_outside_band_neff": 81,
+          "crpss": 0.255,
+          "crpss_ci90_dam_year": [
+            0.229,
+            0.281
+          ],
+          "crpss_dm_z_p": [
+            18.58,
+            0.0
+          ],
+          "twcrpss": 0.043,
+          "twcrpss_ci90_dam_year": [
+            0.006,
+            0.08
+          ],
+          "twcrpss_dm_z_p": [
+            2.06,
+            0.0391
+          ],
+          "dams_positive": 7,
+          "sign_test_p": 0.0078
+        }
+      },
+      "tail_sensitivity_qgbm_twcrpss": {
+        "exponential": 0.043,
+        "linear_to_cap": 0.044
+      }
+    }
+  }
+}
