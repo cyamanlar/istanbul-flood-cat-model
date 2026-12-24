@@ -2,6 +2,22 @@
 
 Dates are when the change was made. Each entry says what changed, why and with which evidence.
 
+## v0.10.0 – in progress (work from 24 December 2026) – benchmarks for the rainfall correction
+
+Suggested by the benchmark scorecard (mentor check, 20 December 2026): compare the ML corrections with the
+standard quantile-mapping baseline and show their calibration. README and paper (Section 5.6 paragraph,
+Figure 8b, reference) updated on the same day.
+
+* `scripts/ml_distributional.py`: new method `eqm`, empirical quantile mapping of ERA5 to the training gauges with a
+  log-normal spread (the single-period form of QDM, Cannon et al. 2015), in the same leave-one-dam-out test.
+  CRPS 18.4 mm, skill −0.04 against one gauge factor (90 % interval −0.09 to −0.003). Against this baseline
+  EMOS gains +0.17 (−0.01 to +0.34) and quantile GBM +0.16 (−0.00 to +0.33). Earlier methods unchanged.
+* Reliability: quantile reliability (fraction of held-out values below each predicted quantile), its mean
+  departure from the diagonal (0.013 climatology, 0.024 factor, 0.033 quantile mapping, 0.035 EMOS, 0.036
+  quantile GBM) and the number of levels outside the 90 % binomial band (quantile GBM 8 of 39, others 0–2).
+* `outputs/figures/ml_distributional.png` is now drawn by the script (it was not reproducible from a script
+  before): (a) skill at each held-out dam, (b) reliability diagram.
+
 ## v0.9.0 – 20 December 2026 (work from 14 December) – stochastic storm transposition (SST)
 
 Suggested in review: treat the storm location as a random variable and let surface heterogeneity, not the

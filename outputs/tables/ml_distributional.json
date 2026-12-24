@@ -8,6 +8,8 @@
       "coverage_90": 0.879,
       "width_90_mm": 82.5,
       "median_mae_mm": 22.46,
+      "reliability_mad": 0.013,
+      "levels_outside_90band": 0,
       "crpss_vs_factor": 0.102,
       "crpss_ci90": [
         -0.11,
@@ -18,13 +20,30 @@
       "crps_mm": 17.67,
       "coverage_90": 0.879,
       "width_90_mm": 106.5,
-      "median_mae_mm": 23.46
+      "median_mae_mm": 23.46,
+      "reliability_mad": 0.024,
+      "levels_outside_90band": 2
+    },
+    "eqm": {
+      "crps_mm": 18.41,
+      "coverage_90": 0.879,
+      "width_90_mm": 113.5,
+      "median_mae_mm": 24.58,
+      "reliability_mad": 0.033,
+      "levels_outside_90band": 1,
+      "crpss_vs_factor": -0.042,
+      "crpss_ci90": [
+        -0.088,
+        -0.003
+      ]
     },
     "emos": {
       "crps_mm": 15.29,
       "coverage_90": 0.857,
       "width_90_mm": 78.9,
       "median_mae_mm": 21.07,
+      "reliability_mad": 0.035,
+      "levels_outside_90band": 1,
       "crpss_vs_factor": 0.134,
       "crpss_ci90": [
         -0.037,
@@ -32,14 +51,32 @@
       ]
     },
     "qgbm": {
-      "crps_mm": 15.44,
+      "crps_mm": 15.45,
       "coverage_90": 0.78,
       "width_90_mm": 67.6,
       "median_mae_mm": 20.78,
+      "reliability_mad": 0.036,
+      "levels_outside_90band": 8,
       "crpss_vs_factor": 0.126,
       "crpss_ci90": [
-        -0.04,
+        -0.041,
         0.303
+      ]
+    }
+  },
+  "skill_vs_qdm_baseline": {
+    "emos": {
+      "crpss_vs_eqm": 0.169,
+      "ci90": [
+        -0.005,
+        0.336
+      ]
+    },
+    "qgbm": {
+      "crpss_vs_eqm": 0.161,
+      "ci90": [
+        -0.0,
+        0.329
       ]
     }
   },
