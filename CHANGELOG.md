@@ -15,6 +15,14 @@ Figure 8b, reference) updated on the same day.
 * Reliability: quantile reliability (fraction of held-out values below each predicted quantile), its mean
   departure from the diagonal (0.013 climatology, 0.024 factor, 0.033 quantile mapping, 0.035 EMOS, 0.036
   quantile GBM) and the number of levels outside the 90 % binomial band (quantile GBM 8 of 39, others 0–2).
+* `scripts/ml_distributional_pot.py` (review item B: 91 annual maxima are too few): the same leave-one-dam-out
+  test on 594 heavy-rain days (ERA5 at the dam's cell >= its 98th percentile, 07-07 local day, declustered by
+  2 days, 2011-2023; selected on the predictor). Quantile GBM with ERA5 neighbourhood, hourly-rate, wet-hour,
+  lag and season features: CRPS skill +0.20 vs one gauge factor (90 % CI 0.17-0.23), positive at all 7 dams;
+  EMOS +0.08 (0.02-0.13); quantile mapping -0.23. Threshold-weighted CRPS for >= 40 mm (Gneiting and Ranjan
+  2011; avoids the forecaster's dilemma, Lerch et al. 2017): quantile GBM +0.25 (0.15-0.37), EMOS +0.20
+  (0.07-0.33), quantile mapping -0.51. New table `outputs/tables/dam_daily_era5.csv` (daily gauge and ERA5
+  features at the dams), figure `outputs/figures/ml_distributional_pot.png`, paper paragraph and two references.
 * Zenodo archiving: release v0.9.1 (tag on 547daa7, the v0.9.0 simulator update) has the DOI
   10.5281/zenodo.25612123; the concept DOI for all versions, 10.5281/zenodo.25612122, is in the README badge and
   in the paper's Appendix A.
