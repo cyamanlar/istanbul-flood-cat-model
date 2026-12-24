@@ -690,7 +690,7 @@ An open catastrophe model built from ERA5, OpenStreetMap and the Copernicus DEM 
 
 ## Appendix A. Code availability and reproducibility
 
-All results can be reproduced from the repository `istanbul-flood-cat-model` (MIT licence) with Python 3.10+ and NumPy, pandas and Matplotlib.
+All results can be reproduced from the repository `istanbul-flood-cat-model` (MIT licence) with Python 3.10+ and NumPy, pandas and Matplotlib. Each release is archived on Zenodo: [doi:10.5281/zenodo.25612122](https://doi.org/10.5281/zenodo.25612122) (all versions); version 0.9.1, the code behind the results in Sections 5.1–5.11 except the v0.10 paragraph in Section 5.6, is [doi:10.5281/zenodo.25612123](https://doi.org/10.5281/zenodo.25612123).
 
 | Step | Command | Output |
 | --- | --- | --- |

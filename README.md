@@ -1,9 +1,13 @@
 # Istanbul Pluvial Flood Catastrophe Model
 ### Hazard → Exposure → Vulnerability → Financial loss | EP curve · AAL · 1-in-200 (Solvency II) · uncertainty
 
+[![DOI](https://zenodo.org/badge/github/1467424534.svg)](https://doi.org/10.5281/zenodo.25612122)
+
 An open, end-to-end **probabilistic catastrophe model for flash/pluvial flood in Istanbul**, built the way insurers and reinsurers structure cat models, validated against the **8–9 September 2009 flash flood**, and reviewed for model risk. It runs on a laptop with NumPy, pandas and Matplotlib, and exports **Oasis LMF** files and a **CLIMADA** bridge.
 
 📄 **Paper:** [`docs/paper.md`](docs/paper.md) · [PDF](docs/paper.pdf). It covers the method, results, uncertainty analysis, a validation scorecard and recommendations.
+
+📦 **Cite the code:** archived on Zenodo, [doi:10.5281/zenodo.25612122](https://doi.org/10.5281/zenodo.25612122) (all versions; v0.9.1: [doi:10.5281/zenodo.25612123](https://doi.org/10.5281/zenodo.25612123)).
 
 ---
 

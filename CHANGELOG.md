@@ -15,6 +15,9 @@ Figure 8b, reference) updated on the same day.
 * Reliability: quantile reliability (fraction of held-out values below each predicted quantile), its mean
   departure from the diagonal (0.013 climatology, 0.024 factor, 0.033 quantile mapping, 0.035 EMOS, 0.036
   quantile GBM) and the number of levels outside the 90 % binomial band (quantile GBM 8 of 39, others 0–2).
+* Zenodo archiving: release v0.9.1 (tag on 547daa7, the v0.9.0 simulator update) has the DOI
+  10.5281/zenodo.25612123; the concept DOI for all versions, 10.5281/zenodo.25612122, is in the README badge and
+  in the paper's Appendix A.
 * `outputs/figures/ml_distributional.png` is now drawn by the script (it was not reproducible from a script
   before): (a) skill at each held-out dam, (b) reliability diagram.
 
