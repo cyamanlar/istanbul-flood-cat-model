@@ -72,7 +72,7 @@ Figure 8b, reference) updated on the same day.
 * `scripts/arf_uncertainty.py`: daily scale factor 1/ARF 1.10 (90 % bootstrap interval over cells 1.08-1.13),
   hourly 1.72 (1.62-1.84); a lower bound on the uncertainty.
 * Paper: CERRA-Land caveat (MESCAN assimilates gauge observations; dam gauges not documented as included).
-* Zenodo archiving: release v0.9.1 (tag on 547daa7, the v0.9.0 simulator update) has the DOI
+* Zenodo archiving: release v0.10.0 has the DOI 10.5281/zenodo.25626359. Release v0.9.1 (tag on 547daa7, the v0.9.0 simulator update) has the DOI
   10.5281/zenodo.25612123; the concept DOI for all versions, 10.5281/zenodo.25612122, is in the README badge and
   in the paper's Appendix A.
 * `outputs/figures/ml_distributional.png` is now drawn by the script (it was not reproducible from a script
