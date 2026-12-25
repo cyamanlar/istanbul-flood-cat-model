@@ -1,0 +1,56 @@
+{
+  "method": "joint bootstrap: years for R, ERA5 cells for the WRF ARF, ARF source WRF/FSR 50:50",
+  "resamples": 10000,
+  "arf_wrf_24h_mean": 0.906,
+  "arf_fsr_24h": 0.908,
+  "sides": {
+    "Asian": {
+      "dam_years": 39,
+      "R": 1.41,
+      "R_ci90": [
+        1.105,
+        1.779
+      ],
+      "scale_factor": 1.102,
+      "scale_factor_ci90": [
+        1.081,
+        1.128
+      ],
+      "E": 1.279,
+      "E_ci90": [
+        1.001,
+        1.615
+      ],
+      "scale_share_of_log_gap": 0.283,
+      "scale_share_ci90": [
+        0.161,
+        0.773
+      ],
+      "resamples_with_R_le_1.05": 225
+    },
+    "European": {
+      "dam_years": 52,
+      "R": 1.691,
+      "R_ci90": [
+        1.421,
+        1.999
+      ],
+      "scale_factor": 1.102,
+      "scale_factor_ci90": [
+        1.08,
+        1.127
+      ],
+      "E": 1.534,
+      "E_ci90": [
+        1.286,
+        1.815
+      ],
+      "scale_share_of_log_gap": 0.185,
+      "scale_share_ci90": [
+        0.132,
+        0.287
+      ],
+      "resamples_with_R_le_1.05": 0
+    }
+  }
+}

@@ -2,6 +2,34 @@
 
 Dates are when the change was made. Each entry says what changed, why and with which evidence.
 
+## v0.10.1 (unreleased) – 25 December 2026 – fourth review: few-cluster inference, selection, scale/error uncertainty, map
+
+A fourth full review of the Paper 1 manuscript asked for tests that respect the seven dam clusters, a check of the
+ERA5-selected heavy-rain sample, the uncertainty of the areal reduction factor in the scale/error split, a study map
+and a WRF methods section. Everything that needs no new data was done; ERA5-ecPoint and MGM hourly data are still
+awaited.
+
+* `scripts/ml_benchmark.py`: writes case-level scores of the heavy-rain sample
+  (`outputs/tables/ml_benchmark_cases_pot.csv`; `CASES_ONLY=1 SAMPLES=pot` writes only this file). Results unchanged.
+* `scripts/wild_cluster_bootstrap.py` (new) → `outputs/tables/wild_cluster_bootstrap.json`: wild cluster bootstrap-t
+  with the null imposed (Cameron et al. 2008), dam clusters with Webb six-point weights (all 6^7 vectors), year
+  clusters with Rademacher weights (all 2^13). Censored-normal EMOS vs climatology: p = 0.005 (dams; Holm 0.038),
+  0.007 (years; Holm 0.059). With dam clusters CSG, QRF and QGBM also beat climatology after Holm (p 0.004–0.007);
+  with year clusters none does after Holm. twCRPS at 40 mm: no method after Holm. The earlier asymptotic p = 0.0001
+  is replaced.
+* `scripts/selection_check.py` (new) → `outputs/tables/selection_check.json`: gauge/ERA5 ratio on days selected on
+  ERA5 (warm half 0.75, JJA 0.55) versus days selected the same way on the gauge (warm half 2.91, JJA 3.69). The
+  low summer ratio of the benchmark sample is a selection effect, not ERA5 overestimating summer rain.
+* `scripts/scale_error_uncertainty.py` (new) → `outputs/tables/scale_error_uncertainty.json`: joint bootstrap of
+  years (R), ERA5 cells (WRF ARF) and the ARF source (WRF or FSR). ERA5 error 1.53 (1.29–1.82) European side,
+  1.28 (1.00–1.62) Asian side; share of the log gap explained by scale 19 % (13–29 %) and 28 % (16–77 %).
+* `scripts/study_area_map.py` (new) → `outputs/figures/study_area_map.png`: dams, the 32 ERA5 cells and the 1 km WRF
+  domain (d03 outline from the namelist).
+* Paper 1 manuscript: title "can and cannot recover"; WRF methods section and configuration table; study map;
+  wild cluster bootstrap p-values; selection effect; ARF uncertainty propagated; CERRA-Land result marked as
+  possibly in-sample; "leakage-proof" replaced by "validation that excludes shared weather"; statement on the use
+  of AI-assisted tools.
+
 ## v0.10.0 – 25 December 2026 (work from 24 December) – benchmarks for the rainfall correction
 
 Suggested by the benchmark scorecard (mentor check, 20 December 2026): compare the ML corrections with the

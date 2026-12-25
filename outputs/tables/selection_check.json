@@ -1,0 +1,86 @@
+{
+  "selected_on_era5": {
+    "all": {
+      "n": 589,
+      "gauge_to_era5": 0.968
+    },
+    "cold_Oct_Mar": {
+      "n": 422,
+      "gauge_to_era5": 1.054,
+      "median_gauge_mm": 21.0,
+      "median_era5_mm": 21.0
+    },
+    "warm_Apr_Sep": {
+      "n": 167,
+      "gauge_to_era5": 0.752,
+      "median_gauge_mm": 14.6,
+      "median_era5_mm": 20.3
+    },
+    "DJF": {
+      "n": 240,
+      "gauge_to_era5": 1.104,
+      "median_gauge_mm": 21.9,
+      "median_era5_mm": 19.5
+    },
+    "JJA": {
+      "n": 56,
+      "gauge_to_era5": 0.55,
+      "median_gauge_mm": 8.8,
+      "median_era5_mm": 21.0
+    },
+    "MAM": {
+      "n": 109,
+      "gauge_to_era5": 0.92,
+      "median_gauge_mm": 17.5,
+      "median_era5_mm": 19.4
+    },
+    "SON": {
+      "n": 184,
+      "gauge_to_era5": 0.978,
+      "median_gauge_mm": 19.5,
+      "median_era5_mm": 24.1
+    }
+  },
+  "selected_on_gauge": {
+    "all": {
+      "n": 579,
+      "gauge_to_era5": 1.979
+    },
+    "cold_Oct_Mar": {
+      "n": 367,
+      "gauge_to_era5": 1.649,
+      "median_gauge_mm": 27.8,
+      "median_era5_mm": 18.1
+    },
+    "warm_Apr_Sep": {
+      "n": 212,
+      "gauge_to_era5": 2.911,
+      "median_gauge_mm": 28.6,
+      "median_era5_mm": 8.9
+    },
+    "DJF": {
+      "n": 209,
+      "gauge_to_era5": 1.619,
+      "median_gauge_mm": 26.6,
+      "median_era5_mm": 17.8
+    },
+    "JJA": {
+      "n": 92,
+      "gauge_to_era5": 3.69,
+      "median_gauge_mm": 30.0,
+      "median_era5_mm": 6.1
+    },
+    "MAM": {
+      "n": 96,
+      "gauge_to_era5": 1.756,
+      "median_gauge_mm": 25.6,
+      "median_era5_mm": 14.5
+    },
+    "SON": {
+      "n": 182,
+      "gauge_to_era5": 2.014,
+      "median_gauge_mm": 33.3,
+      "median_era5_mm": 15.5
+    }
+  }
+}

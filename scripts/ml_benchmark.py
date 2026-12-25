@@ -63,6 +63,7 @@ Input:  outputs/tables/dam_daily_era5.csv (written by scripts/ml_distributional_
 Output: outputs/tables/ml_benchmark.json, outputs/tables/ml_benchmark_per_dam.csv,
         outputs/figures/ml_benchmark.png
 Runtime: about 15-30 min on 2-4 cores (the wet-day sample dominates). SAMPLES=pot,annmax skips it.
+CASES_ONLY=1 SAMPLES=pot writes only outputs/tables/ml_benchmark_cases_pot.csv (case-level scores) and stops.
 """
 import json
 import os
@@ -633,6 +634,15 @@ def main():
         methods = [m for m in METHODS_ALL if use_qrf or m != "qrf"]
         do_aoa = name != "wet" and CV != "dam"
         crps, tw, pit, cdf, tws, (di, di_thr) = run_sample(E, tau, use_qrf, keep_cdf=(name == "annmax"), do_aoa=do_aoa)
+        if name == "pot" and CV != "dam":   # case-level scores for scripts/wild_cluster_bootstrap.py
+            cases = E[["dam", "date", "gauge", "r_loc"]].copy()
+            for k in methods:
+                cases["crps_" + k] = crps[k]
+                cases["tw40_" + k] = tw[k]
+            cases.to_csv(TAB / "ml_benchmark_cases_pot.csv", index=False)
+            if os.environ.get("CASES_ONLY"):
+                print("case-level scores written; CASES_ONLY set, nothing else written", flush=True)
+                return
         summ, per = summarise(E, crps, tw, pit, methods)
         summ["twcrps_threshold_sensitivity"] = threshold_sensitivity(E, tws, methods)
         if do_aoa:
