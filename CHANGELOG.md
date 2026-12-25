@@ -2,7 +2,7 @@
 
 Dates are when the change was made. Each entry says what changed, why and with which evidence.
 
-## v0.10.0 – in progress (work from 24 December 2026) – benchmarks for the rainfall correction
+## v0.10.0 – 25 December 2026 (work from 24 December) – benchmarks for the rainfall correction
 
 Suggested by the benchmark scorecard (mentor check, 20 December 2026): compare the ML corrections with the
 standard quantile-mapping baseline and show their calibration. README and paper (Section 5.6 paragraph,
