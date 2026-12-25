@@ -41,6 +41,18 @@ Figure 8b, reference) updated on the same day.
   -0.117. ERA5-wet days (12,588): twCRPS >= 40 mm EMOS +0.048 (0.017-0.087), quantile GBM +0.043
   (0.006-0.080), factor -0.14, quantile mapping -0.47. Annual maxima: no method beats climatology. 27 % of
   gauge days >= 40 mm had < 10 mm in ERA5. Return levels at held-out dams: factor and quantile mapping +23 %.
+* Second independent review (25 December 2026), `scripts/ml_benchmark.py` revised: dam latitude and longitude removed
+  from the predictors (dam identifiers with 7 dams); new seasonal climatology (+-1 month), the model's zonal factor
+  re-estimated in each fold, isotonic distributional regression (Henzi et al. 2021) and censored shifted gamma EMOS
+  (Scheuerer and Hamill 2015; variance linked to the mean, Baran and Nemoda 2016; closed-form CRPS checked against
+  numerical integration); pairwise Diebold-Mariano tests on date means with Holm and Benjamini-Hochberg adjustment;
+  95 % dam x year intervals; the sign test over 7 dams dropped (assumes independent dams); seasonal split.
+  Heavy-rain days (594): CSG EMOS +0.166 (95 % CI 0.053-0.265), censored-normal EMOS +0.124 (0.047-0.196), both
+  better than both climatologies, one factor, the zonal factor and quantile mapping after Holm; QRF +0.105
+  (0.017-0.188, FDR only); quantile GBM +0.096 and IDR +0.054 not significant; CSG better than quantile GBM (Holm).
+  No method significant for >= 40 mm after adjustment, none on annual maxima. Zonal factor +0.010, one factor +0.014.
+  Summer heavy-rain days: ERA5 about twice the gauge, fixed factors lose. Paper Section 5.6, README and simulator
+  scorecard updated; the earlier claims "only method" and "adds nothing beyond it" withdrawn.
 * `scripts/arf_uncertainty.py`: daily scale factor 1/ARF 1.10 (90 % bootstrap interval over cells 1.08-1.13),
   hourly 1.72 (1.62-1.84); a lower bound on the uncertainty.
 * Paper: CERRA-Land caveat (MESCAN assimilates gauge observations; dam gauges not documented as included).
