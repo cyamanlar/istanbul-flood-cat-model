@@ -18,6 +18,19 @@ Revision of 25 December 2026 (second independent review)
   * Seasonal split (cold Oct-Mar, warm Apr-Sep, and the four seasons) of skill and of the
     gauge/ERA5 ratio, to test whether the error is mainly convective (Haiden et al. 2018).
 
+Revision of 25 December 2026, later (third independent review; no new data needed)
+  * Primary test: two-way cluster-robust z for the mean score difference, clustered by dam and by
+    date (Cameron, Gelbach & Miller type: V = V_dam + V_date - V_case), which weights every case as
+    the skill score does; the date-mean Diebold-Mariano test is kept as a sensitivity.
+  * One gauge factor: log-normal spread now fitted by minimum CRPS, as for the other baselines.
+  * Threshold-weighted CRPS at 20, 30, 40 and 50 mm (sensitivity of the 40 mm choice).
+  * Area of applicability (Meyer & Pebesma 2021, simplified): dissimilarity index of each held-out
+    case in the standardised ERA5 predictor space (unweighted), threshold from training cases'
+    nearest neighbours at other dams; skill inside and outside (heavy-rain days, annual maxima).
+  * CV=dam runs plain leave-one-dam-out with the current predictors (written to
+    ml_benchmark_logo.json) to measure same-day leakage; day-convention check of the zonal ratios
+    (07-07 local day vs the UTC day used by the hazard module).
+
 What changed against scripts/ml_distributional.py and scripts/ml_distributional_pot.py
   * Validation: leave one dam AND one year out (91 folds). Plain leave-one-dam-out lets the other
     dams' gauge values on the same day reach the prediction (the dams share storms; Alibey and
@@ -49,7 +62,7 @@ What changed against scripts/ml_distributional.py and scripts/ml_distributional_
 Input:  outputs/tables/dam_daily_era5.csv (written by scripts/ml_distributional_pot.py)
 Output: outputs/tables/ml_benchmark.json, outputs/tables/ml_benchmark_per_dam.csv,
         outputs/figures/ml_benchmark.png
-Runtime: about 30-60 min on 4 cores (the wet-day sample dominates). SAMPLES=pot,annmax skips it.
+Runtime: about 15-30 min on 2-4 cores (the wet-day sample dominates). SAMPLES=pot,annmax skips it.
 """
 import json
 import os
@@ -71,6 +84,8 @@ TAB, FIG = ROOT / "outputs" / "tables", ROOT / "outputs" / "figures"
 SEED = 2026
 PCT, GAP, HEAVY, WET = 98, 2, 40.0, 0.5
 GRID = np.arange(0.0, 600.25, 0.5)
+TW_THR = [20.0, 30.0, 40.0, 50.0]
+CV = os.environ.get("CV", "dam-year")
 DZ = 0.5
 FEATS = ["r_loc", "r_t", "nb_max", "nb_mean", "hr_max", "wet_h", "r_tm1", "r_tp1", "msin", "mcos"]  # no dam coordinates
 # hyperparameters fixed in advance
@@ -177,8 +192,8 @@ def crps_grid(F, y):
     return ((F - H) ** 2).sum(1) * DZ
 
 
-def twcrps_grid(F, y):
-    m = GRID >= HEAVY
+def twcrps_grid(F, y, thr=HEAVY):
+    m = GRID >= thr
     H = GRID[None, m] >= y[:, None]
     return ((F[:, m] - H) ** 2).sum(1) * DZ
 
@@ -277,14 +292,16 @@ def fit_predict(tr, te, tau, use_qrf):
     out["clim_season"] = Fs
     # one gauge factor
     f = y.sum() / max(tr.r_loc.sum(), 1e-6)
-    s = np.std(ly - np.log1p(f * tr.r_loc.values), ddof=1)
-    out["factor"] = cdf_lognormal1p(np.log1p(f * te.r_loc.values), s)
+    sub = np.random.default_rng(SEED).choice(len(y), min(len(y), 1500), replace=False)
+    mf_tr = np.log1p(f * tr.r_loc.values)
+    rf_ = minimize_scalar(lambda ls: crps_grid(cdf_lognormal1p(mf_tr[sub], np.exp(ls)), y[sub]).mean(),
+                          bounds=(np.log(0.02), np.log(3.0)), method="bounded")
+    out["factor"] = cdf_lognormal1p(np.log1p(f * te.r_loc.values), np.exp(rf_.x))
     # the model's zonal factor on the cell value, re-estimated in each fold; spread by minimum CRPS
     ztr, zte = zone_of(tr.lon.values), zone_of(te.lon.values)
     fz = {z: tr.gauge.values[ztr == z].sum() / max(tr.r_t.values[ztr == z].sum(), 1e-6) for z in ["europe", "asia"]}
     fz["bosphorus"] = 0.5 * (fz["europe"] + fz["asia"])
     mz_tr = np.log1p(np.array([fz[z] for z in ztr]) * tr.r_t.values)
-    sub = np.random.default_rng(SEED).choice(len(y), min(len(y), 1500), replace=False)
     rz = minimize_scalar(lambda ls: crps_grid(cdf_lognormal1p(mz_tr[sub], np.exp(ls)), y[sub]).mean(),
                          bounds=(np.log(0.02), np.log(3.0)), method="bounded")
     out["zonal"] = cdf_lognormal1p(np.log1p(np.array([fz[z] for z in zte]) * te.r_t.values), np.exp(rz.x))
@@ -329,15 +346,44 @@ def fit_predict(tr, te, tau, use_qrf):
     return out
 
 
+def aoa_di(tr, te):
+    """Dissimilarity index (Meyer & Pebesma 2021, unweighted): distance of each held-out case to its
+    nearest training case in the standardised predictor space, divided by the mean pairwise distance
+    of the training cases; threshold = upper whisker of the training cases' DI to their nearest
+    neighbour at another dam (the CV structure)."""
+    def X(d):
+        x = d[FEATS].values.astype(float).copy()
+        x[:, :8] = np.log1p(x[:, :8])
+        return x
+    Xtr, Xte = X(tr), X(te)
+    m, sd = Xtr.mean(0), Xtr.std(0); sd[sd == 0] = 1
+    Xtr, Xte = (Xtr - m) / sd, (Xte - m) / sd
+    rng = np.random.default_rng(SEED)
+    s = Xtr[rng.choice(len(Xtr), min(len(Xtr), 1500), replace=False)]
+    dbar = np.sqrt(((s[:, None, :] - s[None, :, :]) ** 2).sum(-1))[np.triu_indices(len(s), 1)].mean()
+    D = np.sqrt(((Xte[:, None, :] - Xtr[None, :, :]) ** 2).sum(-1))
+    di = D.min(1) / dbar
+    dams = np.asarray(tr.dam.values, dtype=object)
+    Dtt = np.sqrt(((Xtr[:, None, :] - Xtr[None, :, :]) ** 2).sum(-1))
+    Dtt[dams[:, None] == dams[None, :]] = np.inf
+    ditr = Dtt.min(1) / dbar
+    q1, q3 = np.percentile(ditr, [25, 75])
+    return di, q3 + 1.5 * (q3 - q1)
+
+
 def _fold(args):
-    E, d, yr, tau, use_qrf, keep_cdf = args
-    tr = ((E.dam != d) & (E.year != yr)).values
-    te = ((E.dam == d) & (E.year == yr)).values
+    E, d, yr, tau, use_qrf, keep_cdf, do_aoa = args
+    if yr is None:          # plain leave-one-dam-out (CV=dam)
+        tr, te = (E.dam != d).values, (E.dam == d).values
+    else:
+        tr = ((E.dam != d) & (E.year != yr)).values
+        te = ((E.dam == d) & (E.year == yr)).values
     if te.sum() == 0:
         return te, None
     res = fit_predict(E[tr], E[te], tau, use_qrf)
     y = E.gauge.values[te]
-    scores = {k: (crps_grid(F, y), twcrps_grid(F, y)) for k, F in res.items()}
+    scores = {k: (crps_grid(F, y), twcrps_grid(F, y), {t: twcrps_grid(F, y, t) for t in TW_THR}) for k, F in res.items()}
+    aoa = aoa_di(E[tr], E[te]) if do_aoa else None
     # PIT (randomised at the zero mass) and, for annual maxima, CDF values at fixed levels
     rng = np.random.default_rng(SEED)
     pit = {}
@@ -346,25 +392,31 @@ def _fold(args):
         F0 = F[:, 0]
         pit[k] = np.where(y <= 0, rng.uniform(0, 1, len(y)) * F0, Fy)
     keepF = {k: F for k, F in res.items()} if keep_cdf else None
-    return te, (scores, pit, keepF)
+    return te, (scores, pit, keepF, aoa)
 
 
-def run_sample(E, tau, use_qrf, keep_cdf=False):
-    jobs = [(E, d, yr, tau, use_qrf, keep_cdf) for d in E.dam.unique() for yr in sorted(E.year.unique())]
+def run_sample(E, tau, use_qrf, keep_cdf=False, do_aoa=False):
+    years = [None] if CV == "dam" else sorted(E.year.unique())
+    jobs = [(E, d, yr, tau, use_qrf, keep_cdf, do_aoa) for d in E.dam.unique() for yr in years]
     n = len(E)
-    crps, tw, pit, cdf = {}, {}, {}, {}
+    crps, tw, pit, cdf, tws = {}, {}, {}, {}, {}
+    di, di_thr = np.full(n, np.nan), np.full(n, np.nan)
     with ProcessPoolExecutor(max_workers=int(os.environ.get("WORKERS", "2"))) as ex:
         for te, res in ex.map(_fold, jobs):
             if res is None:
                 continue
-            sc, pt, kf = res
-            for k, (c, t) in sc.items():
+            sc, pt, kf, aoa = res
+            for k, (c, t, ts) in sc.items():
                 crps.setdefault(k, np.full(n, np.nan))[te] = c
                 tw.setdefault(k, np.full(n, np.nan))[te] = t
+                for thr, v in ts.items():
+                    tws.setdefault(k, {}).setdefault(thr, np.full(n, np.nan))[te] = v
                 pit.setdefault(k, np.full(n, np.nan))[te] = pt[k]
                 if kf is not None:
                     cdf.setdefault(k, np.zeros((n, len(GRID))))[te] = kf[k]
-    return crps, tw, pit, cdf
+            if aoa is not None:
+                di[te], di_thr[te] = aoa
+    return crps, tw, pit, cdf, tws, (di, di_thr)
 
 
 # ---------------------------------------------------------------- uncertainty
@@ -393,6 +445,22 @@ def dm_test(E, a, b, lag=3):
     return round(float(z), 2), round(float(2 * (1 - norm.cdf(abs(z)))), 4)
 
 
+def cluster_z(E, a, b):
+    """Two-way cluster-robust z for mean(b - a) (> 0: a better), clustered by dam and by date;
+    V = V_dam + V_date - V_case with G/(G-1) small-sample factors; falls back to max(V_dam, V_date)
+    if the difference is not positive."""
+    d = b - a; n = len(d); e = d - d.mean()
+    def V(g):
+        s = pd.Series(e).groupby(g).sum().values; G = len(s)
+        return G / max(G - 1, 1) * (s @ s) / n ** 2
+    vd, vt, vc = V(E.dam.values), V(E.date.values), V(np.arange(n))
+    v = vd + vt - vc
+    if v <= 0:
+        v = max(vd, vt)
+    z = d.mean() / np.sqrt(v)
+    return round(float(z), 2), round(float(2 * (1 - norm.cdf(abs(z)))), 4)
+
+
 def adjust(p, how):
     p = np.asarray(p, float); n = len(p); o = np.argsort(p); a = np.empty(n)
     if how == "holm":
@@ -402,11 +470,12 @@ def adjust(p, how):
     return a
 
 
-def pairwise(E, scores, methods):
+def pairwise(E, scores, methods, test="dm"):
     rows = []
+    f = dm_test if test == "dm" else cluster_z
     for a, b in combinations(methods, 2):
-        z, p = dm_test(E, scores[a], scores[b])      # z > 0: a has lower score (better)
-        rows.append(dict(a=a, b=b, mean_diff=round(float(np.mean(scores[b] - scores[a])), 4), dm_z=z, p=p))
+        z, p = f(E, scores[a], scores[b])      # z > 0: a has lower score (better)
+        rows.append(dict(a=a, b=b, mean_diff=round(float(np.mean(scores[b] - scores[a])), 4), z=z, p=p))
     for how in ["holm", "bh"]:
         adj = adjust([r["p"] for r in rows], how)
         for r, q in zip(rows, adj):
@@ -454,6 +523,7 @@ def summarise(E, crps, tw, pit, methods):
             r["crpss"] = round(float(1 - c.mean() / ref_c.mean()), 3)
             r["crpss_ci95_dam_year"] = two_way_boot(E, c, ref_c)
             r["crpss_dm_z_p"] = dm_test(E, c, ref_c)
+            r["crpss_cluster_z_p"] = cluster_z(E, c, ref_c)
             r["twcrpss"] = round(float(1 - t.mean() / ref_t.mean()), 3)
             r["twcrpss_ci95_dam_year"] = two_way_boot(E, t, ref_t)
             r["twcrpss_dm_z_p"] = dm_test(E, t, ref_t)
@@ -461,15 +531,60 @@ def summarise(E, crps, tw, pit, methods):
             per[k] = pdam.round(3)
             r["dams_positive_descriptive"] = int((pdam > 0).sum())
         out["methods"][k] = r
+    out["pairwise_cluster_crps"] = pairwise(E, crps, methods, "cluster")
+    out["pairwise_cluster_twcrps"] = pairwise(E, tw, methods, "cluster")
     out["pairwise_dm_crps"] = pairwise(E, crps, methods)
     out["pairwise_dm_twcrps"] = pairwise(E, tw, methods)
     out["by_season_crpss"] = by_season(E, crps, methods)
-    out["notes"] = ("DM tests on date means (Newey-West, 3 lags); p_holm and p_bh adjust over all pairs of this "
+    out["notes"] = ("Primary test: two-way (dam, date) cluster-robust z (pairwise_cluster_*); sensitivity: DM tests on "
+                    "date means (Newey-West, 3 lags; pairwise_dm_*). p_holm and p_bh adjust over all pairs of this "
                     "sample and score. Reliability bands are pointwise. dams_positive_descriptive is not a test.")
     if "qgbm_lineartail" in tw:
         out["tail_sensitivity_qgbm_twcrpss"] = {"exponential": out["methods"]["qgbm"]["twcrpss"],
                                                 "linear_to_cap": round(float(1 - tw["qgbm_lineartail"].mean() / ref_t.mean()), 3)}
     return out, pd.DataFrame(per)
+
+
+def threshold_sensitivity(E, tws, methods):
+    res = {}
+    for t in TW_THR:
+        ref = tws["clim"][t]
+        r = {"n_gauge_ge": int((E.gauge >= t).sum())}
+        for k in methods:
+            if k != "clim":
+                c = tws[k][t]
+                r[k] = {"twcrpss": round(float(1 - c.mean() / ref.mean()), 3), "ci95": two_way_boot(E, c, ref, B=1000),
+                        "cluster_z_p": cluster_z(E, c, ref)}
+        res[str(int(t))] = r
+    return res
+
+
+def aoa_summary(E, crps, di, thr, methods):
+    inside = di <= thr
+    r = {"share_outside": round(float(1 - inside.mean()), 3),
+         "per_dam_share_outside": {k: round(float(v), 3) for k, v in pd.Series(~inside).groupby(E.dam.values).mean().items()},
+         "per_dam_mean_di": {k: round(float(v), 3) for k, v in pd.Series(di).groupby(E.dam.values).mean().items()}}
+    ref = crps["clim"]
+    for k in methods:
+        if k == "clim":
+            continue
+        c = crps[k]
+        r[k] = {"crpss_inside": round(float(1 - c[inside].mean() / ref[inside].mean()), 3),
+                "crpss_outside": (round(float(1 - c[~inside].mean() / ref[~inside].mean()), 3) if (~inside).sum() >= 10 else None)}
+    r["n_outside"] = int((~inside).sum())
+    return r
+
+
+def day_convention(D):
+    """Zonal ratio of mean annual maxima, gauge / ERA5, with ERA5 on the 07-07 local day (r_loc, as the
+    gauges) and on the UTC day (r_t, as in the hazard module's annual maxima)."""
+    out = {}
+    side = np.where(D.dam_lon.values < 29.0, "side_europe", "side_asia")   # grouping of the model's zonal factors
+    for zone, g in pd.concat([D.assign(zone=zone_of(D.lon.values)), D.assign(zone=side)]).groupby("zone"):
+        am = g.groupby(["dam", "year"]).agg(gauge=("gauge", "max"), loc=("r_loc", "max"), utc=("r_t", "max"))
+        out[zone] = {"dam_years": int(len(am)), "ratio_0707": round(float(am.gauge.mean() / am["loc"].mean()), 3),
+                     "ratio_utc": round(float(am.gauge.mean() / am.utc.mean()), 3)}
+    return out
 
 
 def return_levels(E, cdf, methods):
@@ -506,8 +621,9 @@ def main():
     samples = os.environ.get("SAMPLES", "pot,annmax,wet").split(",")
     D = load()
     P, A, W = sample_pot(D), sample_annmax(D), sample_wet(D)
-    out = {"validation": "leave-one-dam-and-year-out", "hyperparameters": {"qgbm": HGB, "qrf": QRF, "emos_ridge": RIDGE},
-           "misses": misses(D, P, W), "samples": {}}
+    out = {"validation": "leave-one-dam-out" if CV == "dam" else "leave-one-dam-and-year-out",
+           "hyperparameters": {"qgbm": HGB, "qrf": QRF, "emos_ridge": RIDGE},
+           "misses": misses(D, P, W), "day_convention_zonal_ratio": day_convention(D), "samples": {}}
     per_all = []
     figdata = {}
     for name in samples:
@@ -515,14 +631,21 @@ def main():
         tau = TAU_Q
         use_qrf = name != "wet"
         methods = [m for m in METHODS_ALL if use_qrf or m != "qrf"]
-        crps, tw, pit, cdf = run_sample(E, tau, use_qrf, keep_cdf=(name == "annmax"))
+        do_aoa = name != "wet" and CV != "dam"
+        crps, tw, pit, cdf, tws, (di, di_thr) = run_sample(E, tau, use_qrf, keep_cdf=(name == "annmax"), do_aoa=do_aoa)
         summ, per = summarise(E, crps, tw, pit, methods)
+        summ["twcrps_threshold_sensitivity"] = threshold_sensitivity(E, tws, methods)
+        if do_aoa:
+            summ["area_of_applicability"] = aoa_summary(E, crps, di, di_thr, methods)
         if name == "annmax":
             summ["return_levels_heldout_dam"] = return_levels(E, cdf, methods)
         out["samples"][name] = summ
         per.insert(0, "sample", name); per_all.append(per)
         figdata[name] = (E, pit, summ)
         print(name, json.dumps(summ["methods"], indent=1)[:2000], flush=True)
+    if CV == "dam":
+        (TAB / "ml_benchmark_logo.json").write_text(json.dumps(out, indent=2, ensure_ascii=False), encoding="utf-8")
+        return
     pd.concat(per_all).to_csv(TAB / "ml_benchmark_per_dam.csv")
     (TAB / "ml_benchmark.json").write_text(json.dumps(out, indent=2, ensure_ascii=False), encoding="utf-8")
     plot(figdata)

@@ -61,8 +61,13 @@ def era5_daily(years):
         dfm = pd.DataFrame(arr.reshape(len(t), -1)); dfm["d"] = day
         mx = dfm.groupby("d").max(); wet = (dfm.set_index("d") > 0.1).groupby(level=0).sum()
         out.append((d["utc"], d["loc"], mx, wet, lat, lon))
-    utc = pd.concat([o[0] for o in out]); loc = pd.concat([o[1] for o in out])
-    mx = pd.concat([o[2] for o in out]); wet = pd.concat([o[3] for o in out])
+    # each yearly file ends at 00 UTC on 1 January, so the last hours of 31 December (UTC day) and of the
+    # 31 December 07-07 day sit in the next file: combine the pieces of a day across files (fix of 25 Dec
+    # 2026; before it, 31 December appeared twice with partial totals)
+    utc = pd.concat([o[0] for o in out]).groupby(level=0).sum()
+    loc = pd.concat([o[1] for o in out]).groupby(level=0).sum()
+    mx = pd.concat([o[2] for o in out]).groupby(level=0).max()
+    wet = pd.concat([o[3] for o in out]).groupby(level=0).sum()
     return utc, loc, mx, wet, out[0][4], out[0][5]
 
 def features(utc, loc, mx, wet, lat, lon):

@@ -1,0 +1,98 @@
+{
+  "period": "2011-2023",
+  "per_dam": {
+    "Alibey": {
+      "completeness": 1.0,
+      "negative_values": 0,
+      "max_mm": 119.0,
+      "date_of_max": "2023-11-29",
+      "days_ge_100mm": 1,
+      "days_ge_40mm": 26,
+      "repeat_runs_ge3": 0,
+      "possible_accumulations": 0,
+      "isolated_heavy_days": 0,
+      "spearman_with_other_dams_wet_days": 0.729
+    },
+    "B.çekmece": {
+      "completeness": 1.0,
+      "negative_values": 0,
+      "max_mm": 95.6,
+      "date_of_max": "2022-07-09",
+      "days_ge_100mm": 0,
+      "days_ge_40mm": 12,
+      "repeat_runs_ge3": 1,
+      "possible_accumulations": 0,
+      "isolated_heavy_days": 0,
+      "spearman_with_other_dams_wet_days": 0.701
+    },
+    "Darlik": {
+      "completeness": 1.0,
+      "negative_values": 0,
+      "max_mm": 82.7,
+      "date_of_max": "2020-01-06",
+      "days_ge_100mm": 0,
+      "days_ge_40mm": 19,
+      "repeat_runs_ge3": 0,
+      "possible_accumulations": 0,
+      "isolated_heavy_days": 0,
+      "spearman_with_other_dams_wet_days": 0.61
+    },
+    "Elmali": {
+      "completeness": 1.0,
+      "negative_values": 0,
+      "max_mm": 95.5,
+      "date_of_max": "2023-11-29",
+      "days_ge_100mm": 0,
+      "days_ge_40mm": 13,
+      "repeat_runs_ge3": 0,
+      "possible_accumulations": 0,
+      "isolated_heavy_days": 0,
+      "spearman_with_other_dams_wet_days": 0.762
+    },
+    "Sazlidere": {
+      "completeness": 1.0,
+      "negative_values": 0,
+      "max_mm": 178.2,
+      "date_of_max": "2022-07-09",
+      "days_ge_100mm": 3,
+      "days_ge_40mm": 15,
+      "repeat_runs_ge3": 0,
+      "possible_accumulations": 0,
+      "isolated_heavy_days": 1,
+      "spearman_with_other_dams_wet_days": 0.744
+    },
+    "Terkos": {
+      "completeness": 1.0,
+      "negative_values": 0,
+      "max_mm": 131.3,
+      "date_of_max": "2011-10-10",
+      "days_ge_100mm": 2,
+      "days_ge_40mm": 34,
+      "repeat_runs_ge3": 0,
+      "possible_accumulations": 0,
+      "isolated_heavy_days": 0,
+      "spearman_with_other_dams_wet_days": 0.661
+    },
+    "Ömerli": {
+      "completeness": 1.0,
+      "negative_values": 0,
+      "max_mm": 123.5,
+      "date_of_max": "2020-01-06",
+      "days_ge_100mm": 1,
+      "days_ge_40mm": 12,
+      "repeat_runs_ge3": 1,
+      "possible_accumulations": 0,
+      "isolated_heavy_days": 0,
+      "spearman_with_other_dams_wet_days": 0.676
+    }
+  },
+  "totals": {
+    "negative_values": 0,
+    "days_ge_100mm": 7,
+    "repeat_runs_ge3": 2,
+    "possible_accumulations": 0,
+    "isolated_heavy_days": 1,
+    "days_ge_40mm": 131
+  },
+  "note": "Flags are listed, not removed. Isolated heavy days can be real local convection."
+}

@@ -1,0 +1,2637 @@
+{
+  "validation": "leave-one-dam-out",
+  "hyperparameters": {
+    "qgbm": {
+      "max_iter": 200,
+      "learning_rate": 0.05,
+      "max_leaf_nodes": 15,
+      "min_samples_leaf": 20,
+      "l2_regularization": 1.0
+    },
+    "qrf": {
+      "n_estimators": 300,
+      "min_samples_leaf": 10,
+      "max_features": 0.5
+    },
+    "emos_ridge": 0.01
+  },
+  "misses": {
+    "gauge_days_ge_40mm": 131,
+    "share_in_pot_sample": 0.58,
+    "share_in_wet_sample": 1.0,
+    "era5_below_10mm_share": 0.267,
+    "era5_median_mm_on_those_days": 21.0
+  },
+  "day_convention_zonal_ratio": {
+    "asia": {
+      "dam_years": 26,
+      "ratio_0707": 1.284,
+      "ratio_utc": 1.374
+    },
+    "bosphorus": {
+      "dam_years": 26,
+      "ratio_0707": 1.459,
+      "ratio_utc": 1.482
+    },
+    "europe": {
+      "dam_years": 39,
+      "ratio_0707": 1.697,
+      "ratio_utc": 1.692
+    },
+    "side_asia": {
+      "dam_years": 39,
+      "ratio_0707": 1.316,
+      "ratio_utc": 1.386
+    },
+    "side_europe": {
+      "dam_years": 52,
+      "ratio_0707": 1.656,
+      "ratio_utc": 1.658
+    }
+  },
+  "samples": {
+    "pot": {
+      "n": 589,
+      "n_effective_dates": 149,
+      "heavy_gauge_days": 76,
+      "methods": {
+        "clim": {
+          "crps_mm": 9.214,
+          "twcrps_40": 2.4375,
+          "reliability_mad": 0.003,
+          "levels_outside_band_neff": 0
+        },
+        "clim_season": {
+          "crps_mm": 8.933,
+          "twcrps_40": 2.4169,
+          "reliability_mad": 0.005,
+          "levels_outside_band_neff": 0,
+          "crpss": 0.03,
+          "crpss_ci95_dam_year": [
+            -0.02,
+            0.076
+          ],
+          "crpss_dm_z_p": [
+            1.33,
+            0.1831
+          ],
+          "crpss_cluster_z_p": [
+            1.73,
+            0.0828
+          ],
+          "twcrpss": 0.008,
+          "twcrpss_ci95_dam_year": [
+            -0.043,
+            0.038
+          ],
+          "twcrpss_dm_z_p": [
+            -0.22,
+            0.8253
+          ],
+          "dams_positive_descriptive": 6
+        },
+        "factor": {
+          "crps_mm": 8.511,
+          "twcrps_40": 2.3143,
+          "reliability_mad": 0.066,
+          "levels_outside_band_neff": 54,
+          "crpss": 0.076,
+          "crpss_ci95_dam_year": [
+            -0.065,
+            0.201
+          ],
+          "crpss_dm_z_p": [
+            1.25,
+            0.2121
+          ],
+          "crpss_cluster_z_p": [
+            1.43,
+            0.1517
+          ],
+          "twcrpss": 0.051,
+          "twcrpss_ci95_dam_year": [
+            -0.289,
+            0.252
+          ],
+          "twcrpss_dm_z_p": [
+            0.47,
+            0.6391
+          ],
+          "dams_positive_descriptive": 6
+        },
+        "zonal": {
+          "crps_mm": 9.044,
+          "twcrps_40": 2.4624,
+          "reliability_mad": 0.068,
+          "levels_outside_band_neff": 56,
+          "crpss": 0.018,
+          "crpss_ci95_dam_year": [
+            -0.154,
+            0.166
+          ],
+          "crpss_dm_z_p": [
+            -0.16,
+            0.874
+          ],
+          "crpss_cluster_z_p": [
+            0.29,
+            0.7733
+          ],
+          "twcrpss": -0.01,
+          "twcrpss_ci95_dam_year": [
+            -0.498,
+            0.232
+          ],
+          "twcrpss_dm_z_p": [
+            -0.35,
+            0.7299
+          ],
+          "dams_positive_descriptive": 4
+        },
+        "qm": {
+          "crps_mm": 10.12,
+          "twcrps_40": 3.0334,
+          "reliability_mad": 0.046,
+          "levels_outside_band_neff": 40,
+          "crpss": -0.098,
+          "crpss_ci95_dam_year": [
+            -0.361,
+            0.098
+          ],
+          "crpss_dm_z_p": [
+            -1.74,
+            0.082
+          ],
+          "crpss_cluster_z_p": [
+            -1.14,
+            0.256
+          ],
+          "twcrpss": -0.244,
+          "twcrpss_ci95_dam_year": [
+            -1.087,
+            0.094
+          ],
+          "twcrpss_dm_z_p": [
+            -1.75,
+            0.0808
+          ],
+          "dams_positive_descriptive": 2
+        },
+        "idr": {
+          "crps_mm": 8.487,
+          "twcrps_40": 2.4023,
+          "reliability_mad": 0.013,
+          "levels_outside_band_neff": 2,
+          "crpss": 0.079,
+          "crpss_ci95_dam_year": [
+            -0.051,
+            0.192
+          ],
+          "crpss_dm_z_p": [
+            2.13,
+            0.0328
+          ],
+          "crpss_cluster_z_p": [
+            1.61,
+            0.1081
+          ],
+          "twcrpss": 0.014,
+          "twcrpss_ci95_dam_year": [
+            -0.351,
+            0.196
+          ],
+          "twcrpss_dm_z_p": [
+            0.24,
+            0.8078
+          ],
+          "dams_positive_descriptive": 6
+        },
+        "emos": {
+          "crps_mm": 7.975,
+          "twcrps_40": 2.2322,
+          "reliability_mad": 0.024,
+          "levels_outside_band_neff": 7,
+          "crpss": 0.134,
+          "crpss_ci95_dam_year": [
+            0.058,
+            0.209
+          ],
+          "crpss_dm_z_p": [
+            4.18,
+            0.0
+          ],
+          "crpss_cluster_z_p": [
+            4.44,
+            0.0
+          ],
+          "twcrpss": 0.084,
+          "twcrpss_ci95_dam_year": [
+            -0.002,
+            0.184
+          ],
+          "twcrpss_dm_z_p": [
+            1.96,
+            0.0504
+          ],
+          "dams_positive_descriptive": 7
+        },
+        "csg": {
+          "crps_mm": 7.5,
+          "twcrps_40": 2.0533,
+          "reliability_mad": 0.015,
+          "levels_outside_band_neff": 9,
+          "crpss": 0.186,
+          "crpss_ci95_dam_year": [
+            0.08,
+            0.287
+          ],
+          "crpss_dm_z_p": [
+            3.77,
+            0.0002
+          ],
+          "crpss_cluster_z_p": [
+            3.64,
+            0.0003
+          ],
+          "twcrpss": 0.158,
+          "twcrpss_ci95_dam_year": [
+            0.02,
+            0.284
+          ],
+          "twcrpss_dm_z_p": [
+            1.75,
+            0.0793
+          ],
+          "dams_positive_descriptive": 7
+        },
+        "qgbm": {
+          "crps_mm": 7.019,
+          "twcrps_40": 2.0446,
+          "reliability_mad": 0.056,
+          "levels_outside_band_neff": 52,
+          "crpss": 0.238,
+          "crpss_ci95_dam_year": [
+            0.128,
+            0.348
+          ],
+          "crpss_dm_z_p": [
+            4.35,
+            0.0
+          ],
+          "crpss_cluster_z_p": [
+            4.55,
+            0.0
+          ],
+          "twcrpss": 0.161,
+          "twcrpss_ci95_dam_year": [
+            0.018,
+            0.306
+          ],
+          "twcrpss_dm_z_p": [
+            1.85,
+            0.0639
+          ],
+          "dams_positive_descriptive": 7
+        },
+        "qrf": {
+          "crps_mm": 7.455,
+          "twcrps_40": 2.1083,
+          "reliability_mad": 0.014,
+          "levels_outside_band_neff": 0,
+          "crpss": 0.191,
+          "crpss_ci95_dam_year": [
+            0.1,
+            0.282
+          ],
+          "crpss_dm_z_p": [
+            4.36,
+            0.0
+          ],
+          "crpss_cluster_z_p": [
+            4.26,
+            0.0
+          ],
+          "twcrpss": 0.135,
+          "twcrpss_ci95_dam_year": [
+            -0.01,
+            0.252
+          ],
+          "twcrpss_dm_z_p": [
+            1.57,
+            0.1156
+          ],
+          "dams_positive_descriptive": 7
+        }
+      },
+      "pairwise_cluster_crps": [
+        {
+          "a": "clim",
+          "b": "clim_season",
+          "mean_diff": -0.281,
+          "z": -1.73,
+          "p": 0.0828,
+          "p_holm": 1.0,
+          "p_bh": 0.1129
+        },
+        {
+          "a": "clim",
+          "b": "factor",
+          "mean_diff": -0.7024,
+          "z": -1.43,
+          "p": 0.1517,
+          "p_holm": 1.0,
+          "p_bh": 0.1796
+        },
+        {
+          "a": "clim",
+          "b": "zonal",
+          "mean_diff": -0.1699,
+          "z": -0.29,
+          "p": 0.7733,
+          "p_holm": 1.0,
+          "p_bh": 0.8285
+        },
+        {
+          "a": "clim",
+          "b": "qm",
+          "mean_diff": 0.9061,
+          "z": 1.14,
+          "p": 0.256,
+          "p_holm": 1.0,
+          "p_bh": 0.2954
+        },
+        {
+          "a": "clim",
+          "b": "idr",
+          "mean_diff": -0.7272,
+          "z": -1.61,
+          "p": 0.1081,
+          "p_holm": 1.0,
+          "p_bh": 0.1351
+        },
+        {
+          "a": "clim",
+          "b": "emos",
+          "mean_diff": -1.2386,
+          "z": -4.44,
+          "p": 0.0,
+          "p_holm": 0.0,
+          "p_bh": 0.0
+        },
+        {
+          "a": "clim",
+          "b": "csg",
+          "mean_diff": -1.7137,
+          "z": -3.64,
+          "p": 0.0003,
+          "p_holm": 0.0093,
+          "p_bh": 0.0009
+        },
+        {
+          "a": "clim",
+          "b": "qgbm",
+          "mean_diff": -2.1944,
+          "z": -4.55,
+          "p": 0.0,
+          "p_holm": 0.0,
+          "p_bh": 0.0
+        },
+        {
+          "a": "clim",
+          "b": "qrf",
+          "mean_diff": -1.759,
+          "z": -4.26,
+          "p": 0.0,
+          "p_holm": 0.0,
+          "p_bh": 0.0
+        },
+        {
+          "a": "clim_season",
+          "b": "factor",
+          "mean_diff": -0.4214,
+          "z": -0.91,
+          "p": 0.3624,
+          "p_holm": 1.0,
+          "p_bh": 0.3978
+        },
+        {
+          "a": "clim_season",
+          "b": "zonal",
+          "mean_diff": 0.111,
+          "z": 0.2,
+          "p": 0.8394,
+          "p_holm": 1.0,
+          "p_bh": 0.8585
+        },
+        {
+          "a": "clim_season",
+          "b": "qm",
+          "mean_diff": 1.1871,
+          "z": 1.57,
+          "p": 0.1174,
+          "p_holm": 1.0,
+          "p_bh": 0.1428
+        },
+        {
+          "a": "clim_season",
+          "b": "idr",
+          "mean_diff": -0.4462,
+          "z": -1.0,
+          "p": 0.3172,
+          "p_holm": 1.0,
+          "p_bh": 0.3569
+        },
+        {
+          "a": "clim_season",
+          "b": "emos",
+          "mean_diff": -0.9576,
+          "z": -4.12,
+          "p": 0.0,
+          "p_holm": 0.0,
+          "p_bh": 0.0
+        },
+        {
+          "a": "clim_season",
+          "b": "csg",
+          "mean_diff": -1.4327,
+          "z": -3.49,
+          "p": 0.0005,
+          "p_holm": 0.014,
+          "p_bh": 0.0013
+        },
+        {
+          "a": "clim_season",
+          "b": "qgbm",
+          "mean_diff": -1.9134,
+          "z": -4.11,
+          "p": 0.0,
+          "p_holm": 0.0,
+          "p_bh": 0.0
+        },
+        {
+          "a": "clim_season",
+          "b": "qrf",
+          "mean_diff": -1.478,
+          "z": -3.68,
+          "p": 0.0002,
+          "p_holm": 0.0064,
+          "p_bh": 0.0006
+        },
+        {
+          "a": "factor",
+          "b": "zonal",
+          "mean_diff": 0.5324,
+          "z": 2.66,
+          "p": 0.0078,
+          "p_holm": 0.156,
+          "p_bh": 0.0135
+        },
+        {
+          "a": "factor",
+          "b": "qm",
+          "mean_diff": 1.6084,
+          "z": 3.23,
+          "p": 0.0012,
+          "p_holm": 0.03,
+          "p_bh": 0.0026
+        },
+        {
+          "a": "factor",
+          "b": "idr",
+          "mean_diff": -0.0248,
+          "z": -0.11,
+          "p": 0.9095,
+          "p_holm": 1.0,
+          "p_bh": 0.9095
+        },
+        {
+          "a": "factor",
+          "b": "emos",
+          "mean_diff": -0.5362,
+          "z": -1.76,
+          "p": 0.0776,
+          "p_holm": 1.0,
+          "p_bh": 0.1091
+        },
+        {
+          "a": "factor",
+          "b": "csg",
+          "mean_diff": -1.0113,
+          "z": -2.99,
+          "p": 0.0028,
+          "p_holm": 0.0644,
+          "p_bh": 0.0055
+        },
+        {
+          "a": "factor",
+          "b": "qgbm",
+          "mean_diff": -1.4921,
+          "z": -3.54,
+          "p": 0.0004,
+          "p_holm": 0.012,
+          "p_bh": 0.0011
+        },
+        {
+          "a": "factor",
+          "b": "qrf",
+          "mean_diff": -1.0566,
+          "z": -3.18,
+          "p": 0.0015,
+          "p_holm": 0.036,
+          "p_bh": 0.0031
+        },
+        {
+          "a": "zonal",
+          "b": "qm",
+          "mean_diff": 1.076,
+          "z": 2.34,
+          "p": 0.0191,
+          "p_holm": 0.3438,
+          "p_bh": 0.0307
+        },
+        {
+          "a": "zonal",
+          "b": "idr",
+          "mean_diff": -0.5572,
+          "z": -1.63,
+          "p": 0.1038,
+          "p_holm": 1.0,
+          "p_bh": 0.1335
+        },
+        {
+          "a": "zonal",
+          "b": "emos",
+          "mean_diff": -1.0686,
+          "z": -2.58,
+          "p": 0.01,
+          "p_holm": 0.19,
+          "p_bh": 0.0167
+        },
+        {
+          "a": "zonal",
+          "b": "csg",
+          "mean_diff": -1.5437,
+          "z": -3.88,
+          "p": 0.0001,
+          "p_holm": 0.0034,
+          "p_bh": 0.0003
+        },
+        {
+          "a": "zonal",
+          "b": "qgbm",
+          "mean_diff": -2.0245,
+          "z": -4.2,
+          "p": 0.0,
+          "p_holm": 0.0,
+          "p_bh": 0.0
+        },
+        {
+          "a": "zonal",
+          "b": "qrf",
+          "mean_diff": -1.589,
+          "z": -3.82,
+          "p": 0.0001,
+          "p_holm": 0.0034,
+          "p_bh": 0.0003
+        },
+        {
+          "a": "qm",
+          "b": "idr",
+          "mean_diff": -1.6333,
+          "z": -3.42,
+          "p": 0.0006,
+          "p_holm": 0.0162,
+          "p_bh": 0.0014
+        },
+        {
+          "a": "qm",
+          "b": "emos",
+          "mean_diff": -2.1447,
+          "z": -3.31,
+          "p": 0.0009,
+          "p_holm": 0.0234,
+          "p_bh": 0.002
+        },
+        {
+          "a": "qm",
+          "b": "csg",
+          "mean_diff": -2.6198,
+          "z": -4.69,
+          "p": 0.0,
+          "p_holm": 0.0,
+          "p_bh": 0.0
+        },
+        {
+          "a": "qm",
+          "b": "qgbm",
+          "mean_diff": -3.1005,
+          "z": -5.53,
+          "p": 0.0,
+          "p_holm": 0.0,
+          "p_bh": 0.0
+        },
+        {
+          "a": "qm",
+          "b": "qrf",
+          "mean_diff": -2.665,
+          "z": -4.78,
+          "p": 0.0,
+          "p_holm": 0.0,
+          "p_bh": 0.0
+        },
+        {
+          "a": "idr",
+          "b": "emos",
+          "mean_diff": -0.5114,
+          "z": -1.69,
+          "p": 0.0911,
+          "p_holm": 1.0,
+          "p_bh": 0.1206
+        },
+        {
+          "a": "idr",
+          "b": "csg",
+          "mean_diff": -0.9865,
+          "z": -2.87,
+          "p": 0.0041,
+          "p_holm": 0.0902,
+          "p_bh": 0.0077
+        },
+        {
+          "a": "idr",
+          "b": "qgbm",
+          "mean_diff": -1.4672,
+          "z": -4.65,
+          "p": 0.0,
+          "p_holm": 0.0,
+          "p_bh": 0.0
+        },
+        {
+          "a": "idr",
+          "b": "qrf",
+          "mean_diff": -1.0318,
+          "z": -4.18,
+          "p": 0.0,
+          "p_holm": 0.0,
+          "p_bh": 0.0
+        },
+        {
+          "a": "emos",
+          "b": "csg",
+          "mean_diff": -0.4751,
+          "z": -1.86,
+          "p": 0.0624,
+          "p_holm": 0.936,
+          "p_bh": 0.0906
+        },
+        {
+          "a": "emos",
+          "b": "qgbm",
+          "mean_diff": -0.9558,
+          "z": -2.73,
+          "p": 0.0063,
+          "p_holm": 0.1323,
+          "p_bh": 0.0113
+        },
+        {
+          "a": "emos",
+          "b": "qrf",
+          "mean_diff": -0.5204,
+          "z": -1.99,
+          "p": 0.0471,
+          "p_holm": 0.7905,
+          "p_bh": 0.0707
+        },
+        {
+          "a": "csg",
+          "b": "qgbm",
+          "mean_diff": -0.4807,
+          "z": -1.99,
+          "p": 0.0465,
+          "p_holm": 0.7905,
+          "p_bh": 0.0707
+        },
+        {
+          "a": "csg",
+          "b": "qrf",
+          "mean_diff": -0.0453,
+          "z": -0.23,
+          "p": 0.8165,
+          "p_holm": 1.0,
+          "p_bh": 0.8545
+        },
+        {
+          "a": "qgbm",
+          "b": "qrf",
+          "mean_diff": 0.4355,
+          "z": 3.54,
+          "p": 0.0004,
+          "p_holm": 0.012,
+          "p_bh": 0.0011
+        }
+      ],
+      "pairwise_cluster_twcrps": [
+        {
+          "a": "clim",
+          "b": "clim_season",
+          "mean_diff": -0.0206,
+          "z": -0.53,
+          "p": 0.5968,
+          "p_holm": 1.0,
+          "p_bh": 0.7382
+        },
+        {
+          "a": "clim",
+          "b": "factor",
+          "mean_diff": -0.1231,
+          "z": -0.49,
+          "p": 0.6242,
+          "p_holm": 1.0,
+          "p_bh": 0.7382
+        },
+        {
+          "a": "clim",
+          "b": "zonal",
+          "mean_diff": 0.025,
+          "z": 0.08,
+          "p": 0.9361,
+          "p_holm": 1.0,
+          "p_bh": 0.9514
+        },
+        {
+          "a": "clim",
+          "b": "qm",
+          "mean_diff": 0.5959,
+          "z": 1.41,
+          "p": 0.1585,
+          "p_holm": 1.0,
+          "p_bh": 0.2813
+        },
+        {
+          "a": "clim",
+          "b": "idr",
+          "mean_diff": -0.0352,
+          "z": -0.14,
+          "p": 0.8898,
+          "p_holm": 1.0,
+          "p_bh": 0.9514
+        },
+        {
+          "a": "clim",
+          "b": "emos",
+          "mean_diff": -0.2052,
+          "z": -2.0,
+          "p": 0.0454,
+          "p_holm": 1.0,
+          "p_bh": 0.1964
+        },
+        {
+          "a": "clim",
+          "b": "csg",
+          "mean_diff": -0.3842,
+          "z": -1.87,
+          "p": 0.0611,
+          "p_holm": 1.0,
+          "p_bh": 0.1964
+        },
+        {
+          "a": "clim",
+          "b": "qgbm",
+          "mean_diff": -0.3929,
+          "z": -1.93,
+          "p": 0.0537,
+          "p_holm": 1.0,
+          "p_bh": 0.1964
+        },
+        {
+          "a": "clim",
+          "b": "qrf",
+          "mean_diff": -0.3292,
+          "z": -1.77,
+          "p": 0.077,
+          "p_holm": 1.0,
+          "p_bh": 0.2063
+        },
+        {
+          "a": "clim_season",
+          "b": "factor",
+          "mean_diff": -0.1025,
+          "z": -0.45,
+          "p": 0.6507,
+          "p_holm": 1.0,
+          "p_bh": 0.7382
+        },
+        {
+          "a": "clim_season",
+          "b": "zonal",
+          "mean_diff": 0.0456,
+          "z": 0.16,
+          "p": 0.8733,
+          "p_holm": 1.0,
+          "p_bh": 0.9514
+        },
+        {
+          "a": "clim_season",
+          "b": "qm",
+          "mean_diff": 0.6165,
+          "z": 1.52,
+          "p": 0.1276,
+          "p_holm": 1.0,
+          "p_bh": 0.261
+        },
+        {
+          "a": "clim_season",
+          "b": "idr",
+          "mean_diff": -0.0146,
+          "z": -0.06,
+          "p": 0.9514,
+          "p_holm": 1.0,
+          "p_bh": 0.9514
+        },
+        {
+          "a": "clim_season",
+          "b": "emos",
+          "mean_diff": -0.1846,
+          "z": -2.2,
+          "p": 0.028,
+          "p_holm": 1.0,
+          "p_bh": 0.18
+        },
+        {
+          "a": "clim_season",
+          "b": "csg",
+          "mean_diff": -0.3635,
+          "z": -2.01,
+          "p": 0.0448,
+          "p_holm": 1.0,
+          "p_bh": 0.1964
+        },
+        {
+          "a": "clim_season",
+          "b": "qgbm",
+          "mean_diff": -0.3723,
+          "z": -1.95,
+          "p": 0.0508,
+          "p_holm": 1.0,
+          "p_bh": 0.1964
+        },
+        {
+          "a": "clim_season",
+          "b": "qrf",
+          "mean_diff": -0.3085,
+          "z": -1.82,
+          "p": 0.0681,
+          "p_holm": 1.0,
+          "p_bh": 0.2043
+        },
+        {
+          "a": "factor",
+          "b": "zonal",
+          "mean_diff": 0.1481,
+          "z": 1.64,
+          "p": 0.1,
+          "p_holm": 1.0,
+          "p_bh": 0.225
+        },
+        {
+          "a": "factor",
+          "b": "qm",
+          "mean_diff": 0.719,
+          "z": 3.06,
+          "p": 0.0022,
+          "p_holm": 0.0968,
+          "p_bh": 0.0495
+        },
+        {
+          "a": "factor",
+          "b": "idr",
+          "mean_diff": 0.088,
+          "z": 1.1,
+          "p": 0.2711,
+          "p_holm": 1.0,
+          "p_bh": 0.4067
+        },
+        {
+          "a": "factor",
+          "b": "emos",
+          "mean_diff": -0.0821,
+          "z": -0.45,
+          "p": 0.6562,
+          "p_holm": 1.0,
+          "p_bh": 0.7382
+        },
+        {
+          "a": "factor",
+          "b": "csg",
+          "mean_diff": -0.261,
+          "z": -1.38,
+          "p": 0.1688,
+          "p_holm": 1.0,
+          "p_bh": 0.2813
+        },
+        {
+          "a": "factor",
+          "b": "qgbm",
+          "mean_diff": -0.2698,
+          "z": -1.29,
+          "p": 0.1966,
+          "p_holm": 1.0,
+          "p_bh": 0.316
+        },
+        {
+          "a": "factor",
+          "b": "qrf",
+          "mean_diff": -0.206,
+          "z": -1.06,
+          "p": 0.2899,
+          "p_holm": 1.0,
+          "p_bh": 0.4208
+        },
+        {
+          "a": "zonal",
+          "b": "qm",
+          "mean_diff": 0.5709,
+          "z": 3.44,
+          "p": 0.0006,
+          "p_holm": 0.027,
+          "p_bh": 0.027
+        },
+        {
+          "a": "zonal",
+          "b": "idr",
+          "mean_diff": -0.0602,
+          "z": -0.47,
+          "p": 0.6357,
+          "p_holm": 1.0,
+          "p_bh": 0.7382
+        },
+        {
+          "a": "zonal",
+          "b": "emos",
+          "mean_diff": -0.2302,
+          "z": -0.9,
+          "p": 0.3663,
+          "p_holm": 1.0,
+          "p_bh": 0.4972
+        },
+        {
+          "a": "zonal",
+          "b": "csg",
+          "mean_diff": -0.4091,
+          "z": -1.74,
+          "p": 0.0825,
+          "p_holm": 1.0,
+          "p_bh": 0.2063
+        },
+        {
+          "a": "zonal",
+          "b": "qgbm",
+          "mean_diff": -0.4179,
+          "z": -1.68,
+          "p": 0.093,
+          "p_holm": 1.0,
+          "p_bh": 0.2203
+        },
+        {
+          "a": "zonal",
+          "b": "qrf",
+          "mean_diff": -0.3541,
+          "z": -1.5,
+          "p": 0.1339,
+          "p_holm": 1.0,
+          "p_bh": 0.262
+        },
+        {
+          "a": "qm",
+          "b": "idr",
+          "mean_diff": -0.6311,
+          "z": -2.64,
+          "p": 0.0084,
+          "p_holm": 0.3528,
+          "p_bh": 0.0788
+        },
+        {
+          "a": "qm",
+          "b": "emos",
+          "mean_diff": -0.8011,
+          "z": -2.06,
+          "p": 0.0394,
+          "p_holm": 1.0,
+          "p_bh": 0.1964
+        },
+        {
+          "a": "qm",
+          "b": "csg",
+          "mean_diff": -0.98,
+          "z": -2.6,
+          "p": 0.0094,
+          "p_holm": 0.3854,
+          "p_bh": 0.0788
+        },
+        {
+          "a": "qm",
+          "b": "qgbm",
+          "mean_diff": -0.9888,
+          "z": -2.69,
+          "p": 0.0072,
+          "p_holm": 0.3096,
+          "p_bh": 0.0788
+        },
+        {
+          "a": "qm",
+          "b": "qrf",
+          "mean_diff": -0.925,
+          "z": -2.56,
+          "p": 0.0105,
+          "p_holm": 0.42,
+          "p_bh": 0.0788
+        },
+        {
+          "a": "idr",
+          "b": "emos",
+          "mean_diff": -0.1701,
+          "z": -0.89,
+          "p": 0.3757,
+          "p_holm": 1.0,
+          "p_bh": 0.4972
+        },
+        {
+          "a": "idr",
+          "b": "csg",
+          "mean_diff": -0.349,
+          "z": -1.55,
+          "p": 0.1204,
+          "p_holm": 1.0,
+          "p_bh": 0.258
+        },
+        {
+          "a": "idr",
+          "b": "qgbm",
+          "mean_diff": -0.3577,
+          "z": -1.75,
+          "p": 0.0799,
+          "p_holm": 1.0,
+          "p_bh": 0.2063
+        },
+        {
+          "a": "idr",
+          "b": "qrf",
+          "mean_diff": -0.294,
+          "z": -1.44,
+          "p": 0.1489,
+          "p_holm": 1.0,
+          "p_bh": 0.2792
+        },
+        {
+          "a": "emos",
+          "b": "csg",
+          "mean_diff": -0.1789,
+          "z": -1.38,
+          "p": 0.1687,
+          "p_holm": 1.0,
+          "p_bh": 0.2813
+        },
+        {
+          "a": "emos",
+          "b": "qgbm",
+          "mean_diff": -0.1877,
+          "z": -1.25,
+          "p": 0.2123,
+          "p_holm": 1.0,
+          "p_bh": 0.3294
+        },
+        {
+          "a": "emos",
+          "b": "qrf",
+          "mean_diff": -0.1239,
+          "z": -0.95,
+          "p": 0.3405,
+          "p_holm": 1.0,
+          "p_bh": 0.4788
+        },
+        {
+          "a": "csg",
+          "b": "qgbm",
+          "mean_diff": -0.0088,
+          "z": -0.08,
+          "p": 0.9339,
+          "p_holm": 1.0,
+          "p_bh": 0.9514
+        },
+        {
+          "a": "csg",
+          "b": "qrf",
+          "mean_diff": 0.055,
+          "z": 0.7,
+          "p": 0.4815,
+          "p_holm": 1.0,
+          "p_bh": 0.6191
+        },
+        {
+          "a": "qgbm",
+          "b": "qrf",
+          "mean_diff": 0.0638,
+          "z": 1.89,
+          "p": 0.059,
+          "p_holm": 1.0,
+          "p_bh": 0.1964
+        }
+      ],
+      "pairwise_dm_crps": [
+        {
+          "a": "clim",
+          "b": "clim_season",
+          "mean_diff": -0.281,
+          "z": -1.33,
+          "p": 0.1831,
+          "p_holm": 1.0,
+          "p_bh": 0.2168
+        },
+        {
+          "a": "clim",
+          "b": "factor",
+          "mean_diff": -0.7024,
+          "z": -1.25,
+          "p": 0.2121,
+          "p_holm": 1.0,
+          "p_bh": 0.2447
+        },
+        {
+          "a": "clim",
+          "b": "zonal",
+          "mean_diff": -0.1699,
+          "z": 0.16,
+          "p": 0.874,
+          "p_holm": 1.0,
+          "p_bh": 0.874
+        },
+        {
+          "a": "clim",
+          "b": "qm",
+          "mean_diff": 0.9061,
+          "z": 1.74,
+          "p": 0.082,
+          "p_holm": 0.902,
+          "p_bh": 0.1054
+        },
+        {
+          "a": "clim",
+          "b": "idr",
+          "mean_diff": -0.7272,
+          "z": -2.13,
+          "p": 0.0328,
+          "p_holm": 0.4264,
+          "p_bh": 0.0447
+        },
+        {
+          "a": "clim",
+          "b": "emos",
+          "mean_diff": -1.2386,
+          "z": -4.18,
+          "p": 0.0,
+          "p_holm": 0.0,
+          "p_bh": 0.0
+        },
+        {
+          "a": "clim",
+          "b": "csg",
+          "mean_diff": -1.7137,
+          "z": -3.77,
+          "p": 0.0002,
+          "p_holm": 0.0056,
+          "p_bh": 0.0005
+        },
+        {
+          "a": "clim",
+          "b": "qgbm",
+          "mean_diff": -2.1944,
+          "z": -4.35,
+          "p": 0.0,
+          "p_holm": 0.0,
+          "p_bh": 0.0
+        },
+        {
+          "a": "clim",
+          "b": "qrf",
+          "mean_diff": -1.759,
+          "z": -4.36,
+          "p": 0.0,
+          "p_holm": 0.0,
+          "p_bh": 0.0
+        },
+        {
+          "a": "clim_season",
+          "b": "factor",
+          "mean_diff": -0.4214,
+          "z": -0.26,
+          "p": 0.7919,
+          "p_holm": 1.0,
+          "p_bh": 0.8099
+        },
+        {
+          "a": "clim_season",
+          "b": "zonal",
+          "mean_diff": 0.111,
+          "z": 0.82,
+          "p": 0.4136,
+          "p_holm": 1.0,
+          "p_bh": 0.451
+        },
+        {
+          "a": "clim_season",
+          "b": "qm",
+          "mean_diff": 1.1871,
+          "z": 2.33,
+          "p": 0.0198,
+          "p_holm": 0.304,
+          "p_bh": 0.0287
+        },
+        {
+          "a": "clim_season",
+          "b": "idr",
+          "mean_diff": -0.4462,
+          "z": -0.98,
+          "p": 0.3272,
+          "p_holm": 1.0,
+          "p_bh": 0.3681
+        },
+        {
+          "a": "clim_season",
+          "b": "emos",
+          "mean_diff": -0.9576,
+          "z": -3.98,
+          "p": 0.0001,
+          "p_holm": 0.0033,
+          "p_bh": 0.0003
+        },
+        {
+          "a": "clim_season",
+          "b": "csg",
+          "mean_diff": -1.4327,
+          "z": -4.0,
+          "p": 0.0001,
+          "p_holm": 0.0033,
+          "p_bh": 0.0003
+        },
+        {
+          "a": "clim_season",
+          "b": "qgbm",
+          "mean_diff": -1.9134,
+          "z": -4.22,
+          "p": 0.0,
+          "p_holm": 0.0,
+          "p_bh": 0.0
+        },
+        {
+          "a": "clim_season",
+          "b": "qrf",
+          "mean_diff": -1.478,
+          "z": -3.67,
+          "p": 0.0002,
+          "p_holm": 0.0056,
+          "p_bh": 0.0005
+        },
+        {
+          "a": "factor",
+          "b": "zonal",
+          "mean_diff": 0.5324,
+          "z": 2.67,
+          "p": 0.0076,
+          "p_holm": 0.1554,
+          "p_bh": 0.0132
+        },
+        {
+          "a": "factor",
+          "b": "qm",
+          "mean_diff": 1.6084,
+          "z": 4.23,
+          "p": 0.0,
+          "p_holm": 0.0,
+          "p_bh": 0.0
+        },
+        {
+          "a": "factor",
+          "b": "idr",
+          "mean_diff": -0.0248,
+          "z": -1.37,
+          "p": 0.1698,
+          "p_holm": 1.0,
+          "p_bh": 0.2065
+        },
+        {
+          "a": "factor",
+          "b": "emos",
+          "mean_diff": -0.5362,
+          "z": -2.35,
+          "p": 0.019,
+          "p_holm": 0.304,
+          "p_bh": 0.0285
+        },
+        {
+          "a": "factor",
+          "b": "csg",
+          "mean_diff": -1.0113,
+          "z": -2.99,
+          "p": 0.0028,
+          "p_holm": 0.0644,
+          "p_bh": 0.0054
+        },
+        {
+          "a": "factor",
+          "b": "qgbm",
+          "mean_diff": -1.4921,
+          "z": -3.88,
+          "p": 0.0001,
+          "p_holm": 0.0033,
+          "p_bh": 0.0003
+        },
+        {
+          "a": "factor",
+          "b": "qrf",
+          "mean_diff": -1.0566,
+          "z": -3.81,
+          "p": 0.0001,
+          "p_holm": 0.0033,
+          "p_bh": 0.0003
+        },
+        {
+          "a": "zonal",
+          "b": "qm",
+          "mean_diff": 1.076,
+          "z": 2.38,
+          "p": 0.0173,
+          "p_holm": 0.2941,
+          "p_bh": 0.0268
+        },
+        {
+          "a": "zonal",
+          "b": "idr",
+          "mean_diff": -0.5572,
+          "z": -2.68,
+          "p": 0.0074,
+          "p_holm": 0.1554,
+          "p_bh": 0.0132
+        },
+        {
+          "a": "zonal",
+          "b": "emos",
+          "mean_diff": -1.0686,
+          "z": -3.51,
+          "p": 0.0004,
+          "p_holm": 0.0096,
+          "p_bh": 0.0008
+        },
+        {
+          "a": "zonal",
+          "b": "csg",
+          "mean_diff": -1.5437,
+          "z": -3.98,
+          "p": 0.0001,
+          "p_holm": 0.0033,
+          "p_bh": 0.0003
+        },
+        {
+          "a": "zonal",
+          "b": "qgbm",
+          "mean_diff": -2.0245,
+          "z": -4.86,
+          "p": 0.0,
+          "p_holm": 0.0,
+          "p_bh": 0.0
+        },
+        {
+          "a": "zonal",
+          "b": "qrf",
+          "mean_diff": -1.589,
+          "z": -4.84,
+          "p": 0.0,
+          "p_holm": 0.0,
+          "p_bh": 0.0
+        },
+        {
+          "a": "qm",
+          "b": "idr",
+          "mean_diff": -1.6333,
+          "z": -5.66,
+          "p": 0.0,
+          "p_holm": 0.0,
+          "p_bh": 0.0
+        },
+        {
+          "a": "qm",
+          "b": "emos",
+          "mean_diff": -2.1447,
+          "z": -4.98,
+          "p": 0.0,
+          "p_holm": 0.0,
+          "p_bh": 0.0
+        },
+        {
+          "a": "qm",
+          "b": "csg",
+          "mean_diff": -2.6198,
+          "z": -6.08,
+          "p": 0.0,
+          "p_holm": 0.0,
+          "p_bh": 0.0
+        },
+        {
+          "a": "qm",
+          "b": "qgbm",
+          "mean_diff": -3.1005,
+          "z": -7.02,
+          "p": 0.0,
+          "p_holm": 0.0,
+          "p_bh": 0.0
+        },
+        {
+          "a": "qm",
+          "b": "qrf",
+          "mean_diff": -2.665,
+          "z": -6.82,
+          "p": 0.0,
+          "p_holm": 0.0,
+          "p_bh": 0.0
+        },
+        {
+          "a": "idr",
+          "b": "emos",
+          "mean_diff": -0.5114,
+          "z": -2.07,
+          "p": 0.0386,
+          "p_holm": 0.4632,
+          "p_bh": 0.0511
+        },
+        {
+          "a": "idr",
+          "b": "csg",
+          "mean_diff": -0.9865,
+          "z": -2.98,
+          "p": 0.0029,
+          "p_holm": 0.0644,
+          "p_bh": 0.0054
+        },
+        {
+          "a": "idr",
+          "b": "qgbm",
+          "mean_diff": -1.4672,
+          "z": -3.72,
+          "p": 0.0002,
+          "p_holm": 0.0056,
+          "p_bh": 0.0005
+        },
+        {
+          "a": "idr",
+          "b": "qrf",
+          "mean_diff": -1.0318,
+          "z": -3.66,
+          "p": 0.0003,
+          "p_holm": 0.0075,
+          "p_bh": 0.0006
+        },
+        {
+          "a": "emos",
+          "b": "csg",
+          "mean_diff": -0.4751,
+          "z": -2.29,
+          "p": 0.0219,
+          "p_holm": 0.3066,
+          "p_bh": 0.0308
+        },
+        {
+          "a": "emos",
+          "b": "qgbm",
+          "mean_diff": -0.9558,
+          "z": -2.63,
+          "p": 0.0085,
+          "p_holm": 0.1615,
+          "p_bh": 0.014
+        },
+        {
+          "a": "emos",
+          "b": "qrf",
+          "mean_diff": -0.5204,
+          "z": -1.66,
+          "p": 0.0973,
+          "p_holm": 0.973,
+          "p_bh": 0.1216
+        },
+        {
+          "a": "csg",
+          "b": "qgbm",
+          "mean_diff": -0.4807,
+          "z": -0.8,
+          "p": 0.4209,
+          "p_holm": 1.0,
+          "p_bh": 0.451
+        },
+        {
+          "a": "csg",
+          "b": "qrf",
+          "mean_diff": -0.0453,
+          "z": 0.75,
+          "p": 0.4508,
+          "p_holm": 1.0,
+          "p_bh": 0.4718
+        },
+        {
+          "a": "qgbm",
+          "b": "qrf",
+          "mean_diff": 0.4355,
+          "z": 2.62,
+          "p": 0.0087,
+          "p_holm": 0.1615,
+          "p_bh": 0.014
+        }
+      ],
+      "pairwise_dm_twcrps": [
+        {
+          "a": "clim",
+          "b": "clim_season",
+          "mean_diff": -0.0206,
+          "z": 0.22,
+          "p": 0.8253,
+          "p_holm": 1.0,
+          "p_bh": 0.8441
+        },
+        {
+          "a": "clim",
+          "b": "factor",
+          "mean_diff": -0.1231,
+          "z": -0.47,
+          "p": 0.6391,
+          "p_holm": 1.0,
+          "p_bh": 0.7374
+        },
+        {
+          "a": "clim",
+          "b": "zonal",
+          "mean_diff": 0.025,
+          "z": 0.35,
+          "p": 0.7299,
+          "p_holm": 1.0,
+          "p_bh": 0.8077
+        },
+        {
+          "a": "clim",
+          "b": "qm",
+          "mean_diff": 0.5959,
+          "z": 1.75,
+          "p": 0.0808,
+          "p_holm": 1.0,
+          "p_bh": 0.1653
+        },
+        {
+          "a": "clim",
+          "b": "idr",
+          "mean_diff": -0.0352,
+          "z": -0.24,
+          "p": 0.8078,
+          "p_holm": 1.0,
+          "p_bh": 0.8441
+        },
+        {
+          "a": "clim",
+          "b": "emos",
+          "mean_diff": -0.2052,
+          "z": -1.96,
+          "p": 0.0504,
+          "p_holm": 1.0,
+          "p_bh": 0.1417
+        },
+        {
+          "a": "clim",
+          "b": "csg",
+          "mean_diff": -0.3842,
+          "z": -1.75,
+          "p": 0.0793,
+          "p_holm": 1.0,
+          "p_bh": 0.1653
+        },
+        {
+          "a": "clim",
+          "b": "qgbm",
+          "mean_diff": -0.3929,
+          "z": -1.85,
+          "p": 0.0639,
+          "p_holm": 1.0,
+          "p_bh": 0.1598
+        },
+        {
+          "a": "clim",
+          "b": "qrf",
+          "mean_diff": -0.3292,
+          "z": -1.57,
+          "p": 0.1156,
+          "p_holm": 1.0,
+          "p_bh": 0.203
+        },
+        {
+          "a": "clim_season",
+          "b": "factor",
+          "mean_diff": -0.1025,
+          "z": -0.57,
+          "p": 0.5659,
+          "p_holm": 1.0,
+          "p_bh": 0.6701
+        },
+        {
+          "a": "clim_season",
+          "b": "zonal",
+          "mean_diff": 0.0456,
+          "z": 0.34,
+          "p": 0.7372,
+          "p_holm": 1.0,
+          "p_bh": 0.8077
+        },
+        {
+          "a": "clim_season",
+          "b": "qm",
+          "mean_diff": 0.6165,
+          "z": 1.78,
+          "p": 0.075,
+          "p_holm": 1.0,
+          "p_bh": 0.1653
+        },
+        {
+          "a": "clim_season",
+          "b": "idr",
+          "mean_diff": -0.0146,
+          "z": -0.31,
+          "p": 0.7539,
+          "p_holm": 1.0,
+          "p_bh": 0.8077
+        },
+        {
+          "a": "clim_season",
+          "b": "emos",
+          "mean_diff": -0.1846,
+          "z": -2.63,
+          "p": 0.0086,
+          "p_holm": 0.3354,
+          "p_bh": 0.0553
+        },
+        {
+          "a": "clim_season",
+          "b": "csg",
+          "mean_diff": -0.3635,
+          "z": -2.09,
+          "p": 0.0362,
+          "p_holm": 1.0,
+          "p_bh": 0.1086
+        },
+        {
+          "a": "clim_season",
+          "b": "qgbm",
+          "mean_diff": -0.3723,
+          "z": -2.15,
+          "p": 0.0319,
+          "p_holm": 1.0,
+          "p_bh": 0.1086
+        },
+        {
+          "a": "clim_season",
+          "b": "qrf",
+          "mean_diff": -0.3085,
+          "z": -1.88,
+          "p": 0.0604,
+          "p_holm": 1.0,
+          "p_bh": 0.1598
+        },
+        {
+          "a": "factor",
+          "b": "zonal",
+          "mean_diff": 0.1481,
+          "z": 2.39,
+          "p": 0.0169,
+          "p_holm": 0.5915,
+          "p_bh": 0.0691
+        },
+        {
+          "a": "factor",
+          "b": "qm",
+          "mean_diff": 0.719,
+          "z": 3.36,
+          "p": 0.0008,
+          "p_holm": 0.036,
+          "p_bh": 0.015
+        },
+        {
+          "a": "factor",
+          "b": "idr",
+          "mean_diff": 0.088,
+          "z": 0.7,
+          "p": 0.4825,
+          "p_holm": 1.0,
+          "p_bh": 0.6124
+        },
+        {
+          "a": "factor",
+          "b": "emos",
+          "mean_diff": -0.0821,
+          "z": -0.66,
+          "p": 0.5101,
+          "p_holm": 1.0,
+          "p_bh": 0.6204
+        },
+        {
+          "a": "factor",
+          "b": "csg",
+          "mean_diff": -0.261,
+          "z": -1.78,
+          "p": 0.0743,
+          "p_holm": 1.0,
+          "p_bh": 0.1653
+        },
+        {
+          "a": "factor",
+          "b": "qgbm",
+          "mean_diff": -0.2698,
+          "z": -1.59,
+          "p": 0.1123,
+          "p_holm": 1.0,
+          "p_bh": 0.203
+        },
+        {
+          "a": "factor",
+          "b": "qrf",
+          "mean_diff": -0.206,
+          "z": -1.29,
+          "p": 0.1975,
+          "p_holm": 1.0,
+          "p_bh": 0.2963
+        },
+        {
+          "a": "zonal",
+          "b": "qm",
+          "mean_diff": 0.5709,
+          "z": 3.18,
+          "p": 0.0015,
+          "p_holm": 0.0645,
+          "p_bh": 0.015
+        },
+        {
+          "a": "zonal",
+          "b": "idr",
+          "mean_diff": -0.0602,
+          "z": -1.29,
+          "p": 0.1961,
+          "p_holm": 1.0,
+          "p_bh": 0.2963
+        },
+        {
+          "a": "zonal",
+          "b": "emos",
+          "mean_diff": -0.2302,
+          "z": -1.37,
+          "p": 0.1698,
+          "p_holm": 1.0,
+          "p_bh": 0.283
+        },
+        {
+          "a": "zonal",
+          "b": "csg",
+          "mean_diff": -0.4091,
+          "z": -2.4,
+          "p": 0.0162,
+          "p_holm": 0.5832,
+          "p_bh": 0.0691
+        },
+        {
+          "a": "zonal",
+          "b": "qgbm",
+          "mean_diff": -0.4179,
+          "z": -2.31,
+          "p": 0.021,
+          "p_holm": 0.714,
+          "p_bh": 0.0788
+        },
+        {
+          "a": "zonal",
+          "b": "qrf",
+          "mean_diff": -0.3541,
+          "z": -2.1,
+          "p": 0.0361,
+          "p_holm": 1.0,
+          "p_bh": 0.1086
+        },
+        {
+          "a": "qm",
+          "b": "idr",
+          "mean_diff": -0.6311,
+          "z": -3.14,
+          "p": 0.0017,
+          "p_holm": 0.0714,
+          "p_bh": 0.015
+        },
+        {
+          "a": "qm",
+          "b": "emos",
+          "mean_diff": -0.8011,
+          "z": -2.47,
+          "p": 0.0135,
+          "p_holm": 0.4995,
+          "p_bh": 0.0675
+        },
+        {
+          "a": "qm",
+          "b": "csg",
+          "mean_diff": -0.98,
+          "z": -3.1,
+          "p": 0.002,
+          "p_holm": 0.08,
+          "p_bh": 0.015
+        },
+        {
+          "a": "qm",
+          "b": "qgbm",
+          "mean_diff": -0.9888,
+          "z": -3.22,
+          "p": 0.0013,
+          "p_holm": 0.0572,
+          "p_bh": 0.015
+        },
+        {
+          "a": "qm",
+          "b": "qrf",
+          "mean_diff": -0.925,
+          "z": -3.1,
+          "p": 0.0019,
+          "p_holm": 0.0779,
+          "p_bh": 0.015
+        },
+        {
+          "a": "idr",
+          "b": "emos",
+          "mean_diff": -0.1701,
+          "z": -0.91,
+          "p": 0.3642,
+          "p_holm": 1.0,
+          "p_bh": 0.482
+        },
+        {
+          "a": "idr",
+          "b": "csg",
+          "mean_diff": -0.349,
+          "z": -1.63,
+          "p": 0.1025,
+          "p_holm": 1.0,
+          "p_bh": 0.2005
+        },
+        {
+          "a": "idr",
+          "b": "qgbm",
+          "mean_diff": -0.3577,
+          "z": -1.57,
+          "p": 0.1173,
+          "p_holm": 1.0,
+          "p_bh": 0.203
+        },
+        {
+          "a": "idr",
+          "b": "qrf",
+          "mean_diff": -0.294,
+          "z": -1.31,
+          "p": 0.1894,
+          "p_holm": 1.0,
+          "p_bh": 0.2963
+        },
+        {
+          "a": "emos",
+          "b": "csg",
+          "mean_diff": -0.1789,
+          "z": -1.22,
+          "p": 0.2206,
+          "p_holm": 1.0,
+          "p_bh": 0.3202
+        },
+        {
+          "a": "emos",
+          "b": "qgbm",
+          "mean_diff": -0.1877,
+          "z": -1.11,
+          "p": 0.2689,
+          "p_holm": 1.0,
+          "p_bh": 0.3781
+        },
+        {
+          "a": "emos",
+          "b": "qrf",
+          "mean_diff": -0.1239,
+          "z": -0.69,
+          "p": 0.4899,
+          "p_holm": 1.0,
+          "p_bh": 0.6124
+        },
+        {
+          "a": "csg",
+          "b": "qgbm",
+          "mean_diff": -0.0088,
+          "z": -0.08,
+          "p": 0.9353,
+          "p_holm": 1.0,
+          "p_bh": 0.9353
+        },
+        {
+          "a": "csg",
+          "b": "qrf",
+          "mean_diff": 0.055,
+          "z": 0.92,
+          "p": 0.3589,
+          "p_holm": 1.0,
+          "p_bh": 0.482
+        },
+        {
+          "a": "qgbm",
+          "b": "qrf",
+          "mean_diff": 0.0638,
+          "z": 2.56,
+          "p": 0.0104,
+          "p_holm": 0.3952,
+          "p_bh": 0.0585
+        }
+      ],
+      "by_season_crpss": {
+        "cold_Oct_Mar": {
+          "n": 422,
+          "n_dates": 97,
+          "gauge_to_era5_ratio": 1.054,
+          "clim_season": {
+            "crpss": 0.008,
+            "ci95": [
+              -0.042,
+              0.043
+            ]
+          },
+          "factor": {
+            "crpss": 0.173,
+            "ci95": [
+              0.03,
+              0.281
+            ]
+          },
+          "zonal": {
+            "crpss": 0.128,
+            "ci95": [
+              -0.047,
+              0.261
+            ]
+          },
+          "qm": {
+            "crpss": 0.022,
+            "ci95": [
+              -0.28,
+              0.206
+            ]
+          },
+          "idr": {
+            "crpss": 0.146,
+            "ci95": [
+              0.02,
+              0.248
+            ]
+          },
+          "emos": {
+            "crpss": 0.148,
+            "ci95": [
+              0.065,
+              0.228
+            ]
+          },
+          "csg": {
+            "crpss": 0.208,
+            "ci95": [
+              0.078,
+              0.311
+            ]
+          },
+          "qgbm": {
+            "crpss": 0.264,
+            "ci95": [
+              0.135,
+              0.372
+            ]
+          },
+          "qrf": {
+            "crpss": 0.222,
+            "ci95": [
+              0.116,
+              0.314
+            ]
+          }
+        },
+        "warm_Apr_Sep": {
+          "n": 167,
+          "n_dates": 52,
+          "gauge_to_era5_ratio": 0.752,
+          "clim_season": {
+            "crpss": 0.091,
+            "ci95": [
+              -0.027,
+              0.245
+            ]
+          },
+          "factor": {
+            "crpss": -0.186,
+            "ci95": [
+              -0.515,
+              -0.002
+            ]
+          },
+          "zonal": {
+            "crpss": -0.277,
+            "ci95": [
+              -0.641,
+              -0.08
+            ]
+          },
+          "qm": {
+            "crpss": -0.426,
+            "ci95": [
+              -1.009,
+              -0.093
+            ]
+          },
+          "idr": {
+            "crpss": -0.104,
+            "ci95": [
+              -0.525,
+              0.082
+            ]
+          },
+          "emos": {
+            "crpss": 0.099,
+            "ci95": [
+              -0.044,
+              0.241
+            ]
+          },
+          "csg": {
+            "crpss": 0.128,
+            "ci95": [
+              -0.08,
+              0.345
+            ]
+          },
+          "qgbm": {
+            "crpss": 0.168,
+            "ci95": [
+              0.012,
+              0.343
+            ]
+          },
+          "qrf": {
+            "crpss": 0.107,
+            "ci95": [
+              -0.018,
+              0.23
+            ]
+          }
+        },
+        "DJF": {
+          "n": 240,
+          "n_dates": 56,
+          "gauge_to_era5_ratio": 1.104,
+          "clim_season": {
+            "crpss": 0.0
+          },
+          "factor": {
+            "crpss": 0.152
+          },
+          "zonal": {
+            "crpss": 0.099
+          },
+          "qm": {
+            "crpss": -0.006
+          },
+          "idr": {
+            "crpss": 0.121
+          },
+          "emos": {
+            "crpss": 0.139
+          },
+          "csg": {
+            "crpss": 0.175
+          },
+          "qgbm": {
+            "crpss": 0.301
+          },
+          "qrf": {
+            "crpss": 0.234
+          }
+        },
+        "MAM": {
+          "n": 109,
+          "n_dates": 27,
+          "gauge_to_era5_ratio": 0.92,
+          "clim_season": {
+            "crpss": 0.0
+          },
+          "factor": {
+            "crpss": 0.04
+          },
+          "zonal": {
+            "crpss": -0.041
+          },
+          "qm": {
+            "crpss": -0.155
+          },
+          "idr": {
+            "crpss": 0.065
+          },
+          "emos": {
+            "crpss": 0.061
+          },
+          "csg": {
+            "crpss": 0.089
+          },
+          "qgbm": {
+            "crpss": 0.147
+          },
+          "qrf": {
+            "crpss": 0.113
+          }
+        },
+        "JJA": {
+          "n": 56,
+          "n_dates": 24,
+          "gauge_to_era5_ratio": 0.55,
+          "clim_season": {
+            "crpss": 0.163
+          },
+          "factor": {
+            "crpss": -0.38
+          },
+          "zonal": {
+            "crpss": -0.46
+          },
+          "qm": {
+            "crpss": -0.686
+          },
+          "idr": {
+            "crpss": -0.259
+          },
+          "emos": {
+            "crpss": 0.124
+          },
+          "csg": {
+            "crpss": 0.186
+          },
+          "qgbm": {
+            "crpss": 0.249
+          },
+          "qrf": {
+            "crpss": 0.125
+          }
+        },
+        "SON": {
+          "n": 184,
+          "n_dates": 42,
+          "gauge_to_era5_ratio": 0.978,
+          "clim_season": {
+            "crpss": 0.028
+          },
+          "factor": {
+            "crpss": 0.155
+          },
+          "zonal": {
+            "crpss": 0.106
+          },
+          "qm": {
+            "crpss": 0.011
+          },
+          "idr": {
+            "crpss": 0.146
+          },
+          "emos": {
+            "crpss": 0.156
+          },
+          "csg": {
+            "crpss": 0.226
+          },
+          "qgbm": {
+            "crpss": 0.206
+          },
+          "qrf": {
+            "crpss": 0.195
+          }
+        }
+      },
+      "notes": "Primary test: two-way (dam, date) cluster-robust z (pairwise_cluster_*); sensitivity: DM tests on date means (Newey-West, 3 lags; pairwise_dm_*). p_holm and p_bh adjust over all pairs of this sample and score. Reliability bands are pointwise. dams_positive_descriptive is not a test.",
+      "tail_sensitivity_qgbm_twcrpss": {
+        "exponential": 0.161,
+        "linear_to_cap": 0.161
+      },
+      "twcrps_threshold_sensitivity": {
+        "20": {
+          "n_gauge_ge": 287,
+          "clim_season": {
+            "twcrpss": 0.013,
+            "ci95": [
+              -0.026,
+              0.044
+            ],
+            "cluster_z_p": [
+              0.96,
+              0.3352
+            ]
+          },
+          "factor": {
+            "twcrpss": 0.094,
+            "ci95": [
+              -0.097,
+              0.236
+            ],
+            "cluster_z_p": [
+              1.32,
+              0.1853
+            ]
+          },
+          "zonal": {
+            "twcrpss": 0.04,
+            "ci95": [
+              -0.2,
+              0.208
+            ],
+            "cluster_z_p": [
+              0.48,
+              0.6348
+            ]
+          },
+          "qm": {
+            "twcrpss": -0.056,
+            "ci95": [
+              -0.395,
+              0.154
+            ],
+            "cluster_z_p": [
+              -0.55,
+              0.5801
+            ]
+          },
+          "idr": {
+            "twcrpss": 0.095,
+            "ci95": [
+              -0.076,
+              0.232
+            ],
+            "cluster_z_p": [
+              1.45,
+              0.1463
+            ]
+          },
+          "emos": {
+            "twcrpss": 0.144,
+            "ci95": [
+              0.058,
+              0.229
+            ],
+            "cluster_z_p": [
+              3.72,
+              0.0002
+            ]
+          },
+          "csg": {
+            "twcrpss": 0.19,
+            "ci95": [
+              0.061,
+              0.305
+            ],
+            "cluster_z_p": [
+              2.83,
+              0.0046
+            ]
+          },
+          "qgbm": {
+            "twcrpss": 0.224,
+            "ci95": [
+              0.089,
+              0.354
+            ],
+            "cluster_z_p": [
+              3.53,
+              0.0004
+            ]
+          },
+          "qrf": {
+            "twcrpss": 0.189,
+            "ci95": [
+              0.071,
+              0.299
+            ],
+            "cluster_z_p": [
+              3.27,
+              0.0011
+            ]
+          }
+        },
+        "30": {
+          "n_gauge_ge": 148,
+          "clim_season": {
+            "twcrpss": 0.008,
+            "ci95": [
+              -0.033,
+              0.038
+            ],
+            "cluster_z_p": [
+              0.59,
+              0.5583
+            ]
+          },
+          "factor": {
+            "twcrpss": 0.085,
+            "ci95": [
+              -0.157,
+              0.245
+            ],
+            "cluster_z_p": [
+              0.97,
+              0.3342
+            ]
+          },
+          "zonal": {
+            "twcrpss": 0.031,
+            "ci95": [
+              -0.295,
+              0.222
+            ],
+            "cluster_z_p": [
+              0.3,
+              0.7639
+            ]
+          },
+          "qm": {
+            "twcrpss": -0.123,
+            "ci95": [
+              -0.632,
+              0.137
+            ],
+            "cluster_z_p": [
+              -0.92,
+              0.3567
+            ]
+          },
+          "idr": {
+            "twcrpss": 0.073,
+            "ci95": [
+              -0.168,
+              0.23
+            ],
+            "cluster_z_p": [
+              0.86,
+              0.3905
+            ]
+          },
+          "emos": {
+            "twcrpss": 0.123,
+            "ci95": [
+              0.03,
+              0.216
+            ],
+            "cluster_z_p": [
+              2.81,
+              0.0049
+            ]
+          },
+          "csg": {
+            "twcrpss": 0.185,
+            "ci95": [
+              0.039,
+              0.304
+            ],
+            "cluster_z_p": [
+              2.27,
+              0.023
+            ]
+          },
+          "qgbm": {
+            "twcrpss": 0.202,
+            "ci95": [
+              0.048,
+              0.341
+            ],
+            "cluster_z_p": [
+              2.6,
+              0.0092
+            ]
+          },
+          "qrf": {
+            "twcrpss": 0.173,
+            "ci95": [
+              0.033,
+              0.291
+            ],
+            "cluster_z_p": [
+              2.44,
+              0.0146
+            ]
+          }
+        },
+        "40": {
+          "n_gauge_ge": 76,
+          "clim_season": {
+            "twcrpss": 0.008,
+            "ci95": [
+              -0.045,
+              0.038
+            ],
+            "cluster_z_p": [
+              0.53,
+              0.5968
+            ]
+          },
+          "factor": {
+            "twcrpss": 0.051,
+            "ci95": [
+              -0.276,
+              0.255
+            ],
+            "cluster_z_p": [
+              0.49,
+              0.6242
+            ]
+          },
+          "zonal": {
+            "twcrpss": -0.01,
+            "ci95": [
+              -0.496,
+              0.233
+            ],
+            "cluster_z_p": [
+              -0.08,
+              0.9361
+            ]
+          },
+          "qm": {
+            "twcrpss": -0.244,
+            "ci95": [
+              -1.067,
+              0.087
+            ],
+            "cluster_z_p": [
+              -1.41,
+              0.1585
+            ]
+          },
+          "idr": {
+            "twcrpss": 0.014,
+            "ci95": [
+              -0.343,
+              0.196
+            ],
+            "cluster_z_p": [
+              0.14,
+              0.8898
+            ]
+          },
+          "emos": {
+            "twcrpss": 0.084,
+            "ci95": [
+              -0.001,
+              0.185
+            ],
+            "cluster_z_p": [
+              2.0,
+              0.0454
+            ]
+          },
+          "csg": {
+            "twcrpss": 0.158,
+            "ci95": [
+              0.019,
+              0.281
+            ],
+            "cluster_z_p": [
+              1.87,
+              0.0611
+            ]
+          },
+          "qgbm": {
+            "twcrpss": 0.161,
+            "ci95": [
+              0.017,
+              0.303
+            ],
+            "cluster_z_p": [
+              1.93,
+              0.0537
+            ]
+          },
+          "qrf": {
+            "twcrpss": 0.135,
+            "ci95": [
+              -0.009,
+              0.25
+            ],
+            "cluster_z_p": [
+              1.77,
+              0.077
+            ]
+          }
+        },
+        "50": {
+          "n_gauge_ge": 42,
+          "clim_season": {
+            "twcrpss": 0.008,
+            "ci95": [
+              -0.05,
+              0.037
+            ],
+            "cluster_z_p": [
+              0.5,
+              0.619
+            ]
+          },
+          "factor": {
+            "twcrpss": 0.016,
+            "ci95": [
+              -0.434,
+              0.291
+            ],
+            "cluster_z_p": [
+              0.14,
+              0.8862
+            ]
+          },
+          "zonal": {
+            "twcrpss": -0.036,
+            "ci95": [
+              -0.678,
+              0.264
+            ],
+            "cluster_z_p": [
+              -0.24,
+              0.8079
+            ]
+          },
+          "qm": {
+            "twcrpss": -0.36,
+            "ci95": [
+              -1.564,
+              0.059
+            ],
+            "cluster_z_p": [
+              -1.63,
+              0.1034
+            ]
+          },
+          "idr": {
+            "twcrpss": -0.044,
+            "ci95": [
+              -0.62,
+              0.17
+            ],
+            "cluster_z_p": [
+              -0.34,
+              0.7302
+            ]
+          },
+          "emos": {
+            "twcrpss": 0.049,
+            "ci95": [
+              -0.022,
+              0.167
+            ],
+            "cluster_z_p": [
+              1.38,
+              0.1689
+            ]
+          },
+          "csg": {
+            "twcrpss": 0.12,
+            "ci95": [
+              0.013,
+              0.258
+            ],
+            "cluster_z_p": [
+              1.73,
+              0.0842
+            ]
+          },
+          "qgbm": {
+            "twcrpss": 0.129,
+            "ci95": [
+              -0.006,
+              0.285
+            ],
+            "cluster_z_p": [
+              1.55,
+              0.1208
+            ]
+          },
+          "qrf": {
+            "twcrpss": 0.1,
+            "ci95": [
+              -0.031,
+              0.221
+            ],
+            "cluster_z_p": [
+              1.39,
+              0.1642
+            ]
+          }
+        }
+      }
+    }
+  }
+}

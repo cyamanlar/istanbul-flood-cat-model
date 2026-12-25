@@ -41,6 +41,22 @@ Figure 8b, reference) updated on the same day.
   -0.117. ERA5-wet days (12,588): twCRPS >= 40 mm EMOS +0.048 (0.017-0.087), quantile GBM +0.043
   (0.006-0.080), factor -0.14, quantile mapping -0.47. Annual maxima: no method beats climatology. 27 % of
   gauge days >= 40 mm had < 10 mm in ERA5. Return levels at held-out dams: factor and quantile mapping +23 %.
+* Third independent review (25 December 2026, later; no new data needed). Bug fix in
+  `scripts/ml_bias_correction.py` (`era5_daily`): each yearly ERA5 file ends at 00 UTC on 1 January, so 31 December
+  appeared twice with partial totals (and 1 January had a wrong previous-day value); pieces of a day are now combined
+  across files. `outputs/tables/dam_daily_era5.csv` rebuilt (91 duplicate dam-days removed). Results of
+  `ml_bias_correction.py` and `groundsource_validation.py` use the same function and may change slightly on those days
+  when rerun. `scripts/ml_benchmark.py`: two-way (dam, date) cluster-robust test as the primary test (date-mean DM kept
+  as sensitivity), one factor's spread by minimum CRPS, threshold-weighted CRPS at 20/30/40/50 mm, area of
+  applicability with ERA5-only predictors, `CV=dam` option (writes `ml_benchmark_logo.json`), day-convention check of
+  the zonal ratios. New `scripts/gauge_qc.py` (`gauge_qc.json`, `gauge_qc_flags.csv`). Heavy-rain days (589):
+  censored-normal EMOS +0.121 (95 % CI 0.043-0.196, cluster p = 0.0001; primary), CSG +0.162 (0.055-0.260), QRF
+  +0.104 (FDR only), quantile GBM +0.087 and IDR +0.046 n.s., one factor +0.072 and zonal factor +0.012 n.s.;
+  twCRPS skill of EMOS +0.134 / +0.115 / +0.080 / +0.049 at 20 / 30 / 40 / 50 mm. Leave-one-dam-out: quantile GBM
+  +0.238 (vs +0.087). AOA: 6.3 % of cases outside, no dam singled out (old Terkos flag came from dam coordinates).
+  Zonal ratios on the 07-07 day: 1.66 / 1.32 (UTC: 1.66 / 1.39). Gauge QC: no negatives or gap accumulations, one
+  isolated heavy day kept. Five key papers checked again against their PDFs; paper, README, simulator, skeleton and
+  abstracts updated.
 * Second independent review (25 December 2026), `scripts/ml_benchmark.py` revised: dam latitude and longitude removed
   from the predictors (dam identifiers with 7 dams); new seasonal climatology (+-1 month), the model's zonal factor
   re-estimated in each fold, isotonic distributional regression (Henzi et al. 2021) and censored shifted gamma EMOS
