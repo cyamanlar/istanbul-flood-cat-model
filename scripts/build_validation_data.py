@@ -107,7 +107,7 @@ sst = [dict(k=k, aal=round(r["AAL"] / 1e6, 2), l100=round(r["L100"] / 1e6, 1), l
        for h, k in pick for r in T if r["hazard"] == h and r["basis"] != "AEP"]
 assert len(sst) == 6, "sst_losses.json rows missing"
 
-V = dict(version="v0.9.0", sst=sst, gs=gs, districts=dist, spearman=sd["spearman_flood_days_vs_model_AAL_per_mille"],
+V = dict(version="v0.10.0", sst=sst, gs=gs, districts=dist, spearman=sd["spearman_flood_days_vs_model_AAL_per_mille"],
          reports_districts=sd["reports_localised_le_50km2_in_districts"], arf=arf, ens=ens, bl=bl, cerra=cerra)
 js = json.dumps(V, separators=(",", ":"), ensure_ascii=False)
 open("docs/simulator/validation_data.json", "w", encoding="utf-8").write(js)
