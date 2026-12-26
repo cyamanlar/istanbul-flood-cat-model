@@ -41,3 +41,9 @@ Large gridded files are not stored in the repository (GitHub refuses files over 
 | `external/surface/Copernicus_DSM_COG_10_N4{0,1}_00_E029_00_DEM.tif` (not in the repository) | Copernicus DEM GLO-30 tiles east of 29.3E | ESA, Copernicus DEM (doi:10.5270/ESA-c5d3d65), AWS open data | Copernicus DEM licence: free use with attribution | 39 + 9 MB | `scripts/download_surface_data.py` |
 | `outputs/tables/surface_features.csv` (in the repository) | Per-cell land cover, built-up surface, population, elevation, slope and depressions derived from the files above | Derived, `scripts/surface_features.py` | CC BY 4.0 / Copernicus | 30 kB | — |
 | `outputs/hazard/*.npz` (in the repository) | Storm catalogue, SLAM regions, WRF footprints on the CERRA grid | Derived | as their sources | 4.7 MB | the v0.9 scripts |
+
+### Added in v0.10.3 (26 December 2026)
+
+| Path | Content | Source | Licence / terms |
+|---|---|---|---|
+| `wrf/cases/<case>/wrf/rain10min_d03_*.nc` (not in the repository, 402 MB) | 1 km WRF rainfall, 10-minute accumulations, six storms and the 2009 sensitivity runs | This project, WRF-ARW 4.6 driven by ERA5 | CC BY 4.0, archived on Zenodo, [doi:10.5281/zenodo.25655185](https://doi.org/10.5281/zenodo.25655185) |

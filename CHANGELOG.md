@@ -2,6 +2,21 @@
 
 Dates are when the change was made. Each entry says what changed, why and with which evidence.
 
+## v0.10.3 – 26 December 2026 – sixth review: ARF definition, WRF details, clarity (no new data)
+
+* Paper Section 5.6: the scale/error split depends on the ARF definition. Storm by storm the WRF ARF for an ERA5
+  cell is 0.99 for 24 h (0.98–1.00) and 0.65 for 1 h (0.55–0.74); the daily scale effect of 1.10 comes from the
+  multi-storm (annual-maximum) definition, which matches the gauge/ERA5 ratio of annual maxima. Values from
+  `outputs/tables/arf_summary.json` (no new computation).
+* 1 km WRF rain fields (13 runs, 402 MB) archived on Zenodo as a dataset, 10.5281/zenodo.25655185 (CC BY 4.0), so the ARFs and the
+  scale/error split can be reproduced without rerunning WRF; linked from README, `wrf/README.md`, `data/README.md`
+  and the paper.
+* Paper 1 manuscript (kept outside the repository): ARF written as an equation with the multi-storm definition
+  justified and the event ARF reported; 2009 sensitivity ensemble described correctly (re-initialised 8 Sep 12 UTC,
+  control and six variants, one CERRA-initialised run); SST constant at its initial ERA5 value, run lengths
+  36–84 h, nest time steps 45/15/5 s and WPS default MODIS land cover stated; station sources for the WRF checks
+  added to the data table; zones and method abbreviations defined at first use; worked example of the scale share.
+
 ## v0.10.2 – 26 December 2026 – fifth review: year clusters, one test framework, fixed-day ARF
 
 A fifth review found that dam clusters ignore the same-day dependence across dams (one storm reaches all dams),

@@ -49,7 +49,7 @@ python wrf/03_wrf_rain_check.py ist2009           # WRF vs stations, 0.25 deg ce
 python wrf/04_wrf_building_replay.py ist2009      # WRF rainfall -> Ayamama building depths vs observed 2009 depths
 ```
 
-Outputs go to `outputs/wrf/<case>/`. wrfout files and ERA5 GRIB stay out of git (`.gitignore`).
+Outputs go to `outputs/wrf/<case>/`. wrfout files and ERA5 GRIB stay out of git (`.gitignore`). The 1 km rain fields of all runs used in the paper (`rain10min_d03_*.nc`, 10-minute accumulations, 402 MB) are archived on Zenodo, [doi:10.5281/zenodo.25655185](https://doi.org/10.5281/zenodo.25655185) (CC BY 4.0); copy them to `wrf/cases/<case>/wrf/` to reproduce the ARF tables without rerunning WRF.
 
 ## What is checked
 
