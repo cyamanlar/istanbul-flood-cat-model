@@ -1,4 +1,4 @@
-"""Leakage-proof benchmark of corrections for ERA5 heavy daily rainfall at the dam gauges
+"""Benchmark (one dam and one year held out) of corrections for ERA5 heavy daily rainfall at the dam gauges
 (v0.10; answers the independent reviews of 24-25 December 2026).
 
 Revision of 25 December 2026 (second independent review)
@@ -689,7 +689,7 @@ def plot(figdata):
     ax.axvline(0, color="#999", lw=0.8)
     ax.set_yticks(range(len(names)), [f"{label[n]}\n(n = {figdata[n][2]['n']})" for n in names])
     ax.set_xlabel("CRPS skill vs climatology, 95 % interval\n(higher = better \u2192)")
-    ax.set_title("a  Leakage-proof skill (dam \u00d7 year)", loc="left", fontsize=9)
+    ax.set_title("a  Skill with dam and year held out", loc="left", fontsize=9)
     ax.legend(loc="upper left", bbox_to_anchor=(-0.05, -0.25), ncol=2, frameon=False, fontsize=7)
     bx = axs[1]
     E, pit, summ = figdata["pot"] if "pot" in figdata else figdata[names[0]]

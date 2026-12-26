@@ -2,7 +2,7 @@
 
 Dates are when the change was made. Each entry says what changed, why and with which evidence.
 
-## v0.10.1 (unreleased) – 25 December 2026 – fourth review: few-cluster inference, selection, scale/error uncertainty, map
+## v0.10.1 – 25 December 2026 – fourth review: few-cluster inference, selection, scale/error uncertainty, map
 
 A fourth full review of the Paper 1 manuscript asked for tests that respect the seven dam clusters, a check of the
 ERA5-selected heavy-rain sample, the uncertainty of the areal reduction factor in the scale/error split, a study map
@@ -25,6 +25,8 @@ awaited.
   1.28 (1.00–1.62) Asian side; share of the log gap explained by scale 19 % (13–29 %) and 28 % (16–77 %).
 * `scripts/study_area_map.py` (new) → `outputs/figures/study_area_map.png`: dams, the 32 ERA5 cells and the 1 km WRF
   domain (d03 outline from the namelist).
+* Figure `ml_benchmark.png`: panel title "Leakage-proof skill" replaced by "Skill with dam and year held out" (full rerun of
+  `scripts/ml_benchmark.py`; all 4,970 values in `ml_benchmark.json` identical to the previous run).
 * Paper 1 manuscript: title "can and cannot recover"; WRF methods section and configuration table; study map;
   wild cluster bootstrap p-values; selection effect; ARF uncertainty propagated; CERRA-Land result marked as
   possibly in-sample; "leakage-proof" replaced by "validation that excludes shared weather"; statement on the use
