@@ -7,7 +7,7 @@ An open, end-to-end **probabilistic catastrophe model for flash/pluvial flood in
 
 📄 **Paper:** [`docs/paper.md`](docs/paper.md) · [PDF](docs/paper.pdf). It covers the method, results, uncertainty analysis, a validation scorecard and recommendations.
 
-📦 **Cite the code:** archived on Zenodo, [doi:10.5281/zenodo.25612122](https://doi.org/10.5281/zenodo.25612122) (all versions; v0.10.0: [doi:10.5281/zenodo.25626359](https://doi.org/10.5281/zenodo.25626359); v0.9.1: [doi:10.5281/zenodo.25612123](https://doi.org/10.5281/zenodo.25612123)).
+📦 **Cite the code:** archived on Zenodo, [doi:10.5281/zenodo.25612122](https://doi.org/10.5281/zenodo.25612122) (all versions; v0.10.1: [doi:10.5281/zenodo.25647671](https://doi.org/10.5281/zenodo.25647671); v0.10.0: [doi:10.5281/zenodo.25626359](https://doi.org/10.5281/zenodo.25626359); v0.9.1: [doi:10.5281/zenodo.25612123](https://doi.org/10.5281/zenodo.25612123)).
 
 ---
 

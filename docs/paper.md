@@ -1,6 +1,6 @@
 # Probabilistic Pluvial Flood Catastrophe Model for Istanbul
 
-Working paper · December 2026 · Version 0.10.0 (25 December 2026: leakage-proof benchmark of rainfall corrections after three independent reviews, Section 5.6; version 0.9.0 on 20 December 2026; first revised as version 0.3 on 22 November 2026; Section 5.6 on machine learning added 2 December 2026; Section 5.7 on validation against reported floods added 4 December 2026; Section 5.8 on point and areal rainfall added 5 December 2026; Section 5.9 on the CERRA regional reanalysis added 11 December 2026 (v0.8.0); Section 5.10 on stochastic storm transposition added 14 December 2026 and Section 5.11 on surface water 15 and 19 December 2026; internal review revisions 19–20 December 2026 (v0.9.0); Sections 3–7 brought up to date and uncertainty band widened after an independent audit, 5 December 2026) · Open code and data (MIT licence)
+Working paper · December 2026 · Version 0.10.1 (25 December 2026: few-cluster tests, selection check and scale/error uncertainty, Section 5.6; version 0.10.0 on 25 December 2026: benchmark of rainfall corrections with one gauge and one year held out; version 0.9.0 on 20 December 2026; first revised as version 0.3 on 22 November 2026; Section 5.6 on machine learning added 2 December 2026; Section 5.7 on validation against reported floods added 4 December 2026; Section 5.8 on point and areal rainfall added 5 December 2026; Section 5.9 on the CERRA regional reanalysis added 11 December 2026 (v0.8.0); Section 5.10 on stochastic storm transposition added 14 December 2026 and Section 5.11 on surface water 15 and 19 December 2026; internal review revisions 19–20 December 2026 (v0.9.0); Sections 3–7 brought up to date and uncertainty band widened after an independent audit, 5 December 2026) · Open code and data (MIT licence)
 
 *Subtitle:* ERA5 hazard, building-level exposure and validation against the September 2009 flash flood
 
@@ -723,7 +723,7 @@ An open catastrophe model built from ERA5, OpenStreetMap and the Copernicus DEM 
 
 ## Appendix A. Code availability and reproducibility
 
-All results can be reproduced from the repository `istanbul-flood-cat-model` (MIT licence) with Python 3.10+ and NumPy, pandas and Matplotlib. Each release is archived on Zenodo: [doi:10.5281/zenodo.25612122](https://doi.org/10.5281/zenodo.25612122) (all versions); version 0.10.0, the code behind all results in this version, including the benchmark in Section 5.6, is [doi:10.5281/zenodo.25626359](https://doi.org/10.5281/zenodo.25626359); version 0.9.1 is [doi:10.5281/zenodo.25612123](https://doi.org/10.5281/zenodo.25612123).
+All results can be reproduced from the repository `istanbul-flood-cat-model` (MIT licence) with Python 3.10+ and NumPy, pandas and Matplotlib. Each release is archived on Zenodo: [doi:10.5281/zenodo.25612122](https://doi.org/10.5281/zenodo.25612122) (all versions); version 0.10.1, the code behind all results in this version, including the benchmark and the few-cluster tests in Section 5.6, is [doi:10.5281/zenodo.25647671](https://doi.org/10.5281/zenodo.25647671); version 0.10.0 is [doi:10.5281/zenodo.25626359](https://doi.org/10.5281/zenodo.25626359); version 0.9.1 is [doi:10.5281/zenodo.25612123](https://doi.org/10.5281/zenodo.25612123).
 
 | Step | Command | Output |
 | --- | --- | --- |

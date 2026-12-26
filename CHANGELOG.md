@@ -8,6 +8,7 @@ A fourth full review of the Paper 1 manuscript asked for tests that respect the 
 ERA5-selected heavy-rain sample, the uncertainty of the areal reduction factor in the scale/error split, a study map
 and a WRF methods section. Everything that needs no new data was done; ERA5-ecPoint and MGM hourly data are still
 awaited.
+Archived on Zenodo: release v0.10.1 has the DOI 10.5281/zenodo.25647671.
 
 * `scripts/ml_benchmark.py`: writes case-level scores of the heavy-rain sample
   (`outputs/tables/ml_benchmark_cases_pot.csv`; `CASES_ONLY=1 SAMPLES=pot` writes only this file). Results unchanged.
