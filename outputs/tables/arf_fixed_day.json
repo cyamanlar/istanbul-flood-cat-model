@@ -1,0 +1,42 @@
+{
+  "events": [
+    "ist2009",
+    "ist2011",
+    "ist2015",
+    "ist2016",
+    "ist2017",
+    "ist2026"
+  ],
+  "threshold_mm": 40.0,
+  "spinup_h": 6,
+  "sliding_24h": {
+    "cells": 32,
+    "arf_mean": 0.906,
+    "arf_ci90": [
+      0.882,
+      0.93
+    ],
+    "scale_factor": 1.103,
+    "scale_factor_ci90": [
+      1.076,
+      1.134
+    ]
+  },
+  "fixed_utc_day": {
+    "cells": 32,
+    "arf_mean": 0.909,
+    "arf_ci90": [
+      0.885,
+      0.932
+    ],
+    "scale_factor": 1.1,
+    "scale_factor_ci90": [
+      1.073,
+      1.13
+    ]
+  },
+  "fixed_0707_day": {
+    "cells": 0,
+    "note": "not computable: not every run holds a whole day of this kind after spin-up (runs end at 00 UTC, before the 04 UTC end of the gauge day)"
+  }
+}

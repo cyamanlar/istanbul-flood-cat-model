@@ -2,6 +2,34 @@
 
 Dates are when the change was made. Each entry says what changed, why and with which evidence.
 
+## v0.10.2 – 26 December 2026 – fifth review: year clusters, one test framework, fixed-day ARF
+
+A fifth review found that dam clusters ignore the same-day dependence across dams (one storm reaches all dams),
+that some p-values still came from the asymptotic test, and that the WRF ARF (sliding 24 h) and the gauge/ERA5
+ratio (fixed days) used different windows.
+
+* `scripts/ml_benchmark.py`: the case-level file also holds threshold-weighted CRPS at 20, 30, 40 and 50 mm.
+* `scripts/wild_cluster_bootstrap.py`: year clusters are primary (Webb weights, 99,999 draws; Rademacher, all
+  2^13, as a check), dam clusters secondary; CRPS and twCRPS at 20-50 mm; EMOS forms also against the seasonal
+  climatology. Censored-normal EMOS vs climatology p = 0.007 (years), vs seasonal climatology p = 0.001; twCRPS
+  20 and 30 mm p = 0.005, 40 mm 0.049 (Holm 0.43), 50 mm 0.22. Over years, no secondary method beats
+  climatology after Holm (CSG 0.13, QRF 0.22, QGBM 0.96).
+* `scripts/arf_fixed_day.py` (new) → `outputs/tables/arf_fixed_day.json`: WRF 24 h ARF on fixed UTC days 0.909
+  (90 % 0.885–0.932) against 0.906 for sliding maxima; the 07-07 day cannot be formed (runs end at 00 UTC).
+* `scripts/ml_benchmark.py`: `CASES_ONLY=1` writes case-level scores for all three samples
+  (`ml_benchmark_cases_{pot,wet,annmax}.csv`).
+* `scripts/wild_cluster_bootstrap.py`: also ERA5-wet days and annual maxima against climatology, and pairwise tests
+  among the EMOS forms and the machine-learning methods. Wet days: every method beats climatology after Holm.
+  Annual maxima: no method beats climatology; over years only the seasonal climatology is significantly worse
+  (p = 0.001). Pairwise over years: CSG beats QGBM after Holm (p = 0.005, Holm 0.029); censored-normal EMOS vs
+  QGBM/QRF p = 0.12/0.09; EMOS vs CSG p = 0.13.
+* Paper 1 text (no new data): climatology defined as the sample climatology of the training gauges; annual-maximum
+  sample explained (maxima can fall on different days); predictors limited to ERA5 rainfall stated; skill
+  is for ungauged sites inside the network; E described as a residual that includes gauge undercatch; WRF ARF
+  probably biased towards 1 because of the model's effective resolution of about seven grid lengths
+  (Skamarock 2004); storm-selection caveat; return-level check limited by 13-year empirical quantiles.
+* README and paper Section 5.6 updated.
+
 ## v0.10.1 – 25 December 2026 – fourth review: few-cluster inference, selection, scale/error uncertainty, map
 
 A fourth full review of the Paper 1 manuscript asked for tests that respect the seven dam clusters, a check of the
