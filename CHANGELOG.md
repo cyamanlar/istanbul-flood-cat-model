@@ -4,6 +4,8 @@ Dates are when the change was made. Each entry says what changed, why and with w
 
 ## v0.10.3 – 26 December 2026 – sixth review: ARF definition, WRF details, clarity (no new data)
 
+Archived on Zenodo: release v0.10.3 has the DOI 10.5281/zenodo.25657371.
+
 * Paper Section 5.6: the scale/error split depends on the ARF definition. Storm by storm the WRF ARF for an ERA5
   cell is 0.99 for 24 h (0.98–1.00) and 0.65 for 1 h (0.55–0.74); the daily scale effect of 1.10 comes from the
   multi-storm (annual-maximum) definition, which matches the gauge/ERA5 ratio of annual maxima. Values from
