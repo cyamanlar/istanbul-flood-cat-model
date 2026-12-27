@@ -743,3 +743,7 @@ Uncertainty analysis (Section 5.5): `python scripts/sensitivity_uncertainty.py`,
 Key settings (`config.json`): random seed 2026 (portfolio stream 2126); 50,000 simulated years; regional GEV shape; rainfall cap 400 mm/day; correlation length 40 km; zonal bias factors 1.69 / 1.55 / 1.41 with an ensemble band of ×0.82–1.22; deductible 1 % of TIV; secondary-uncertainty CV 0.4; Clausius–Clapeyron rate 7 %/°C.
 
 The model also exports Oasis LMF model files (footprint, vulnerability, damage and intensity bins, keys) and an OED exposure file, and includes a CLIMADA bridge script for an independent engine check. Neither external run has been carried out yet.
+
+---
+
+© 2026 cyamanlar · [github.com/cyamanlar](https://github.com/cyamanlar) · MIT License · istanbul-flood-cat-model v0.10.3

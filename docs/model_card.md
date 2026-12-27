@@ -43,3 +43,7 @@ Central (P50) and 90 % range from a 40-run epistemic ensemble: AAL EUR 1.6 m (0.
 
 ## Intended users
 Cat modelling, exposure management, actuarial pricing, capital modelling (Solvency II) and climate-risk (ORSA, TCFD/ISSB) teams.
+
+---
+
+© 2026 cyamanlar · [github.com/cyamanlar](https://github.com/cyamanlar) · MIT License · istanbul-flood-cat-model v0.10.3

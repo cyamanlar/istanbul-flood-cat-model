@@ -342,3 +342,7 @@ Full list in the paper.
 ## Licence and attribution
 
 Code: MIT. Building footprints and waterways © OpenStreetMap contributors, ODbL. The project contains modified Copernicus Climate Change Service information (ERA5) and modified Copernicus DEM data. Station rainfall values are taken from the publications cited.
+
+---
+
+© 2026 cyamanlar · [github.com/cyamanlar](https://github.com/cyamanlar) · MIT License · istanbul-flood-cat-model v0.10.3
