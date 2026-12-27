@@ -1,6 +1,6 @@
 """
 BUILDING-LEVEL MODULE - western Istanbul (Ayamama, Haramidere, Alibey and
-Catalca catchments), validated against the 8-9 September 2009 flash flood.
+Catalca catchments), calibrated to and compared with the 8-9 September 2009 flash flood.
 
 Inputs (all open data)
   * OpenStreetMap building footprints  (c) OpenStreetMap contributors, ODbL

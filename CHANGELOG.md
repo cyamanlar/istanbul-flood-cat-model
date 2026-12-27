@@ -2,6 +2,20 @@
 
 Dates are when the change was made. Each entry says what changed, why and with which evidence.
 
+## Unreleased – 27 December 2026 – claims about 2009, model card, labels (no change to the model or its results)
+
+* The 2009 event is described as the calibration event everywhere; "validated against 2009" is removed from the README,
+  the paper, the simulator and the code comments. The four published depths are fitted with an error of 0.40 m; a
+  constant depth gives 0.51 m. They are called "published", because the source calculated them with EPA SWMM.
+* New `scripts/scenario_2009_check.py` and `outputs/tables/scenario_2009_check.json`: the portfolio's "2009-style" storm
+  (EUR 35.5 m, about 1-in-680 years) uses hand-set rainfall. With the 2009 station totals the loss is EUR 0.7–16 m, about
+  1-in-5 to 1-in-94 years. The paper no longer presents the 1-in-680 figure as consistent with Yucel (2015).
+* The comparison of the EUR 551 m replay with the reported USD 70–175 m is marked as nominal: neither currency nor price
+  level is converted.
+* Model card brought from v0.3 to v0.10.3 (ERA5 band, ensemble ranges, areal reduction factor, validation status).
+* Version labels in the simulator and `validation_data.json` set to v0.10.3; `tests/test_dashboard.py` passes again.
+* `docs/paper.pdf` rebuilt with the new `scripts/build_paper_pdf.py`; equations are now typeset instead of shown as source code.
+
 ## v0.10.3 – 26 December 2026 – sixth review: ARF definition, WRF details, clarity (no new data)
 
 Archived on Zenodo: release v0.10.3 has the DOI 10.5281/zenodo.25657371.

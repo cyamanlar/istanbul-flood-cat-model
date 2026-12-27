@@ -1,0 +1,44 @@
+{
+  "portfolio": {
+    "stylised": {
+      "loss_EUR_m": 35.5,
+      "return_period_yrs": 675.7,
+      "max_rain_mm": 230.0,
+      "return_period_range_10_portfolios": [
+        571.4,
+        1250.0
+      ]
+    },
+    "wettest_gauge": {
+      "loss_EUR_m": 16.2,
+      "return_period_yrs": 93.6,
+      "max_rain_mm": 204.4,
+      "return_period_range_10_portfolios": [
+        92.2,
+        163.9
+      ]
+    },
+    "idw_cell": {
+      "loss_EUR_m": 0.7,
+      "return_period_yrs": 4.5,
+      "max_rain_mm": 125.6,
+      "return_period_range_10_portfolios": [
+        3.4,
+        5.6
+      ]
+    },
+    "idw_location": {
+      "loss_EUR_m": 3.5,
+      "return_period_yrs": 10.3,
+      "max_rain_mm": 169.8
+    }
+  },
+  "building_level_depths": {
+    "n_points": 4,
+    "mae_model_m": 0.4,
+    "bias_model_m": -0.38,
+    "mae_constant_mean_m": 0.51,
+    "mae_leave_one_out_mean_m": 0.68,
+    "mae_model_with_cobancesme_m": 2.83
+  }
+}

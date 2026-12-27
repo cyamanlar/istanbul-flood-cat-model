@@ -1,5 +1,5 @@
 """
-Building-level flood model for western Istanbul + validation against 8-9 Sept 2009.
+Building-level flood model for western Istanbul + replay of 8-9 Sept 2009 (the calibration event).
 
     python run_building_level.py
     python run_building_level.py --data-dir "D:/data/istanbul_open_data"

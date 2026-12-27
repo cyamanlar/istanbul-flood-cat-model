@@ -123,7 +123,7 @@ def main():
         flag = "   <- Solvency II 99.5% VaR" if rp == 200 else ""
         print(f"1-in-{rp:<4d} loss      : {v / m:8.2f} m  ({v / tiv * 100:.2f}% TIV){flag}")
     print(f"TVaR 99.5%          : {base['TVaR_99_5_EUR'] / m:8.2f} m")
-    print(f"2009-style scenario : {sc_loss / m:8.2f} m  (~1-in-{sc_rp:.0f} yr on the baseline EP curve)")
+    print(f"Stylised storm      : {sc_loss / m:8.2f} m  (~1-in-{sc_rp:.0f} yr on the baseline EP curve; hand-set rain shaped after 2009)")
     for r in rows[1:]:
         print(f"+{r['warming_degC']:g} C warming     : AAL {r['AAL_gross_EUR'] / m:.2f} m "
               f"(+{(r['AAL_gross_EUR'] / base['AAL_gross_EUR'] - 1) * 100:.0f}%), "

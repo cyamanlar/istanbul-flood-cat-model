@@ -3,7 +3,7 @@
 
 [![DOI](https://zenodo.org/badge/github/1467424534.svg)](https://doi.org/10.5281/zenodo.25612122)
 
-An open, end-to-end **probabilistic catastrophe model for flash/pluvial flood in Istanbul**, built the way insurers and reinsurers structure cat models, validated against the **8–9 September 2009 flash flood**, and reviewed for model risk. It runs on a laptop with NumPy, pandas and Matplotlib, and exports **Oasis LMF** files and a **CLIMADA** bridge.
+An open, end-to-end **probabilistic catastrophe model for flash/pluvial flood in Istanbul**, built the way insurers and reinsurers structure cat models, with its building-level depths calibrated to the **8–9 September 2009 flash flood**, and reviewed for model risk. It runs on a laptop with NumPy, pandas and Matplotlib, and exports **Oasis LMF** files and a **CLIMADA** bridge.
 
 📄 **Paper:** [`docs/paper.md`](docs/paper.md) · [PDF](docs/paper.pdf). It covers the method, results, uncertainty analysis, a validation scorecard and recommendations.
 
@@ -36,7 +36,7 @@ An open, end-to-end **probabilistic catastrophe model for flash/pluvial flood in
 | Adaptation & land use | drainage capacity in flood-prone zones, floodplain development, raised ground floors |
 | Insurance terms | deductible (0–5 % of TIV) |
 
-It shows AAL, the 1-in-200 (Solvency II) loss, TVaR 99.5 %, a 2009-style event loss, the EP curve with the P5–P95 band of the ERA5 correction, and the AAL by district. Under this model's assumptions, +2.5 °C (at 7 %/°C) roughly doubles the AAL of the example portfolio; the same warming with drainage at 100 mm/day and floors raised 0.3 m brings it about 75 % below today's level. Doubling the share of values in flood-prone zones raises the 1-in-200 loss more than +2.5 °C does.
+It shows AAL, the 1-in-200 (Solvency II) loss, TVaR 99.5 %, the loss of a stylised extreme storm shaped after 2009, the EP curve with the P5–P95 band of the ERA5 correction, and the AAL by district. Under this model's assumptions, +2.5 °C (at 7 %/°C) roughly doubles the AAL of the example portfolio; the same warming with drainage at 100 mm/day and floors raised 0.3 m brings it about 75 % below today's level. Doubling the share of values in flood-prone zones raises the 1-in-200 loss more than +2.5 °C does.
 
 Two further tabs show the evidence: **Validation** (rain on reported flood days, gauges versus ERA5, district maps and a scorecard; [open](https://cyamanlar.github.io/istanbul-flood-cat-model/simulator/#val)) and **Scale (ARF)** (point versus grid-cell rainfall; [open](https://cyamanlar.github.io/istanbul-flood-cat-model/simulator/#arf)), built by `scripts/build_validation_data.py`. `python tests/test_dashboard.py --browser` checks that the page matches the outputs.
 
@@ -58,7 +58,7 @@ Illustrative EUR 5 bn property portfolio. All losses are **insured losses of thi
 
 The model uncertainty (range) is about 40 times wider than the sampling error of 50,000 years. More simulated years do not make the answer more certain; better data does.
 
-Reference-run EP curve: 1-in-10 3.4, 1-in-50 12.1, 1-in-100 16.7, 1-in-200 21.9, 1-in-500 30.9 EUR m. A 2009-style storm costs 35.5 EUR m (about 1-in-680 years on the reference curve).
+Reference-run EP curve: 1-in-10 3.4, 1-in-50 12.1, 1-in-100 16.7, 1-in-200 21.9, 1-in-500 30.9 EUR m. A **stylised** extreme storm shaped after 2009 (hand-set rainfall, up to 230 mm over whole grid cells) costs 35.5 EUR m, about 1-in-680 years on the reference curve. It is not a reconstruction: with the 2009 station totals instead, the same portfolio loses 0.7–16 EUR m, about 1-in-5 to 1-in-94 years, depending on how the stations are mapped to the grid (`scripts/scenario_2009_check.py`).
 
 **Climate stress test.** Under this model's assumption of +7 % rainfall per °C, the AAL of the example portfolio rises 61 % at +1.5 °C and 119 % at +2.5 °C; the 1-in-200 loss rises 26 % and 49 %. This is a sensitivity test, not a projection for Istanbul (see roadmap).
 
@@ -105,7 +105,7 @@ Inside the Ayamama validation box, OSM holds 32,584 buildings and Microsoft's Gl
 
 ### Finding 5: the 2009 replay gets the size and the downstream trend, not the local detail
 
-The building-level module now covers 145,978 buildings. The replay gives an Ayamama main-channel stage of 1.89 m. Point by point, at four 2009 survey locations (Gülbaz et al., 2019), the median modelled depth of flooded buildings within 1 km is 0.89, 0.38, 1.25 and 1.46 m against observed 0.85, 0.87, 1.58 and 2.19 m: **MAE 0.40 m, bias −0.38 m**. The model reproduces the downstream increase but not the 13.75 m backwater at the Çobançeşme culvert, which needs hydraulic modelling. The modelled event loss, **EUR 551 m** at today's replacement cost, is well above the USD 70–175 m reported in 2009; the gap points to the valuation assumptions and is discussed in the paper.
+The building-level module now covers 145,978 buildings. The replay gives an Ayamama main-channel stage of 1.89 m. Point by point, at four 2009 survey locations (Gülbaz et al., 2019), the median modelled depth of flooded buildings within 1 km is 0.89, 0.38, 1.25 and 1.46 m against published 0.85, 0.87, 1.58 and 2.19 m: **MAE 0.40 m, bias −0.38 m**. The published depths are themselves calculated with a hydraulic model according to the paper's abstract. This is a calibration fit, not an independent validation, and with four points it is weak evidence: a constant depth equal to their mean gives 0.51 m. The model reproduces the downstream increase but not the 13.75 m backwater at the Çobançeşme culvert, which needs hydraulic modelling. The modelled event loss, **EUR 551 m** at today's replacement cost, is well above the USD 70–175 m reported in 2009 (nominal comparison of EUR today with USD of 2009, neither currency nor price level converted); the gap points to the valuation assumptions and is discussed in the paper.
 
 | | |
 |---|---|
@@ -170,7 +170,7 @@ Google's open Groundsource dataset (CC BY 4.0) holds flood reports extracted fro
 
 ![Validation against reported floods](outputs/figures/groundsource_validation.png)
 
-## Validation status (v0.3)
+## Validation status
 
 The model is fit for **portfolio steering and scenario analysis**. It is not yet fit for pricing individual risks or for an internal-model capital figure.
 
@@ -179,7 +179,7 @@ The model is fit for **portfolio steering and scenario analysis**. It is not yet
 | Rainfall frequency | Partly validated | Matched-period gauges, 7 sites in 6 cells, 2011–2023 |
 | ERA5 on single events | Tested, weak | MGM hourly 2009: ratios 0.1–6.3; core misplaced |
 | Spatial dependence | Partly validated | Radar 2009 (22 km), gauges (34–51 km) |
-| 2009 rainfall footprint | Validated | 18 stations + MGM hourly gauges |
+| 2009 rainfall footprint (building-level replay) | Observed input, interpolated | 18 station totals; inverse-distance weighting smooths the storm core. The portfolio scenario uses a stylised field instead |
 | Rainfall → depth | Calibrated on 2009 only | Point-wise MAE 0.40 m at 4 sites; depth check for Oct 2026 needs AKOM and Sentinel-1 data |
 | Hazard on an independent event | Tested | Oct 2026: ERA5 within 1.4–3.3× of reported totals; model return periods 20–115 yr (ERA5 field) |
 | Depth → damage | Not validated for Turkey | JRC Europe curves |
@@ -241,7 +241,7 @@ flowchart LR
 ```bash
 pip install -r requirements.txt
 python run_model.py                       # portfolio model, ~10 s
-python run_building_level.py              # building-level model + 2009 validation, ~20 s
+python run_building_level.py              # building-level model + 2009 replay (calibration event), ~20 s
 python scripts/era5_bias_check.py         # ERA5 vs stations (Figure 1)
 python scripts/bias_matched_period.py     # v0.3 ERA5 factors from IBB dam gauges
 python scripts/ml_bias_correction.py      # v0.5 experimental: ML (boosted trees + quantile mapping) ERA5 correction, leave-one-dam-out
@@ -256,6 +256,7 @@ python scripts/areal_reduction.py         # v0.7: point vs grid-cell rainfall, A
 python scripts/areal_reduction_checks.py  # v0.7: robustness of the ARF (threshold, spin-up, leave-one-storm-out, ensemble)
 python run_building_level.py --arf wrf    # v0.7 sensitivity: catchment ARF from WRF instead of FEH (or --arf none)
 python scripts/era5_event_check.py        # ERA5 on event days, stations per ERA5 cell
+python scripts/scenario_2009_check.py     # stylised 2009 scenario vs the 2009 station totals, depth baseline (~25 s)
 python scripts/sensitivity_uncertainty.py # one-at-a-time sensitivity runs
 python scripts/epistemic_uncertainty.py   # 40-run uncertainty ensemble (~3 min)
 python scripts/plot_uncertainty.py        # tornado chart
