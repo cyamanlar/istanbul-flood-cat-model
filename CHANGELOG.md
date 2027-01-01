@@ -16,6 +16,10 @@ Dates are when the change was made. Each entry says what changed, why and with w
   only in the browser) and an accessibility statement in the footer. Self-checked against WCAG 2.2 AA, not yet tested
   with disabled users; charts still lack data tables.
 * `wrf/02_run_case.sh`: the default geography path no longer names a server account (`$HOME/WPS_GEOG`).
+* New `CONFIRMATION_PLAN.md`, written before any MGM or post-2023 dam data is seen: the frozen EMOS analysis, the
+  independent data sets, one pre-stated test per data set, decision rules (including "not confirmed") and two
+  secondary questions (convective predictors for ML; observed hourly ARF). README and EGU abstract say "gains
+  ... (exploratory)" instead of "beats".
 
 ## v0.10.4 – 1 January 2027 – literature, PXR-4 check, losses by rainfall input, claims about 2009 (no change to the model or its results; Zenodo doi:10.5281/zenodo.25868872)
 
