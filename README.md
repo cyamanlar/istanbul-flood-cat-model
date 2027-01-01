@@ -257,6 +257,8 @@ python scripts/areal_reduction_checks.py  # v0.7: robustness of the ARF (thresho
 python run_building_level.py --arf wrf    # v0.7 sensitivity: catchment ARF from WRF instead of FEH (or --arf none)
 python scripts/era5_event_check.py        # ERA5 on event days, stations per ERA5 cell
 python scripts/scenario_2009_check.py     # stylised 2009 scenario vs the 2009 station totals, depth baseline (~25 s)
+python scripts/loss_by_rainfall_input.py  # losses by rainfall input side by side (collects existing outputs, seconds)
+python scripts/pxr_comparison.py          # ERA5 and dam gauges against the published ERA5 IDF product PXR-4 (downloads 183 MB once)
 python scripts/sensitivity_uncertainty.py # one-at-a-time sensitivity runs
 python scripts/epistemic_uncertainty.py   # 40-run uncertainty ensemble (~3 min)
 python scripts/plot_uncertainty.py        # tornado chart

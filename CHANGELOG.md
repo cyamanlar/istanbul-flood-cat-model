@@ -4,6 +4,22 @@ Dates are when the change was made. Each entry says what changed, why and with w
 
 ## Unreleased – 27 December 2026 – claims about 2009, model card, labels (no change to the model or its results)
 
+* Literature (review of 27 December): Sampson et al. (2014), Green et al. (2026) and Courty et al. (2019, not read in full)
+  added; Section 2.4 (research gap) rewritten against them. The local areal reduction factors (0.906–0.908 at 24 h, about
+  0.58–0.68 at 1 h) are compared with the fixed values Green et al. apply to ERA5 (0.89 and 0.64).
+* New `scripts/loss_by_rainfall_input.py` and `outputs/tables/loss_by_rainfall_input.csv`: losses by rainfall input side
+  by side (ERA5 and CERRA-Land storm transposition, uncorrected and gauge-corrected), from existing outputs.
+* The 594 heavy-rain days of the earlier analysis are marked as superseded by the 589 days of the leakage-proof benchmark.
+* New `scripts/pxr_comparison.py` and `outputs/tables/pxr_comparison.json`: PXR-4 (Courty et al., 2019) 24 h medians agree
+  with this study's ERA5 fixed-day medians (ratio 0.93–1.03 over 32 cells); the dam gauges exceed PXR by a median 1.47,
+  1.30 after the fixed 24 h ARF of 0.89 (Green et al., 2026). Only summary ratios are stored (PXR is ODbL).
+* Paper Section 5.6 (review of 1 January 2027): the superseded v0.9.0–v0.10 draft paragraphs and their two figures
+  (annual maxima, 594 days with leave-one-dam-out) are replaced by one paragraph that says why they were superseded.
+  Significance statements now follow the primary year-cluster wild bootstrap: censored-normal EMOS p = 0.007; the CSG
+  EMOS (p = 0.016) and the forest (p = 0.032) are not significant after Holm adjustment (0.13 and 0.22); twCRPS p = 0.005
+  at 20 and 30 mm and 0.049 at 40 mm (Holm 0.43). The earlier "beats ... after Holm adjustment" for the CSG came from the
+  asymptotic test.
+
 * The 2009 event is described as the calibration event everywhere; "validated against 2009" is removed from the README,
   the paper, the simulator and the code comments. The four published depths are fitted with an error of 0.40 m; a
   constant depth gives 0.51 m. They are called "published", because the source calculated them with EPA SWMM.

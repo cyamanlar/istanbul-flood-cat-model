@@ -1,0 +1,6 @@
+rainfall_input,AAL_EUR_m,loss_1in200_EUR_m
+"ERA5, uncorrected",0.1,5.26
+ERA5 x zonal gauge factors (reference),1.19,21.89
+"CERRA-Land storm transposition, uncorrected",0.27,7.66
+CERRA-Land storm transposition x fixed gauge factor,2.08,25.32
+CERRA-Land storm transposition x magnitude-dependent gauge factor,4.22,39.59
