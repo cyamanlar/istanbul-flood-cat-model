@@ -2,7 +2,7 @@
 
 Dates are when the change was made. Each entry says what changed, why and with which evidence.
 
-## Unreleased – 27 December 2026 – claims about 2009, model card, labels (no change to the model or its results)
+## v0.10.4 – 1 January 2027 – literature, PXR-4 check, losses by rainfall input, claims about 2009 (no change to the model or its results; Zenodo doi:10.5281/zenodo.25868872)
 
 * Literature (review of 27 December): Sampson et al. (2014), Green et al. (2026) and Courty et al. (2019, not read in full)
   added; Section 2.4 (research gap) rewritten against them. The local areal reduction factors (0.906–0.908 at 24 h, about

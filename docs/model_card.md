@@ -1,4 +1,4 @@
-# Model Card: Istanbul Pluvial Flood Cat Model (v0.10.3, 26 December 2026)
+# Model Card: Istanbul Pluvial Flood Cat Model (v0.10.4, 1 January 2027)
 
 ## Purpose
 This is a transparent, open probabilistic flood model for Istanbul property exposure. It produces the EP curve, AAL, PML, VaR 99.5 % and TVaR, together with a sensitivity and uncertainty analysis. It is a **research prototype and scenario tool**, suitable for portfolio steering, accumulation control and climate scenario analysis (ORSA). Its results are very sensitive to assumptions; it is not fit for pricing individual risks or for an internal-model capital figure, and it is not a substitute for a vendor or hydrodynamic model. Losses refer to an illustrative portfolio, not to Istanbul as a whole.
@@ -49,4 +49,4 @@ Cat modelling, exposure management, actuarial pricing, capital modelling (Solven
 
 ---
 
-© 2026 cyamanlar · [github.com/cyamanlar](https://github.com/cyamanlar) · MIT License · istanbul-flood-cat-model v0.10.3
+© 2026 cyamanlar · [github.com/cyamanlar](https://github.com/cyamanlar) · MIT License · istanbul-flood-cat-model v0.10.4
