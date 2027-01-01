@@ -30,6 +30,9 @@ Each run starts 12 hours before the first rainfall day (spin-up, excluded from t
 
 ## Steps
 
+A commented walkthrough of one complete run (ist2026: case list, `namelist.wps`, domains, outputs) is in [`WALKTHROUGH.md`](WALKTHROUGH.md).
+
+
 On the server (your own account, your own CDS key in `~/.cdsapirc`):
 
 ```bash

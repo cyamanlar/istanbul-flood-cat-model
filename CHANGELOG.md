@@ -20,6 +20,16 @@ Dates are when the change was made. Each entry says what changed, why and with w
   independent data sets, one pre-stated test per data set, decision rules (including "not confirmed") and two
   secondary questions (convective predictors for ML; observed hourly ARF). README and EGU abstract say "gains
   ... (exploratory)" instead of "beats".
+* Review of 1 January (board v1.7.1, five benchmarks): `CONFIRMATION_PLAN.md` gains H4, a head-to-head CRPS comparison
+  with ERA5-ecPoint on the same cases (added before any new data was seen; listed under Deviations). Paper Section 6 and
+  the manuscript say that ERA5-ecPoint may already close the gap and that the local correction cannot be said to
+  improve on it until this comparison is run.
+* CI: GitHub Actions pinned to full commit SHAs (checkout v4.4.0, setup-python v5.6.0); workflow token read-only
+  (`permissions: contents: read`).
+* New `wrf/WALKTHROUGH.md`: a commented walkthrough of the ist2026 run (folder layout, scripts, case list, every
+  `namelist.wps` setting, nest check, outputs, self-check questions); linked from `wrf/README.md`.
+* Simulator: the exceedance-probability chart has a data table beside it (return periods 2–1000 years: scenario,
+  baseline, P5, P95), in English and Turkish.
 
 ## v0.10.4 – 1 January 2027 – literature, PXR-4 check, losses by rainfall input, claims about 2009 (no change to the model or its results; Zenodo doi:10.5281/zenodo.25868872)
 

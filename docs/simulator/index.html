@@ -489,7 +489,7 @@ html[data-still-on] *{animation:none!important;transition:none!important;scroll-
   <footer>
     <p data-i="how"></p>
     <p data-i="foot"></p>
-    <p>Accessibility: the page offers an Accessibility panel (text size, high contrast, letter and line spacing, stopping animations), keeps choices only in this browser and follows the system setting for reduced motion. It was self-checked against WCAG 2.2 AA on 1 January 2027 and has not yet been tested with disabled users or with an automatic checker. Known gaps: charts are drawn as SVG without a data table beside each chart, and the text-size setting enlarges the whole page. Please report problems through <a href="https://github.com/cyamanlar/istanbul-flood-cat-model/issues">GitHub issues</a>.</p>
+    <p>Accessibility: the page offers an Accessibility panel (text size, high contrast, letter and line spacing, stopping animations), keeps choices only in this browser and follows the system setting for reduced motion. It was self-checked against WCAG 2.2 AA on 1 January 2027 and has not yet been tested with disabled users or with an automatic checker. Known gaps: the exceedance-probability chart has a data table beside it, the other charts do not yet, and the text-size setting enlarges the whole page. Please report problems through <a href="https://github.com/cyamanlar/istanbul-flood-cat-model/issues">GitHub issues</a>.</p>
     <p>© 2026 cyamanlar · <a href="https://github.com/cyamanlar">github.com/cyamanlar</a> · MIT License · istanbul-flood-cat-model v0.10.4</p>
   </footer>
 </div>
@@ -654,7 +654,7 @@ if (typeof module !== "undefined") module.exports = FloodEngine;
     ens_lab: "Full model, 40 runs", lg_e: "Full model: median and 90 % range over every uncertain input (today’s climate)",
     lg_s: "Your scenario", lg_u: "ERA5 correction P5–P95", lg_b: "Baseline", lg_f: "Frequent (pricing)", lg_sv: "Severe", lg_t: "Solvency tail",
     d_t: "Where the average annual loss comes from", d_n: "Top 10 districts by AAL in your scenario; dashed ticks mark the baseline; red = higher, green = lower.",
-    ax_x: "Return period (years, log scale)", ax_y: "Annual loss (EUR m)", eur: "EUR m",
+    ax_x: "Return period (years, log scale)", ax_y: "Annual loss (EUR m)", eur: "EUR m", tbl: "Data table of this chart",
     g_clim: "Climate", g_haz: "Hazard data", g_adapt: "Adaptation & land use", g_ins: "Insurance terms",
     warming: ["Global warming", "Warming above today's climate. Heavier rain falls in a warmer atmosphere."],
     ccRate: ["Rain intensity per °C", "7 % is the Clausius–Clapeyron rate. This is a stress test, not a projection for Istanbul: short convective bursts can change faster or slower."],
@@ -696,7 +696,7 @@ if (typeof module !== "undefined") module.exports = FloodEngine;
     ens_lab: "Tam model, 40 çalıştırma", lg_e: "Tam model: tüm belirsiz girdiler üzerinden medyan ve %90 aralık (bugünkü iklim)",
     lg_s: "Senaryonuz", lg_u: "ERA5 düzeltmesi P5–P95", lg_b: "Baz", lg_f: "Sık (fiyatlama)", lg_sv: "Ağır", lg_t: "Solvency kuyruğu",
     d_t: "Yıllık ortalama kayıp nereden geliyor?", d_n: "Senaryonuzda yıllık ortalama kaybı en yüksek 10 ilçe; kesikli işaret baz durumu gösterir; kırmızı = arttı, yeşil = azaldı.",
-    ax_x: "Dönüş periyodu (yıl, logaritmik)", ax_y: "Yıllık kayıp (milyon €)", eur: "milyon €",
+    ax_x: "Dönüş periyodu (yıl, logaritmik)", ax_y: "Yıllık kayıp (milyon €)", eur: "milyon €", tbl: "Bu grafiğin veri tablosu",
     g_clim: "İklim", g_haz: "Tehlike verisi", g_adapt: "Uyum ve arazi kullanımı", g_ins: "Sigorta şartları",
     warming: ["Küresel ısınma", "Bugünkü iklime göre ısınma. Daha sıcak atmosferde daha şiddetli yağış düşer."],
     ccRate: ["°C başına yağış artışı", "%7 Clausius–Clapeyron oranıdır. Bu bir stres testidir, İstanbul için bir projeksiyon değildir: kısa süreli konvektif sağanaklar daha hızlı ya da daha yavaş değişebilir."],
@@ -850,6 +850,14 @@ if (typeof module !== "undefined") module.exports = FloodEngine;
     svgEl("circle", { cx: lx(200), cy: yy, r: 5.5, fill: col, stroke: "var(--panel)", "stroke-width": 2 }, s);
     svgEl("text", { x: lx(200) - 8, y: yy - 10, "text-anchor": "end", style: `fill: ${col}; font-weight: 700; font-size: 12.5px` }, s).textContent = `1/200: ${fm(res.l200)} ${L("eur")}`;
     document.getElementById("ep").replaceChildren(s);
+    // data table beside the chart (accessibility: same numbers as the curves)
+    const at = (r, rp) => r.ep[Math.max(0, Math.round(r.ep.length / rp) - 1)];
+    let det = document.getElementById("ep-table");
+    if (!det) { det = document.createElement("details"); det.id = "ep-table"; det.setAttribute("data-chart-table", ""); document.getElementById("ep").after(det); }
+    const wasOpen = det.open, cell = v => `<td data-value="${m(v).toFixed(2)}">${fm(v)}</td>`;
+    det.innerHTML = `<summary>${L("tbl")}</summary><div class="scroll"><table class="wtable"><tr><th scope="col">${L("ax_x")}</th><th scope="col">${L("lg_s")} (${L("eur")})</th><th scope="col">${L("lg_b")} (${L("eur")})</th><th scope="col">P5 (${L("eur")})</th><th scope="col">P95 (${L("eur")})</th></tr>` +
+      [2, 5, 10, 25, 50, 100, 200, 500, 1000].map(rp => `<tr><th scope="row">${rp}</th>${cell(at(res, rp))}${cell(at(baseRes, rp))}${cell(at(lo, rp))}${cell(at(hi, rp))}</tr>`).join("") + `</table></div>`;
+    det.open = wasOpen;
   }
   function drawDist(res) {
     const names = MODEL_DATA.districts, idx = names.map((_, i) => i).sort((a, b) => res.byDistrict[b] - res.byDistrict[a]).slice(0, 10);

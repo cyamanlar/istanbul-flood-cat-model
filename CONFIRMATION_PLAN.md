@@ -37,10 +37,12 @@ Everything below is as implemented in `scripts/ml_benchmark.py` at commit 2ec5a4
 
 **H3 (secondary, descriptive).** Hourly areal reduction factors computed from MGM hourly gauges (and, if supplied, radar), with the multi-storm definition of the paper, lie within the WRF and FSR range at 1 h (ARF about 0.58–0.68). Reported with bootstrap intervals over storms; no significance test is claimed.
 
+**H4 (primary comparison with the strongest rival).** On the 589 heavy-rain dam cases of the benchmark, and on the H1 data sets, the ERA5-ecPoint 24 h rainfall distribution (Pillosu et al. 2026), taken at the ERA5 cell of each gauge, is scored with the same CRPS against the same reference as the frozen EMOS. The difference EMOS − ERA5-ecPoint in CRPS skill is tested with the wild cluster bootstrap over years, two-sided, α = 0.05. If ERA5-ecPoint is as good or better (interval includes 0 or lies below it), this is reported as the main result for the correction: the local method then adds nothing over a global product. ERA5-ecPoint is used as delivered, with no local tuning. If its accumulation day differs from the 07–07 local day, the nearest available day is used and the shift is reported.
+
 ## What will be reported
 
-All of H1a, H1b, H2 and H3, whatever their outcome; the list of stations used and excluded, with the reason for each; and every deviation from this plan.
+All of H1a, H1b, H2, H3 and H4, whatever their outcome; the list of stations used and excluded, with the reason for each; and every deviation from this plan.
 
 ## Deviations
 
-None so far.
+- 1 January 2027: H4 added, still before any MGM, post-2023 dam or ERA5-ecPoint data had been received or looked at.
