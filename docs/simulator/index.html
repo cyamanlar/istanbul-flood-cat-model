@@ -216,6 +216,66 @@ button:focus-visible, input:focus-visible { outline:3px solid var(--h1); outline
 </style>
 </head>
 <body>
+<!-- Accessibility panel: first item in <body>. Settings stay in this browser and are never sent. -->
+<style>
+#a11y{padding:.5rem 1rem;font-size:16px;overflow-wrap:anywhere}
+#a11y button,#a11y select{min-height:44px;padding:.5rem .9rem;font:inherit;color:var(--ink);background:var(--paper);border:2px solid var(--ink);border-radius:.5rem}
+#a11y label{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;min-height:44px}
+#a11y input{width:1.5rem;height:1.5rem;flex:none}
+#a11y label:has(input){flex-wrap:nowrap}
+#a11y-panel{border:2px solid var(--ink);border-radius:.5rem;padding:.75rem;margin-top:.5rem;max-width:30rem;background:var(--paper)}
+#a11y-panel fieldset{border:0;margin:0;padding:0}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+html[data-contrast-on]{--ink:#fff;--ink-soft:#fff;--paper:#000;--panel:#000;--line:#fff;--accent:#ffe94a;--accent-soft:rgba(255,233,74,.25)}
+html[data-contrast-on] body{background:#000;color:#fff}
+html[data-contrast-on] a{color:#ffe94a}
+html[data-spacing-on] body,html[data-spacing-on] body *{line-height:1.8;letter-spacing:.12em;word-spacing:.16em}
+html[data-spacing-on] p{margin-bottom:2em}
+html[data-still-on] *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+@media print{#a11y{display:none}}
+</style>
+<div id="a11y" role="region">
+  <button type="button" aria-expanded="false" aria-controls="a11y-panel"></button>
+  <div id="a11y-panel" hidden></div>
+</div>
+<script>
+(() => {
+  const root = document.documentElement, box = document.getElementById('a11y');
+  const btn = box.querySelector('button'), panel = document.getElementById('a11y-panel');
+  const words = {
+    en: {name:'Accessibility', legend:'Show this page my way', size:'Text size', contrast:'High contrast', spacing:'More space between letters and lines', still:'Stop animations', reset:'Reset'},
+    tr: {name:'Erişilebilirlik', legend:'Sayfayı bana göre göster', size:'Yazı boyutu', contrast:'Yüksek kontrast', spacing:'Harf ve satır arasını aç', still:'Hareketi durdur', reset:'Sıfırla'}
+  };
+  let s = {};
+  try { s = JSON.parse(localStorage.getItem('a11y')) || {}; } catch {}
+  function apply() {
+    // this page sets sizes in px, so text size scales the whole page (zoom) rather than the root font size
+    document.body.style.zoom = s.size && s.size !== 100 ? s.size + '%' : '';
+    for (const k of ['contrast','spacing','still']) root.toggleAttribute('data-' + k + '-on', !!s[k]);
+    try { localStorage.setItem('a11y', JSON.stringify(s)); } catch {}
+    document.dispatchEvent(new CustomEvent('a11ychange', {detail: {...s}}));
+  }
+  function draw() {
+    const t = words[(root.lang || 'en').slice(0, 2)] || words.en;
+    box.setAttribute('aria-label', t.name); btn.textContent = t.name;
+    const keys = ['contrast','spacing','still'];
+    panel.innerHTML = `<fieldset><legend>${t.legend}</legend><label>${t.size} <select>${[100,125,150,200].map(v => `<option value="${v}">${v}%</option>`).join('')}</select></label>` +
+      keys.map(k => `<label><input type="checkbox" data-key="${k}"> ${t[k]}</label>`).join('') + `<button type="button">${t.reset}</button></fieldset>`;
+    const sel = panel.querySelector('select'), boxes = panel.querySelectorAll('input');
+    const sync = () => { sel.value = s.size || 100; boxes.forEach(b => { b.checked = !!s[b.dataset.key]; }); };
+    sel.onchange = () => { s.size = +sel.value; apply(); };
+    boxes.forEach(b => { b.onchange = () => { s[b.dataset.key] = b.checked; apply(); }; });
+    panel.querySelector('button').onclick = () => { s = {}; apply(); sync(); };
+    sync();
+  }
+  const open = on => { panel.hidden = !on; btn.setAttribute('aria-expanded', on); };
+  btn.onclick = () => open(panel.hidden);
+  box.addEventListener('keydown', e => { if (e.key === 'Escape' && !panel.hidden) { open(false); btn.focus(); } });
+  const start = () => { draw(); apply(); };
+  document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', start) : start();
+  new MutationObserver(draw).observe(root, {attributes: true, attributeFilter: ['lang']});
+})();
+</script>
 <header class="top"><div class="in hero">
   <div class="hero-text">
     <div class="brand"><div class="logo"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 2C9 7 6 10.5 6 14a6 6 0 0 0 12 0c0-3.5-3-7-6-12z" fill="#fff"/></svg></div><div>
@@ -429,6 +489,7 @@ button:focus-visible, input:focus-visible { outline:3px solid var(--h1); outline
   <footer>
     <p data-i="how"></p>
     <p data-i="foot"></p>
+    <p>Accessibility: the page offers an Accessibility panel (text size, high contrast, letter and line spacing, stopping animations), keeps choices only in this browser and follows the system setting for reduced motion. It was self-checked against WCAG 2.2 AA on 1 January 2027 and has not yet been tested with disabled users or with an automatic checker. Known gaps: charts are drawn as SVG without a data table beside each chart, and the text-size setting enlarges the whole page. Please report problems through <a href="https://github.com/cyamanlar/istanbul-flood-cat-model/issues">GitHub issues</a>.</p>
     <p>© 2026 cyamanlar · <a href="https://github.com/cyamanlar">github.com/cyamanlar</a> · MIT License · istanbul-flood-cat-model v0.10.4</p>
   </footer>
 </div>

@@ -2,6 +2,21 @@
 
 Dates are when the change was made. Each entry says what changed, why and with which evidence.
 
+## Unreleased – 1 January 2027 – review of 1 January: exploratory tests, pinned environment, accessibility (no change to the model or its results)
+
+* Paper Section 5.6 and the Paper 1 manuscript: the censored-normal EMOS comparison is no longer called pre-specified. The
+  heavy-rain sample replaced the annual maxima after these showed no significant difference, and the sample and the
+  methods were fixed over several review rounds, so all tests are called exploratory. The EMOS gain is p = 0.007 without
+  adjustment and 0.06 after Holm adjustment over the nine methods (year clusters, `wild_cluster_bootstrap.json`). The
+  method, sample and test are now fixed for confirmation on independent gauges (MGM stations, requested) and on dam data
+  from 2024 onward. The wild cluster bootstrap over years is named as the main test throughout; the two-way
+  cluster-robust z and Diebold–Mariano tests are sensitivities.
+* New `requirements-lock.txt`: exact package versions with which both test scripts passed (Python 3.10.12).
+* Simulator: an Accessibility panel (text size, high contrast, letter and line spacing, stop animations; choices kept
+  only in the browser) and an accessibility statement in the footer. Self-checked against WCAG 2.2 AA, not yet tested
+  with disabled users; charts still lack data tables.
+* `wrf/02_run_case.sh`: the default geography path no longer names a server account (`$HOME/WPS_GEOG`).
+
 ## v0.10.4 – 1 January 2027 – literature, PXR-4 check, losses by rainfall input, claims about 2009 (no change to the model or its results; Zenodo doi:10.5281/zenodo.25868872)
 
 * Literature (review of 27 December): Sampson et al. (2014), Green et al. (2026) and Courty et al. (2019, not read in full)

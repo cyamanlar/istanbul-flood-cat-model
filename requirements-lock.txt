@@ -1,0 +1,14 @@
+# Exact versions with which tests/test_reproducibility.py and tests/test_dashboard.py passed on 1 January 2027
+# Python 3.10.12 (Linux x86_64). Install with: pip install -r requirements-lock.txt
+# requirements.txt gives the minimum versions; this file pins the tested set.
+numpy==2.2.6
+pandas==2.3.3
+matplotlib==3.10.9
+scipy==1.15.3
+scikit-learn==1.7.2
+xarray==2025.6.1
+netCDF4==1.7.4
+openpyxl==3.1.5
+shapely==2.1.2
+rasterio==1.4.4
+pyarrow==25.0.1

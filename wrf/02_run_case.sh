@@ -5,7 +5,7 @@
 #   BC=cerra bash 02_run_case.sh ist2009          # CERRA 5.5 km above the surface, ERA5 surface/soil
 #                                                 #   (01c_download_cerra_for_wrf.py first); output in cases/<case>_cerra
 # Uses your own WPS/WRF builds; set paths if they differ:
-#   WPS_DIR (default ~/WPS-4.6.0.11), WRF_DIR (default ~/WRF-4.6.0-ARW), GEOG (default /home/havakalite/WPS_GEOG)
+#   WPS_DIR (default ~/WPS-4.6.0.11), WRF_DIR (default ~/WRF-4.6.0-ARW), GEOG (default $HOME/WPS_GEOG)
 # Runs in the background with nohup; progress: tail -f cases/<case>/run.log
 set -euo pipefail
 CASE=$1
@@ -13,7 +13,7 @@ HERE=$(cd "$(dirname "$0")" && pwd)
 MAX_DOM=${MAX_DOM:-3}; NP=${NP:-24}
 WPS_DIR=${WPS_DIR:-$HOME/WPS-4.6.0.11}
 WRF_DIR=${WRF_DIR:-$HOME/WRF-4.6.0-ARW}
-GEOG=${GEOG:-/home/havakalite/WPS_GEOG}
+GEOG=${GEOG:-$HOME/WPS_GEOG}
 for f in "$WPS_DIR/geogrid.exe" "$WPS_DIR/ungrib.exe" "$WPS_DIR/metgrid.exe" "$WRF_DIR/run/real.exe" "$WRF_DIR/run/wrf.exe"; do
   [ -x "$f" ] || { echo "missing: $f  (set WPS_DIR / WRF_DIR)"; exit 1; }; done
 [ -d "$GEOG" ] || { echo "missing static data: $GEOG  (set GEOG=...)"; exit 1; }
