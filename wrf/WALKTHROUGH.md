@@ -159,6 +159,22 @@ The run finished with `DONE ist2026` on 26 November 2026. The last lines of `run
 | `wrfout_d03_2026-10-12_12:00:00` | 1.2 GB | Full model output on the 1 km grid |
 | `rain10min_d03_2026-10-12_12:00:00` | 60 MB | Rainfall every 10 minutes on the 1 km grid; the file used in the study and archived on Zenodo |
 
+### Re-run check (January 2027)
+
+The case was run again from the start under the name `ist2026rerun`, with the same `events.csv` dates, the same ERA5 files, the same static data and 24 MPI tasks. WPS, `real.exe` and `wrf.exe` all completed their steps. The run was stopped at 15 October 06 UTC (66 of 84 hours) because the shared disk filled; the last frames written after that point were incomplete and were left out.
+
+For the 394 valid 10-minute frames in common (12 October 12 UTC to 15 October 05:50 UTC), the accumulated rainfall (`RAINNC` + `RAINC`) of the re-run is bit-for-bit identical to the archived file at every grid point:
+
+| Time (UTC) | Maximum, archived / re-run | Domain mean, archived / re-run | Largest difference |
+| --- | --- | --- | --- |
+| 13 Oct 12:00 | 77.8 / 77.8 mm | 5.06 / 5.06 mm | 0.000 mm |
+| 14 Oct 12:00 | 251.7 / 251.7 mm | 47.95 / 47.95 mm | 0.000 mm |
+| 15 Oct 05:50 | 464.2 / 464.2 mm | 94.44 / 94.44 mm | 0.000 mm |
+
+This shows that the archived rainfall can be reproduced from the scripts in this folder on the same machine, build and task count. Another compiler, machine or number of MPI tasks may give small numerical differences.
+
+**Disk space.** A full three-domain run writes about 3.5 GB (about 2.2 GB of `wrfout` for d01 to d03, about 1 GB of restart and initial files, 60 MB of 10-minute rainfall). Check `df -h ~` before starting, and keep a margin for other users of a shared machine.
+
 ## 8. Self-check questions
 
 - How many hours does the ist2026 run cover, and how many remain after the 12-hour spin-up?
@@ -172,8 +188,7 @@ The run finished with `DONE ist2026` on 26 November 2026. The last lines of `run
 
 ## 9. Next steps (to be added to this walkthrough)
 
-1. A full re-run of ist2026 with `02_run_case.sh`, reading `run.log` at each stage (geogrid, ungrib, metgrid, real, wrf).
-2. A comparison of the new 1 km rainfall with the archived file.
-3. A check of the rainfall against station totals with `03_wrf_rain_check.py`.
+1. A complete re-run to 16 October 00 UTC, with enough free disk space.
+2. A check of the rainfall against station totals with `03_wrf_rain_check.py`.
 
 © 2027 cyamanlar · [github.com/cyamanlar/istanbul-flood-cat-model](https://github.com/cyamanlar/istanbul-flood-cat-model) · MIT License · istanbul-flood-cat-model v0.10.4

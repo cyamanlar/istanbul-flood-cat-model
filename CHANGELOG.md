@@ -4,6 +4,8 @@ Dates are when the change was made. Each entry says what changed, why and with w
 
 ## Unreleased – 1 January 2027 – review of 1 January: exploratory tests, pinned environment, accessibility (no change to the model or its results)
 
+* WRF: the ist2026 run was repeated from the start; its 10-minute rainfall is bit-for-bit identical to the archived file for the 394 frames in common (to 15 October 05:50 UTC). Recorded in `wrf/WALKTHROUGH.md`, with the disk space a full run needs.
+
 * Paper Section 5.6 and the Paper 1 manuscript: the censored-normal EMOS comparison is no longer called pre-specified. The
   heavy-rain sample replaced the annual maxima after these showed no significant difference, and the sample and the
   methods were fixed over several review rounds, so all tests are called exploratory. The EMOS gain is p = 0.007 without
